@@ -15,7 +15,7 @@ Reversal contexts (keyed by mark_id = gene symbol, rev_beta):
 Compare to adipose 52-68% / plasma proteome 52-63%.
 """
 import os, re, numpy as np, pandas as pd
-PROJ=r"C:\Users\Bert\Downloads\CKM papers\weight-loss.omics"
+PROJ=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # weight-loss.omics/ (was a hard-coded local path)
 SIG=os.path.join(PROJ,'signature-pivot')
 NC=re.compile(r'-AS\d?|^LINC|orf\d|^RNU|^SNOR|^MIR\d|^LOC|^AC\d|^AL\d|^RP[0-9LS]|^IG[HKL][VJC]|rRNA|^7SK')
 

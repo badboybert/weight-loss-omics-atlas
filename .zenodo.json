@@ -1,6 +1,6 @@
 {
   "title": "Analysis code and frozen source data for: A multi-omic atlas reveals context-dependent molecular reversibility after weight loss and cardiometabolic intervention",
-  "description": "Code and summary-level source data for a multi-omic atlas of molecular reversibility across 40 human weight-loss and cardiometabolic-intervention panels (proteome, transcriptome, methylome, metabolome), testing whether reversibility is an intrinsic property of a molecular mark or a property of tissue and intervention context. The repository holds the analysis engines, the figure and table builders, and the frozen summary-level source data. Across the 40-panel atlas (four tissues and plasma; six intervention types), a per-mark reversibility score is regressed on mark-intrinsic features (genetic constraint, druggability, disease-association burden, cis-regulatory architecture, tissue-specificity and genetically nominated causal status) and against contextual determinants (tissue, intervention, molecular layer). The powered transcriptome determinant analysis finds no continuous mark-intrinsic feature predicts a practically meaningful amount of reversibility; genetic causal status is reported on the interpretable raw scale as an underpowered contrast. Reversibility is instead organized by shared biological context: across the settings measured, tissue and intervention context organized reversal more strongly than the portable mark-intrinsic features tested. All inputs are summary-level; no individual-level data are included. Repository contents regenerate every reported figure, table and headline number from the frozen source data.",
+  "description": "Code and summary-level source data for a multi-omic atlas of molecular reversibility across 40 human weight-loss and cardiometabolic-intervention panels (proteome, transcriptome, methylome, metabolome), testing whether reversibility is an intrinsic property of a molecular mark or a property of tissue and intervention context. The repository holds the analysis engines, the figure and table builders, and the frozen summary-level source data. Across the 40-panel atlas (four tissues and plasma; six intervention types), a per-mark reversibility score is regressed on mark-intrinsic features (genetic constraint, druggability, disease-association burden, cis-regulatory architecture, tissue-specificity and genetically nominated causal status) and against contextual determinants (tissue, intervention, molecular layer). The powered transcriptome determinant analysis finds no continuous or common binary mark-intrinsic feature predicts a practically meaningful amount of reversibility; genetic causal status is reported on the interpretable raw scale as an underpowered contrast. Reversibility is instead organized by shared biological context: across the settings measured, tissue and intervention context organized reversal more strongly than the portable mark-intrinsic features tested. All inputs are summary-level; no individual-level data are included. Repository contents regenerate every reported figure, table and headline number from the frozen source data.",
   "upload_type": "software",
   "access_right": "open",
   "license": "MIT",
@@ -26,7 +26,7 @@
     "multi-omics",
     "molecular reversibility",
     "tissue context",
-    "Mendelian randomization",
+    "genetic prioritization",
     "proteomics",
     "transcriptomics",
     "DNA methylation",
@@ -35,11 +35,11 @@
   ],
   "related_identifiers": [
     {
-      "relation": "isSupplementTo",
+      "relation": "references",
       "scheme": "doi",
       "identifier": "10.64898/2026.07.27.26358659"
     }
   ],
-  "version": "1.0",
+  "version": "1.2",
   "language": "eng"
 }

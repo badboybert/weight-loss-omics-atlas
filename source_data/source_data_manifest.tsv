@@ -18,6 +18,9 @@ ED5_muscle_scatter.csv	ED5	manuscript/figures/prep_ED5_data.py
 ED5_summary.csv	ED5	manuscript/figures/prep_ED5_data.py
 ED6_classmeans.csv	ED6	manuscript/figures/prep_ED2_ED6_data.py
 ED6_pairs.csv	ED6	manuscript/figures/prep_ED2_ED6_data.py
+F1b_panel_sizes.csv	F1b	manuscript/figures/render_F1.R
+F1c_power_corr.csv	F1c	manuscript/figures/prep_F1c_data.py
+F1d_cross_cohort.csv	F1d	manuscript/figures/render_F1.R
 F1e_split_half.csv	F1e	manuscript/figures/prep_F1ef_data.py
 F1f_ancestry.csv	F1f	manuscript/figures/prep_F1ef_data.py
 F2a_cell_means.csv	F2a	manuscript/figures/render_F2.R
@@ -26,11 +29,11 @@ F2c_cohesion.csv	F2c	manuscript/figures/prep_F2_data.py
 F2d_pole_asymmetry.csv	F2d	manuscript/figures/prep_F2_data.py
 F2e_universal_core.csv	F2e	manuscript/figures/prep_F2_data.py
 F2f_tissue_programs.csv	F2f	manuscript/figures/prep_F2f_data.py
-F3a_determinant_transcriptome.csv	F3a	manuscript/figures/render_F3.py
-F3c_determinant_proteome.csv	F3c	manuscript/figures/render_F3.py
-F3d_predictive_null.csv	F3d	manuscript/figures/render_F3.py
-F3e_ablation.csv	F3e	manuscript/figures/render_F3.py
-F3f_tau.csv	F3f	manuscript/figures/render_F3.py
+F3a_determinant_transcriptome.csv	F3a	manuscript/figures/prep_F3_data.py
+F3c_determinant_proteome.csv	F3c	manuscript/figures/prep_F3_data.py
+F3d_predictive_null.csv	F3d	manuscript/figures/prep_F3_data.py
+F3e_ablation.csv	F3e	manuscript/figures/prep_F3_data.py
+F3f_tau.csv	F3f	manuscript/figures/prep_F3_data.py
 F4a_canonical_markers.csv	F4a	manuscript/figures/prep_F4_data.py
 F4a_restoration_dist.csv	F4a	manuscript/figures/prep_F4_data.py
 F4a_summary.csv	F4a	manuscript/figures/prep_F4_data.py
@@ -61,4 +64,4 @@ context_wlonly.tsv	Supplementary Table 15 (weight-loss-only tissue/variance-part
 determinant_meta_wlonly.tsv	Supplementary Table 15 (weight-loss-only determinant sensitivity)	src/determinant_sensitivity_wlonly.py
 restoration_uncertainty.tsv	Supplementary Table 16 + the Figure 4b not-distinguishable-from-chance flags	src/restoration_uncertainty.py
 restoration_uncertainty_summary.json	Supplementary Table 16 (restoration-uncertainty summary)	src/restoration_uncertainty.py
-per_mark_atlas.parquet	deposited with the analysis code under doi:10.5281/zenodo.21988803 (over the 20 MB additional-file limit); full 207 MB TSV also in the code repository	src/build_per_mark_atlas.py
+per_mark_atlas.parquet	deposited with the analysis code under doi:10.5281/zenodo.21988803 (over the 20 MB additional-file limit) as supplementary_tables/per_mark_atlas.parquet; the 207 MB TSV is not bundled and regenerates from the script	src/build_per_mark_atlas.py

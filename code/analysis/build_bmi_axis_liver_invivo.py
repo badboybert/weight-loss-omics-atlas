@@ -10,7 +10,7 @@ Output: data/features/bmi_axis_transcriptome_liver.tsv (gene, bmi_beta, bmi_p) -
 """
 import os, gzip, re, numpy as np
 from scipy import stats
-PROJ=r"C:\Users\Bert\Downloads\CKM papers\weight-loss.omics"
+PROJ=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # weight-loss.omics/ (was a hard-coded local path)
 SIG=os.path.join(PROJ,'signature-pivot')
 MAT=os.path.join(PROJ,'data','transcriptome','GSE48452_series_matrix.txt.gz')
 P2S=os.path.join(SIG,'data','features','raw','gpl11532_probe2sym.tsv')

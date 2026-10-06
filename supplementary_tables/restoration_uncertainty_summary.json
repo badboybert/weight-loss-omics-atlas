@@ -1,0 +1,67 @@
+{
+  "B_permutations": 10000,
+  "n_contexts": 13,
+  "anchor_max_abs_delta_vs_canonical_pp": 0.43,
+  "perm_binom_SD_ratio_closed_form_max_err": 0.008,
+  "contexts_lt_55pct": [
+    "GSE106737 (liver)",
+    "GSE273902 (blood)",
+    "GSE83452 (liver)",
+    "LCD DiOGenes (adipose)",
+    "MS bariatric (plasma)",
+    "diet GSE77962 (adipose)",
+    "empagliflozin (plasma)",
+    "metformin (plasma)"
+  ],
+  "NOT_distinguishable_from_50pct_line": {
+    "MS bariatric (plasma)": {
+      "pct": 54.92,
+      "wilson_ci": [
+        48.89,
+        60.81
+      ],
+      "binom_p": 0.124
+    },
+    "metformin (plasma)": {
+      "pct": 53.67,
+      "wilson_ci": [
+        48.01,
+        59.23
+      ],
+      "binom_p": 0.225
+    },
+    "empagliflozin (plasma)": {
+      "pct": 51.81,
+      "wilson_ci": [
+        48.41,
+        55.2
+      ],
+      "binom_p": 0.314
+    },
+    "GSE273902 (blood)": {
+      "pct": 51.47,
+      "wilson_ci": [
+        49.73,
+        53.22
+      ],
+      "binom_p": 0.101
+    }
+  },
+  "ROBUST_ns_under_BOTH_baselines": [
+    "MS bariatric (plasma)",
+    "empagliflozin (plasma)"
+  ],
+  "baseline_disagreement": [
+    "GSE273902 (blood)",
+    "metformin (plasma)"
+  ],
+  "flips_on_centring": [
+    "GSE273902 (blood)",
+    "LCD DiOGenes (adipose)",
+    "metformin (plasma)"
+  ],
+  "FINDING_1": "The review's option (i)/(ii) is admissible but WEAK, and it works against the manuscript where it matters: on the exact binomial against the 50% line, 4 of 13 contexts are NOT distinguishable from chance (MS bariatric (plasma) 54.92%, P=0.12, metformin (plasma) 53.67%, P=0.23, empagliflozin (plasma) 51.81%, P=0.31, GSE273902 (blood) 51.47%, P=0.10). Every one of them is a small-n plasma or blood panel.",
+  "FINDING_2": "A second baseline that additionally conditions on each panel's marginal sign balance (p0, range 47.0-53.2%, closed form 0.5*(1-A*R), confirmed against permutation) is a DIFFERENT estimand, not a correction: P(rev>0) is post-treatment and not ancillary, so conditioning on it conditions away part of a genuine global restorative shift. Only conclusions agreeing under BOTH baselines are relied on. Robustly not-distinguishable-from-chance under both: ['MS bariatric (plasma)', 'empagliflozin (plasma)']. Baseline-dependent (do NOT claim): ['GSE273902 (blood)', 'metformin (plasma)'].",
+  "FINDING_3": "Empagliflozin is the only context whose observed percentage falls below its own p0 (90% of EMPEROR plasma proteins rise). That comparison is NOT relied on: it is sensitive to whether the global rise is restorative biology or a concentration effect \u2014 under median-centring the contexts that change significance are ['GSE273902 (blood)', 'LCD DiOGenes (adipose)', 'metformin (plasma)']. The baseline-independent statement is the weaker one: empagliflozin is not distinguishable from chance (P = 0.31 vs the 50% line; P = 0.20 vs p0).",
+  "FINDING_4": "No correlation-respecting interval is available for these contexts, and the \"correlation-preserving permutation intervals\" offered as a fallback in the draft response letter cannot be delivered as described. A gene-label permutation randomises gene identity, so inter-mark correlation cannot enter its null BY CONSTRUCTION; its SD is deterministic given the margins, perm_SD/binom_SD = 4*sqrt(a(1-a)b(1-b)) (closed form matches simulation to 0.008 here), equal to ~1 only when both margins are balanced. The observed ratio is therefore an arithmetic identity, not evidence. A correlation-respecting interval needs subject-level resampling, and these panels are published per-mark summary effects."
+}

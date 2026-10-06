@@ -18,7 +18,7 @@ same two):
               scenario, so the two analyses share one "weight-loss-only" panel set.
 Empagliflozin/EMPEROR is a proteome SGLT2i panel; the transcriptome tissue-pair set never
 contains it, so it is not a factor here (the determinant null is transcriptome-powered — the
-proteome determinant is inconclusive by design, MDE~0.19; empagliflozin's intervention behaviour
+proteome determinant is inconclusive by design, 80%-power MDE~0.24; empagliflozin's intervention behaviour
 is examined separately in the intervention/Fig-5 analysis, not here).
 
 Writes:

@@ -122,7 +122,11 @@ for layer in ['transcriptome','proteome']:
     sub=coef[coef.layer==layer]
     for f,g in sub.groupby('feature'):
         if len(g)<2: continue
-        br,ci,k,Q,t2=hk(g.beta.values,g.se.values); mde=ci  # half-width ~ MDE at this k
+        br,ci,k,Q,t2=hk(g.beta.values,g.se.values)
+        # MDE at 80% power, two-sided alpha 0.05, on the same Hartung-Knapp t(k-1) reference as the CI:
+        # (t.975 + t.80) x SE. Was mde=ci (the 95% CI half-width = effect just reaching P<0.05, ~50% power);
+        # corrected 2026-10-06 to the conventional definition the manuscript uses elsewhere.
+        mde=ci*(stats.t.ppf(0.975,k-1)+stats.t.ppf(0.80,k-1))/stats.t.ppf(0.975,k-1)
         df=k-1; I2=max(0.0,(Q-df)/Q)*100 if Q>0 else 0.0  # I2 from Cochran Q; tau2 = t2 (DL) hk uses
         mrows.append(dict(layer=layer,feature=f,k=k,pooled_beta=br,ci_halfwidth=ci,mde=mde,
             inconclusive=bool(ci>0.1),Q=Q,df=df,I2=I2,tau2=t2,
@@ -133,5 +137,5 @@ for layer in ['transcriptome','proteome']:
     big=s[s.ci_halfwidth<abs(s.pooled_beta)]
     print(f'    features whose CI excludes 0: {list(big.feature) if len(big) else "NONE"}')
 tk=int(M[M.layer=='transcriptome'].k.max()) if len(M[M.layer=='transcriptome']) else 0
-print(f'\nFRAMING: transcriptome meta now k={tk} (MDE~0.03 SD) = a POWERED null on intrinsic determinants; proteome k=3 (MDE~0.19) still power-limited/supporting.')
+print(f'\nFRAMING: transcriptome meta now k={tk} (80%-power MDE~0.018 SD) = a POWERED null on intrinsic determinants; proteome k=3 (MDE~0.24) still power-limited/supporting.')
 print('Only consistent (CI-excl-0) hit = arch_nsig (#cis-eQTL signals) beta~-0.03 = TRIVIALLY small; tau SIGN-FLIPS across 4 contexts -> NOT a universal determinant.')

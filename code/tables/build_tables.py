@@ -24,6 +24,7 @@ def write_sheet(wb, name, title, note, df, widths, center_cols=()):
     for i,(_,row) in enumerate(df.iterrows(),hr+1):
         for j,col in enumerate(df.columns,1):
             v=row[col]; c=ws.cell(i,j,'' if pd.isna(v) else v); c.font=BODY; c.border=BORDER
+            if isinstance(col,str) and (col.startswith('MDE') or col.startswith('Pooled β')) and isinstance(v,float): c.number_format='0.0000'  # 4 dp shown (0.0270, not 0.027)
             c.alignment=CENTER if col in center_cols else LEFT
     for j,w in enumerate(widths,1): ws.column_dimensions[get_column_letter(j)].width=w
     ws.freeze_panes=ws.cell(hr+1,1)
@@ -124,20 +125,20 @@ dm['n genes (median)']=dm['n_genes_median'].astype(int)
 def _predicts(r):
     # A "no" verdict is only defensible where the interval can actually EXCLUDE a meaningful effect.
     # The proteome causal-status row previously read "no (|β| < 0.03)" on a CI of (-0.069, +0.089)
-    # and an MDE of 0.079 — i.e. it asserted a null the data cannot support, which is the same
+    # and a CI half-width of 0.079 (80%-power MDE 0.098) — i.e. it asserted a null the data cannot support, which is the same
     # underpowered-null-as-equivalence error the paper corrects elsewhere. The verdict is therefore
     # driven by CI containment within the ±0.05 SESOI, not by |β| alone.
     # The rare-binary carve-out is TRANSCRIPTOME-ONLY, and the layer condition is load-bearing:
     # causal status is carried by 9 of 18,615 transcripts (0.05%, SD_x~0.022 -> the ~50x compression S14
     # documents) but by 123 of 1,463 proteins (8.4%, SD_x~0.28 -> no meaningful compression). The proteome
     # row must therefore fall through to the CI test and read "inconclusive", like every other proteome
-    # coefficient: its problem is the underpowered k=3 arm (MDE 0.079), not standardization.
+    # coefficient: its problem is the underpowered k=3 arm (80%-power MDE 0.098), not standardization.
     if r['feature']=='causal_nonEGFR' and r['layer']=='transcriptome':
         return 'Rare binary — underpowered'
     ci_lo, ci_hi = r.pooled_beta - r.ci_halfwidth, r.pooled_beta + r.ci_halfwidth
     if r['inconclusive'] or ci_lo < -0.05 or ci_hi > 0.05:
         # "underpowered" was applied to every inconclusive row, including tissue-specificity, whose
-        # MDE (0.035) sits INSIDE the SESOI -- it is not underpowered, its interval is widened by
+        # 80%-power MDE (0.049) sits INSIDE the SESOI -- it is not underpowered, its interval is widened by
         # I2 = 96.9%. Name which of the three reasons actually applies, from this row's own numbers.
         if r.mde > 0.05:
             return 'Inconclusive — underpowered (MDE exceeds SESOI)'
@@ -162,18 +163,22 @@ _T1COLS=['Feature','Pooled β (SD)','95% CI','MDE (SD)','I² (%)','Practical-equ
 # Round 7 P0-2: main Table 1 is the powered transcriptome arm only, at portrait width. The constant Layer
 # ("transcriptome (k=9)") and per-panel gene count (~18,615) columns are folded into the legend rather than
 # repeated down every row; the underpowered plasma-proteome arm moves to the 'Table 1 - proteome' sheet.
-t1tx=dm[dm['layer']=='transcriptome'][_T1COLS]
+# Round 8 P0: the rare-binary genetic causal-status row is NOT tabulated among the continuous features
+# (its standardized CI sits inside the SESOI only through predictor-variance compression, which a reader
+# scanning the equivalence column could misread as equivalence); it is reported separately in the caption,
+# in Fig 3b and in Supplementary Tables 8/14, and stays in the heterogeneity/proteome/S8/S9/S10 sheets.
+t1tx=dm[(dm['layer']=='transcriptome') & (dm['feature']!='causal_nonEGFR')][_T1COLS]
 write_sheet(wb,'Table 1','Table 1 | Portable mark-intrinsic features do not predict practically meaningful transcriptome reversibility (determinant meta-analysis)',
   "Standardized determinant coefficients for the powered transcriptome arm — nine contexts across four tissues, a median of ~18,615 genes per panel (HC3 OLS per panel, measurability-residualized outcome; Hartung-Knapp random-effects meta across panels). "
-  "Every continuous mark-intrinsic feature has |pooled β| < 0.029 SD against median MDE 0.013 SD, none reaching the ±0.05 SD SESOI. Verdicts are assigned by containment of the 95% CI within the ±0.05 SD SESOI, not by |β| alone: tissue specificity (τ) has |β| = 0.026 but its interval reaches +0.061, so it reads inconclusive rather than equivalent, matching Supplementary Table 9. "
-  "Genetic causal status is a rare 0/1 feature (9 transcripts); its standardized coefficient is compressed by the small predictor variance and is not the primary interpretable contrast for this rare binary predictor and is not evaluated against the continuous-feature equivalence bound (interpretable raw contrast −0.18 SD, 95% CI −0.37 to +0.01, underpowered rather than equivalent; Supplementary Table 14). "
+  f"Every continuous and common binary mark-intrinsic feature has |pooled β| < 0.029 SD against median nominal 80%-power MDE {dm.loc[dm['layer']=='transcriptome','mde'].median():.3f} SD across all transcriptome features ({dm.loc[(dm['layer']=='transcriptome')&(dm['feature']!='causal_nonEGFR'),'mde'].median():.3f} SD across those tabulated), none reaching the ±0.05 SD SESOI. Verdicts are assigned by containment of the 95% CI within the ±0.05 SD SESOI, not by |β| alone: tissue specificity (τ) has |β| = 0.026 but its interval reaches +0.061, so it reads inconclusive rather than equivalent, matching Supplementary Table 9. "
+  "Genetic causal status is a rare 0/1 feature (9 transcripts); its standardized coefficient is compressed by the small predictor variance and is not the primary interpretable contrast for this rare binary predictor and is not evaluated against the equivalence bound for the continuous and common binary features (interpretable raw contrast −0.18 SD, 95% CI −0.37 to +0.01, underpowered rather than equivalent; Supplementary Table 14). "
   "The underpowered plasma-proteome determinant arm (k = 3, every feature inconclusive) is in the ‘Table 1 — proteome’ sheet; per-feature τ² and Cochran's Q are in the ‘Table 1 — heterogeneity’ sheet. Source: supplementary_tables/determinant_meta.tsv.",
   t1tx,[30,13,21,11,9,34],
   center_cols={'Pooled β (SD)','MDE (SD)','I² (%)'})
 # Plasma-proteome determinant arm, moved out of the readable main table (underpowered k=3, all inconclusive).
 t1pr=dm[dm['layer']=='proteome'][_T1COLS]
 write_sheet(wb,'Table 1 - proteome','Table 1 (plasma proteome) | Determinant coefficients in the underpowered plasma-proteome arm',
-  "The same determinant model in the plasma proteome (three contexts). This arm is underpowered — median MDE 0.079 SD, wide confidence intervals — so every feature is inconclusive and the arm cannot call its own determinant null; it is reported as supporting, separate from the powered transcriptome test in main Table 1. Columns as in main Table 1. Source: supplementary_tables/determinant_meta.tsv.",
+  f"The same determinant model in the plasma proteome (three contexts). This arm is underpowered — median nominal 80%-power MDE {dm.loc[dm['layer']=='proteome','mde'].median():.2f} SD, wide confidence intervals — so every feature is inconclusive and the arm cannot call its own determinant null; it is reported as supporting, separate from the powered transcriptome test in main Table 1. Columns as in main Table 1. Source: supplementary_tables/determinant_meta.tsv.",
   t1pr,[30,13,21,11,9,34],
   center_cols={'Pooled β (SD)','MDE (SD)','I² (%)'})
 
@@ -283,7 +288,7 @@ durtab=sigd.reindex(sigd.rev2.abs().sort_values(ascending=False).index).head(60)
 durtab[['rev2','rev5','ratio']]=durtab[['rev2','rev5','ratio']].round(3)
 durtab.columns=['Gene','2-yr reversal','5-yr reversal','5yr/2yr ratio','Class']
 write_sheet(wb,'S7 - durable reversers','Supplementary Table 7 | Adipose durable vs rebound reversers (RYGB, 2yr→5yr; canonical genes)',
-  'Top-60 significant 2-yr reversers (canonical HGNC genes; GSE199063 Affymetrix, AceView novel transcripts excluded). durable = 5yr/2yr ratio>0.7; rebound <0.3. Source: supplementary_tables/durability_GSE199063.tsv.',
+  'Top-60 significant 2-yr reversers (annotated canonical gene symbols; GSE199063 Affymetrix, AceView novel transcripts excluded). durable = 5yr/2yr ratio>0.7; rebound <0.3. Source: supplementary_tables/durability_GSE199063.tsv.',
   durtab,[14,14,14,14,10],center_cols={'2-yr reversal','5-yr reversal','5yr/2yr ratio','Class'})
 
 # =====================================================================================
@@ -353,7 +358,7 @@ s9=to[['Feature','Pooled β (SD)','SE','90% CI','TOST P (±0.05 SD)','Equivalent
        'TOST P (±0.03 SD)','Equivalent ±0.03','I² (%)']]
 write_sheet(wb,'S9 - equivalence (TOST)','Supplementary Table 9 | Formal practical-equivalence testing (two one-sided tests, TOST)',
   'Equivalence of each transcriptome determinant coefficient to zero against a symmetric SESOI of ±0.05 SD (primary) and ±0.03 SD (secondary), specified for the equivalence analysis. '
-  f'Across the continuous determinant coefficients, {_n05} of {_k} are statistically equivalent within ±0.05 SD (TOST P<0.05) and {_n03} of {_k} within ±0.03 SD; only {_incon.lower()} is inconclusive '
+  f'Across the continuous and common binary determinant coefficients, {_n05} of {_k} are statistically equivalent within ±0.05 SD (TOST P<0.05) and {_n03} of {_k} within ±0.03 SD; only {_incon.lower()} is inconclusive '
   '(I²=96.9%, CI too wide), consistent with its dynamic-range-covariate role. Genetic causal status is displayed for completeness but is a rare 0/1 binary (9 transcripts) interpreted separately '
   '(Supplementary Table 14; Fig S8 / Additional file 10): its 90% CI lies inside the SESOI only because the standardized coefficient is compressed by the small predictor variance, so its equivalence '
   'verdict is reported as NA rather than Yes; on the interpretable '
@@ -373,7 +378,7 @@ mo=mo.sort_values(['Feature','_mo'])
 s10=mo[['Feature','Mode','k','Pooled β (SD)','95% CI','I² (%)']]
 write_sheet(wb,'S10 - determinant modes','Supplementary Table 10 | Determinant null under three measurability-adjustment schemes',
   'Determinant meta-analysis re-estimated under three measurability-adjustment schemes: unadjusted, measurability as a covariate, and measurability-residualized outcome (the canonical primary). '
-  'The genetic causal-status standardized coefficient is stable across all three modes (β = −0.003 / −0.004 / −0.004); this standardized value is compressed by the rare-binary predictor and is not the primary interpretable contrast for this rare binary predictor and is not evaluated against the continuous-feature equivalence bound (interpretable raw contrast −0.18 SD; Supplementary Table 14), and no continuous feature reaches a moderate effect under any scheme '
+  'The genetic causal-status standardized coefficient is stable across all three modes (β = −0.003 / −0.004 / −0.004); this standardized value is compressed by the rare-binary predictor and is not the primary interpretable contrast for this rare binary predictor and is not evaluated against the equivalence bound for the continuous and common binary features (interpretable raw contrast −0.18 SD; Supplementary Table 14), and no continuous or common binary feature reaches a moderate effect under any scheme '
   '(global max |β| = 0.040, druggability unadjusted). The two annotation features exceeding 0.03 SD without residualization (druggability, secreted-protein status) are abundance-correlated and shrink '
   'once measurability is modelled - residualization removes an abundance confound rather than manufacturing the null. Source: supplementary_tables/determinant_modes.tsv.',
   s10,[30,24,7,14,22,9],
@@ -524,7 +529,7 @@ write_sheet(wb,'S14 - causal status effects','Supplementary Table 14 | Genetic c
   'These are the interpretable raw effect sizes underlying the reframed causal-status determinant. The raw group SMD is −0.18 SD (95% CI −0.37 to +0.01, includes zero); directionally concordant '
   'after multivariable adjustment (−0.19 SD) and in the fairer nominatable universe (−0.12 SD). The standardized anchor coefficient (−0.0036 SD) reproduces the canonical determinant meta-analysis but is '
   'compressed by the predictor SD (SD_x≈0.020) and is not the primary interpretable contrast for this rare binary predictor. The adjusted raw coefficient excluded zero nominally (−0.188, 95% CI −0.3534 to −0.0226), but that estimate rests on nine nominated genes, changed under universe restriction, and was not supported by the unadjusted or nominatable-universe contrasts; we therefore treat it as non-robust and underpowered rather than as evidence of a stable causal-status effect. No specification gives an association that is both significant and adequately powered: the estimates rest on nine genes with wide intervals, so genetic '
-  'causal status is underpowered for reversibility rather than shown equivalent to zero (unlike the continuous intrinsic features). Source: supplementary_tables/causal_status_effect.tsv.',
+  'causal status is underpowered for reversibility rather than shown equivalent to zero (unlike the continuous and common binary intrinsic features). Source: supplementary_tables/causal_status_effect.tsv.',
   s14,[42,26,11,22,7,58],center_cols={'Pooled','k'})
 
 # ---------- S15: true-weight-loss-only sensitivity (determinant null + tissue organization) ----------
@@ -612,7 +617,7 @@ write_sheet(wb,'S16 - restoration uncertainty',
   'Only verdicts agreeing under both baselines are relied on; the two that disagree (metformin, blood) are marked and no claim rests on them. Empagliflozin is not distinguishable from '
   'chance under the 50% line (P = 0.31), under p0 (P = 0.20), or after median-centring (P = 0.09) — the one baseline-independent conclusion among the near-chance contexts. '
   'CAVEAT ON THE INSTRUMENT ITSELF: a binomial interval treats marks as independent replicates, which they are not, and the relevant replication unit is the subject, not the mark; '
-  'a gene-label permutation cannot repair this because it randomises gene identity, so inter-mark correlation cannot enter its null by construction '
+  'a gene-label permutation cannot repair this because it randomizes gene identity, so inter-mark correlation cannot enter its null by construction '
   '(its SD is deterministic given the margins, perm_SD/binom_SD = 4*sqrt(a(1-a)b(1-b))). A correlation-respecting interval would require subject-level resampling, which these '
   'published per-mark summary panels do not permit. The percentages therefore anchor to the primary analysis scripts (max |delta| 0.43 pp) but are reported with "near-random" wording '
   'rather than as precisely-bounded estimates. Source: supplementary_tables/restoration_uncertainty.tsv.',

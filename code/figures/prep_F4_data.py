@@ -68,9 +68,7 @@ sig=d[d.p2<0.05].copy()                     # '96%' = sign-retained among p<0.05
 sign_ret=float((np.sign(sig.rev5)==np.sign(sig.rev2)).mean())
 samp=sig.sample(min(4000,len(sig)),random_state=1)[['gene','rev2','rev5']]
 samp.to_csv(os.path.join(OUT,'F4c_durability_adipose_points.csv'),index=False)
-pd.DataFrame([{'spearman_all':sp_all,'n_all':len(d),'sign_retained_sig':sign_ret*100,'n_sig':len(sig),
-              'prot_spearman_2_12yr':0.6706,'prot_sign_retained':83.74,'prot_mag_ratio':1.0389,'prot_n_sig':910}]
-            ).to_csv(os.path.join(OUT,'F4c_durability_summary.csv'),index=False)
+# (durability summary is written below, once the proteome statistics have been computed)
 
 # e) proteome 2yr->12yr durability (Yousri RYGB SomaLogic) — robust-z scatter (12-year horizon)
 def _loadY(f):
@@ -83,11 +81,23 @@ def _rz(s): return s/(1.4826*(s-s.median()).abs().median())
 yj=pd.DataFrame({'gene':y2.loc[ov,'gene'].astype(str),
                  'z2':_rz(y2.loc[ov,'rev_beta']).values,'z12':_rz(y12.loc[ov,'rev_beta']).values}).dropna()
 yj.sample(min(1200,len(yj)),random_state=2).to_csv(os.path.join(OUT,'F4d_yousri_points.csv'),index=False)  # panel d = proteome durability
+# Proteome durability statistics, COMPUTED here (they were typed constants 0.6706 / 83.74 / 1.0389 / 910, and the
+# legend's "statistics use the full n" was true only of rho; 2026-10-06). rho uses all overlapping proteins;
+# sign retention and the median |12y|/|2y| magnitude ratio use the proteins with a significant 2-year reversal
+# (rev_q < 0.10), mirroring the adipose "96% of the significant two-year reversals".
+b2=y2.loc[ov,'rev_beta']; b12=y12.loc[ov,'rev_beta']; ok=b2.notna()&b12.notna(); b2,b12=b2[ok],b12[ok]
+psig=(y2.loc[b2.index,'rev_q']<0.10).values
+prot={'prot_spearman_2_12yr':stats.spearmanr(b2,b12).correlation,'prot_n_all':int(len(b2)),
+      'prot_sign_retained':float((np.sign(b12[psig])==np.sign(b2[psig])).mean()*100),
+      'prot_mag_ratio':float(np.median(np.abs(b12[psig])/np.abs(b2[psig]))),'prot_n_sig':int(psig.sum())}
+pd.DataFrame([{'spearman_all':sp_all,'n_all':len(d),'sign_retained_sig':sign_ret*100,'n_sig':len(sig),**prot}]
+            ).to_csv(os.path.join(OUT,'F4c_durability_summary.csv'),index=False)
 
 # d) methylation restoration = age-drift-confounded caution (axis-correlation rises with sampling interval)
 ad=R('orphan/methylation_age_drift.tsv')
 ad['interval_mo']=ad['panel'].map({'drift2':3,'directplus':18})
 ad['cohort']=ad['panel'].map({'drift2':'DRIFT2','directplus':'DIRECT-PLUS'})
 ad[['cohort','interval_mo','spearman_delta_bmi']].to_csv(os.path.join(OUT,'F4e_methyl_age_drift.csv'),index=False)  # panel e = methylome caution
-print('F4 source data written. medR pro %.3f met %.3f | adipose dur %.3f sign %.1f%% | prot dur 0.671/83.7%%/1.04x'%(
-    pro.R_restoration.median(),met.R_restoration.median(),sp_all,sign_ret*100))
+print('F4 source data written. medR pro %.3f met %.3f | adipose dur %.3f sign %.1f%% | prot dur %.3f (n=%d) / %.1f%% / %.3fx (q<0.10, n=%d)'%(
+    pro.R_restoration.median(),met.R_restoration.median(),sp_all,sign_ret*100,
+    prot['prot_spearman_2_12yr'],prot['prot_n_all'],prot['prot_sign_retained'],prot['prot_mag_ratio'],prot['prot_n_sig']))

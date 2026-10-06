@@ -28,8 +28,8 @@ SESOI (pre-declared, not data-tuned)
 PRIMARY  +/-0.05 SD.  Biological justification: the reversibility score is a rank-INT
   standardized quantity; 0.05 SD is a negligible fraction of its dynamic range and is SMALLER
   than the smallest effect the paper interprets anywhere, yet sits ABOVE every feature's
-  minimum detectable effect (median transcriptome MDE ~0.013 SD; even the largest feature
-  MDEs ~0.02-0.035 SD remain below 0.05), so the study resolves effects finer than the SESOI
+  minimum detectable effect (median transcriptome 80%-power MDE ~0.018 SD; even the largest feature
+  MDE, 0.049 SD for tissue specificity, remains below 0.05), so the study resolves effects finer than the SESOI
   and equivalence within +/-0.05 SD is a well-powered claim. An effect under 0.05 SD cannot
   move a determinant story.
 SECONDARY (stricter) +/-0.03 SD = the LARGEST observed pooled |beta| across the 13

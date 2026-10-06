@@ -128,79 +128,13 @@ for supp, af in [("S7",9),("S8",10),("S9",11)]:
 # lossless recompression reaches only 32.3 MiB and a per-layer split still leaves the methylation
 # layer at 29.6 MiB, so it is deposited with the analysis code under doi:10.5281/zenodo.21988803 and cited in
 # "Availability of data and materials" instead. There is no Additional file 12.
-# 06 source data
-sd = sorted(glob.glob(os.path.join(SD,"*.csv")))
-for f in sd: cp(f, "06_source_data/"+os.path.basename(f))
-# causal-status effect-size table = source for Supplementary Table 14
-cp(os.path.join(RES,"causal_status_effect.tsv"), "06_source_data/causal_status_effect.tsv")
-# true-weight-loss-only sensitivity = source for Supplementary Table 15
-for f in ("determinant_meta_wlonly.tsv","context_wlonly.tsv"):
-    cp(os.path.join(RES,"sensitivity_wlonly",f), "06_source_data/"+f)
-# restoration uncertainty (binomial CI / permutation calibration) = source for Supplementary Table 16
-# and for the open-circle "not distinguishable from chance" flags in Figure 4b
-for f in ("restoration_uncertainty.tsv","between_context_spread.tsv","restoration_uncertainty_summary.json"):
-    cp(os.path.join(RES,"restoration_uncertainty",f), "06_source_data/"+f)
-# --- source-data manifest, naming the GENERATING SCRIPT per file ------------------------------------
-# The Availability statement promises "a manifest naming the script that generates each" panel file. The
-# render_*.{R,py} scripts READ these CSVs (rd()/read.csv) — they do NOT write them; the WRITERS are the
-# prep_*.py panels plus a few render scripts that also emit their own data, and the src/ engines for the
-# supplementary-table TSVs. We scan those writers' write idioms so the mapping cannot silently drift, then
-# ASSERT every plotted-panel file has a named generator and refuse to build otherwise.
-_PY_W = re.compile(r"""(?:to_csv|to_json)\(\s*os\.path\.join\([^,]+,\s*f?['"]([\w./{}-]+\.(?:csv|tsv|json))['"]""")
-_PY_J = re.compile(r"""open\(\s*os\.path\.join\([^,]+,\s*f?['"]([\w./{}-]+\.json)['"]""")
-_R_W = re.compile(r"""(?:write\.csv|fwrite|write_tsv)\([\s\S]*?file\.path\(SD,\s*f?['"]([\w./{}-]+\.(?:csv|tsv))['"]""")
-def _gen_matchers():
-    out = []
-    writers = (glob.glob(os.path.join(FIG, "prep_*.py"))
-               + [os.path.join(FIG, s) for s in ("render_F2.R", "render_F3.py", "render_S7.R", "render_S8.R")]
-               + [os.path.join(SIG, "src", s) for s in ("restoration_uncertainty.py",
-                  "determinant_sensitivity_wlonly.py", "context_sensitivity_wlonly.py")])
-    for w in writers:
-        if not os.path.exists(w):
-            continue
-        txt = open(w, encoding="utf-8").read(); rel = os.path.relpath(w, SIG).replace("\\", "/")
-        for tmpl in set(_PY_W.findall(txt)) | set(_PY_J.findall(txt)) | set(_R_W.findall(txt)):
-            rx = "^" + re.sub(r"\\\{[^}]*\\\}", "[^/]+", re.escape(os.path.basename(tmpl))) + "$"
-            out.append((re.compile(rx), rel))
-    out.append((re.compile(r"^F3.+\.csv$"), "manuscript/figures/render_F3.py"))  # F3 written via nm+'.csv'
-    return out
-_GEN_M = _gen_matchers()
-_GEN_EXPLICIT = {  # verified writers the os.path.join idiom scan does not reach, or files with no in-tree generator
-    "causal_status_effect.tsv": "src/causal_status_effect.py",           # writes via a S('results/...') path helper
-    "per_mark_atlas.parquet": "src/build_per_mark_atlas.py",
-    "between_context_spread.tsv": "(precomputed restoration intermediate; no generating script in this release)",
-}
-def _gen_for(fn):
-    hits = sorted({rel for rx, rel in _GEN_M if rx.match(fn)})
-    if len(hits) > 1:
-        raise SystemExit(f"REFUSING TO BUILD — source-data file {fn!r} has >1 candidate generator: {hits}")
-    return hits[0] if hits else _GEN_EXPLICIT.get(fn)
-_BACKS = {
-    "causal_status_effect.tsv": "Supplementary Table 14 (genetic causal-status effect sizes)",
-    "restoration_uncertainty.tsv": "Supplementary Table 16 + the Figure 4b not-distinguishable-from-chance flags",
-    "restoration_uncertainty_summary.json": "Supplementary Table 16 (restoration-uncertainty summary)",
-    "between_context_spread.tsv": "restoration between-context spread (supporting Supplementary Table 16 / Fig. 4b)",
-    "determinant_meta_wlonly.tsv": "Supplementary Table 15 (weight-loss-only determinant sensitivity)",
-    "context_wlonly.tsv": "Supplementary Table 15 (weight-loss-only tissue/variance-partition sensitivity)",
-}
-_shipped_sd = sorted(os.path.basename(f) for f in glob.glob(os.path.join(PKG, "06_source_data", "*"))
-                     if os.path.basename(f) not in ("source_data_manifest.tsv", "PROVENANCE.md"))
-_panel = re.compile(r"(F\d|ED\d|S\d)")
-_rows, _miss = [], []
-for _fn in _shipped_sd:
-    _g = _gen_for(_fn)
-    if _g is None and _panel.match(_fn):
-        _miss.append(_fn)
-    _rows.append((_fn, _BACKS.get(_fn, _fn.split("_")[0]), _g or "n/a"))
-if _miss:
-    raise SystemExit("REFUSING TO BUILD — plotted-panel source-data file(s) without a named generating "
-                     "script (the Availability statement promises one): " + ", ".join(_miss))
-# per_mark_atlas is deposited (not shipped in 06_source_data) but named in the manifest for provenance
-_rows.append(("per_mark_atlas.parquet", "deposited with the analysis code under doi:10.5281/zenodo.21988803 (over the "
-              "20 MB additional-file limit); full 207 MB TSV also in the code repository",
-              _GEN_EXPLICIT["per_mark_atlas.parquet"]))
-wr("06_source_data/source_data_manifest.tsv",
-   "file\tbacks_panel\tgenerating_script\n" + "\n".join(f"{f}\t{b}\t{g}" for f, b, g in _rows) + "\n")
+# 06 source data — the shipped list and the manifest come from source_manifest.py (one implementation, shared
+# with the canonical manuscript/figures/source_data/source_data_manifest.tsv that sync_repo.py deposits).
+import source_manifest as _SM
+for _src, _name in _SM.shipped_sources(): cp(_src, "06_source_data/" + _name)
+_shipped_sd = sorted(os.path.basename(f) for f in glob.glob(os.path.join(PKG, "06_source_data", "*")))
+assert _shipped_sd == sorted(n for _, n in _SM.shipped_sources()), "06_source_data differs from source_manifest.shipped_sources()"
+wr("06_source_data/source_data_manifest.tsv", _SM.manifest_text())
 wr("06_source_data/PROVENANCE.md",
    "# Source data provenance\n\n"
    "Per-panel machine-readable data for every main figure (F1-6) and every Additional-file figure "
@@ -209,8 +143,8 @@ wr("06_source_data/PROVENANCE.md",
    "raw group SMD, multivariable-adjusted, nominatable-universe, and standardized-anchor estimates on the nine causal transcripts). "
    "`determinant_meta_wlonly.tsv` and `context_wlonly.tsv` are the source for Supplementary Table 15 (true-weight-loss-only sensitivity: determinant meta and tissue/variance partition recomputed on diet/CR + bariatric panels only). "
    "The per-mark reversibility atlas (per_mark_atlas.parquet) is deposited with the analysis code under doi:10.5281/zenodo.21988803, "
-   "not as an Additional file, because it exceeds the 20 MB per-file limit; the full 207 MB TSV is in the code repository. "
-   "GSE199063 AceView novel transcripts excluded from gene-level analyses; adipose 2->5yr durability on canonical protein-coding genes. "
+   "not as an Additional file, because it exceeds the 20 MB per-file limit (the 207 MB TSV is not bundled and regenerates from code/analysis/build_per_mark_atlas.py). "
+   "GSE199063 AceView novel transcripts excluded from gene-level analyses; adipose 2->5yr durability on annotated canonical gene symbols. "
    "Table values are in ../05_additional_files/Additional_file_7_Supplementary_Tables.xlsx. Accessions in ../02_cover_declarations/DECLARATIONS.md.\n")
 
 # carry over author-todo (verbatim) from the previous package + README (updated for v3)

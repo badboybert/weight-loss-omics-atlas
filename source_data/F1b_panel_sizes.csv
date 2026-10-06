@@ -1,0 +1,10 @@
+"layer","tissue","total_pairs"
+"methylation","adipose",15
+"transcriptome","adipose",410
+"methylation","blood",501
+"transcriptome","blood",66
+"transcriptome","liver",114
+"methylation","muscle",93
+"transcriptome","muscle",112
+"metabolome","plasma/serum",439
+"proteome","plasma/serum",3239

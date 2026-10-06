@@ -15,6 +15,7 @@ from datetime import datetime
 from docx import Document
 from docx.shared import Pt, Inches, RGBColor
 from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_LINE_SPACING
+from docx.enum.section import WD_ORIENT, WD_SECTION
 from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
 
@@ -67,6 +68,22 @@ def _add_page_number(paragraph):
     for el in (beg, ins, end):
         run._r.append(el)
 _add_page_number(sect.footer.paragraphs[0])
+
+def _new_section(orient):
+    """Start a new section in the given orientation (Round 8: Table 2's seven columns and their long
+    header words — Compartments, Interventions, Transcriptome, heterogeneity — cannot fit portrait
+    without mid-word breaks, so that one table is rendered landscape). Each section carries its own
+    continuous line numbering; the PAGE-field footer is inherited from section 0 (linked)."""
+    s = doc.add_section(WD_SECTION.NEW_PAGE)
+    if orient == "landscape":
+        s.orientation = WD_ORIENT.LANDSCAPE; s.page_width, s.page_height = Pt(792), Pt(612)
+    else:
+        s.orientation = WD_ORIENT.PORTRAIT; s.page_width, s.page_height = Pt(612), Pt(792)
+    for m in ("top_margin", "bottom_margin", "left_margin", "right_margin"):
+        setattr(s, m, Pt(72))
+    _ln = OxmlElement("w:lnNumType"); _ln.set(qn("w:countBy"), "1"); _ln.set(qn("w:restart"), "continuous")
+    s._sectPr.append(_ln)
+    return s
 
 INLINE = re.compile(r"(\*\*[^*]+\*\*|\*[^*]+\*)")
 # Markdown backslash-escapes must be UNESCAPED in plain-text runs, or the literal backslash ships to
@@ -147,6 +164,28 @@ def add_table(rows):
                 p.paragraph_format.space_after = Pt(1)
                 for run in p.runs:
                     run.font.size = Pt(9)
+    # Genome Medicine tables must not split a row across a page, must repeat the header on each page,
+    # and must not fragment a value mid-line. Round 8 P0: main Table 1's "Genetic constraint (LOEUF)"
+    # row split across the 64->65 page boundary with "(LOEUF)" orphaned atop p65 and no repeated
+    # header, and a CI wrapped as "(-0.0396, -" / "0.0178)". cantSplit fixes the split/orphan,
+    # tblHeader repeats the header, and the fixed column widths below stop numeric columns wrapping.
+    # (w:cantSplit must precede w:tblHeader in CT_TrPr — python-docx does not reorder appended children.)
+    def _cantsplit(row):
+        trPr = row._tr.get_or_add_trPr(); trPr.append(OxmlElement("w:cantSplit")); return trPr
+    _cantsplit(t.rows[0]).append(OxmlElement("w:tblHeader"))
+    for row in t.rows[1:]:
+        _cantsplit(row)
+    # Fixed column widths (inches) for the two wide body tables, keyed on the header's first cell, so
+    # the numeric columns hold their values on one line while the text columns wrap at spaces. Sum 6.5"
+    # = the US-Letter text width (612 - 2x72 pt). Other tables keep autofit.
+    _W = {"Feature": [1.2, 0.8, 1.45, 0.75, 0.55, 1.75]}
+    _w = _W.get(header[0])
+    if _w and len(_w) == len(header):
+        t.autofit = False; t.allow_autofit = False
+        _lay = OxmlElement("w:tblLayout"); _lay.set(qn("w:type"), "fixed"); t._tbl.tblPr.append(_lay)
+        for j, wj in enumerate(_w):
+            for cell in t.columns[j].cells:
+                cell.width = Inches(wj)
     doc.add_paragraph()
 
 raw = open(MD, encoding="utf-8").read()
@@ -160,7 +199,12 @@ while i < len(lines):
         while i < len(lines) and lines[i].strip().startswith("|"):
             blk.append(lines[i]); i += 1
         if len(blk) >= 2:
+            _landscape = _split_row(blk[0])[0] == "Layer"   # Table 2 (cohort summary): wide -> landscape
+            if _landscape:
+                _new_section("landscape")
             add_table(blk)
+            if _landscape:
+                _new_section("portrait")
         continue
     if ln_.startswith("# "):
         flat_heading(ln_[2:], 0, center=True)

@@ -1,0 +1,4 @@
+"statistic","value","n"
+"genome-wide Spearman",0.245265794828832,866091
+"Spearman among CpGs with q < 0.10 in both cohorts",0.877714295945722,4196
+"sign concordance, top decile of change in both",0.943684685846988,31004

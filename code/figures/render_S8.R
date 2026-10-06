@@ -3,6 +3,7 @@
 # Equivalent = 90% CI inside the band; inconclusive = CI spills over. Source: results/determinant_tost.tsv.
 suppressMessages({library(ggplot2); library(scales)})
 source("theme_publication_ckm.R")  # bundled alongside this script
+source("figure_style.R")           # house style: DET_LABEL (determinant labels), lab_minus (U+2212 tick labels)
 set_publication_defaults_ckm()
 FIGDIR <- "."
 RES    <- "../../results"
@@ -27,6 +28,10 @@ t$status[t$feature=="causal_nonEGFR"] <- "rare binary (underpowered)"
 t$status  <- factor(t$status, levels=c("equivalent (±0.03 SD)","equivalent (±0.05 SD only)","inconclusive","rare binary (underpowered)"))
 t <- t[order(t$pooled_beta),]
 t$flabel <- factor(t$flabel, levels=t$flabel)     # ascending beta, bottom -> top
+# Plotted labels come from DET_LABEL (figure_style.R) so they match Figures 3a and S3a. `flabel` keeps the earlier
+# wording only because it is a column of the source-data CSV written below, which this render must not change.
+t$dlabel <- factor(unname(DET_LABEL[t$feature]), levels=unname(DET_LABEL[t$feature]))   # same order as flabel
+stopifnot(!anyNA(t$dlabel))
 statcol <- c("equivalent (±0.03 SD)"="#009E73","equivalent (±0.05 SD only)"="#7FBF9B","inconclusive"="#D55E00","rare binary (underpowered)"="#762A83")
 
 # ---- source CSV ----
@@ -34,8 +39,8 @@ write.csv(t[,c("feature","flabel","pooled_beta","se","ci90_lo","ci90_hi","tost_p
                "tost_p_03","equiv03","excl0","status","I2")],
           file.path(SD,"S8_determinant_tost_forest.csv"), row.names=FALSE)
 
-yN <- nlevels(t$flabel)
-p <- ggplot(t, aes(pooled_beta, flabel, color=status)) +
+yN <- nlevels(t$dlabel)
+p <- ggplot(t, aes(pooled_beta, dlabel, color=status)) +
   annotate("rect", xmin=-0.05, xmax=0.05, ymin=0.4, ymax=yN+0.6, fill="grey93") +
   annotate("rect", xmin=-0.03, xmax=0.03, ymin=0.4, ymax=yN+0.6, fill="grey84") +
   geom_vline(xintercept=0, linewidth=0.45, color="grey35") +
@@ -45,13 +50,14 @@ p <- ggplot(t, aes(pooled_beta, flabel, color=status)) +
   geom_point(size=2.3) +
   geom_text(data=subset(t, excl0), aes(x=0.062, label="CI ≠ 0"), hjust=1, size=2.8, color="grey25") +
   scale_color_manual(values=statcol, name="90% CI vs SESOI") +
-  scale_x_continuous(limits=c(-0.066,0.066), breaks=c(-0.05,-0.03,0,0.03,0.05),
-                     labels=c("−0.05","−0.03","0","+0.03","+0.05")) +
+  guides(color=guide_legend(nrow=2)) +
+  scale_x_continuous(limits=c(-0.066,0.066), breaks=c(-0.05,-0.03,0,0.03,0.05), labels=lab_minus) +
   labs(x="pooled determinant coefficient  (standardized β, 90% CI)", y=NULL) +
-  theme(axis.text.y=element_text(size=8.2),
-        legend.position="right",
-        legend.title=element_text(size=7.5), legend.text=element_text(size=7),
-        legend.key.size=unit(9,"pt"))
+  theme(legend.position="bottom",
+        legend.key.size=unit(9,"pt"),
+        legend.key.spacing.x=unit(11,"pt"),
+        legend.title=element_text(margin=margin(r=11)),
+        plot.margin=margin(10,6,7,6,"pt"))
 
 # Round-3: "the equivalence forest is visually overannotated, with long embedded notes and arrows …
 # move most annotation text to the legend; keep the plot as points, intervals, SESOI bands, and a
@@ -60,11 +66,11 @@ p <- ggplot(t, aes(pooled_beta, flabel, color=status)) +
 # "inconclusive"), and the Additional file 10 legend carries the compression argument, the raw
 # contrast (−0.18 SD, 95% CI −0.37 to +0.01) and τ's inconclusive verdict in full. What remains is a
 # single compact tag on the rare-binary row, matching Figure 3a's treatment.
-yid <- setNames(seq_len(yN), levels(t$flabel))
-yc  <- yid[["genetic causal status"]]
+yid <- setNames(seq_len(yN), levels(t$dlabel))
+yc  <- yid[[DET_LABEL[["causal_nonEGFR"]]]]
 p <- p +
   geom_text(data=data.frame(x=-0.0036, y=yc), aes(x=x, y=y), inherit.aes=FALSE,
-            label="rare binary, n = 9", hjust=-0.28, vjust=-1.1, size=2.6, color="#5A2A6E")
+            label="rare binary, n = 9", hjust=-0.28, vjust=-1.1, size=2.65, color="#5A2A6E")
 
-save_figure_ckm(p, "Figure_S8", width_mm=183, height_mm=105, output_dir=FIGDIR)
+save_figure_ckm(p, "Figure_S8", width_mm=183, height_mm=120, output_dir=FIGDIR)
 cat("done S8\n")

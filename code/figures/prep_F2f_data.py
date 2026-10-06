@@ -17,7 +17,9 @@ PAN=[('liver','liver_reversal_table'),('liver','gse48452_liver_reversal_table'),
 byT=defaultdict(list)
 for t,f in PAN:
     p=os.path.join(PROJ,'data/transcriptome',f+'.tsv')
-    if not os.path.exists(p): continue
+    # Fail closed: a missing input used to be skipped, and with none present the script wrote three '(none)'
+    # rows over the frozen F2f_tissue_programs.csv and exited 0 (found in a deposit smoke test, 2026-10-06).
+    if not os.path.exists(p): raise SystemExit(f'prep_F2f_data: missing input {p} - refusing to write F2f')
     d=pd.read_csv(p,sep='\t').drop_duplicates('mark_id'); d=d[~d.mark_id.str.contains(NC,na=False)]
     d['q']=pd.to_numeric(d.get('rev_q',1),errors='coerce'); d['ab']=d.rev_beta.abs()
     d['top']=(d['q']<0.05)&(d['ab']>=d['ab'].quantile(0.95))

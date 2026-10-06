@@ -35,7 +35,9 @@ mc=R('marks_classified_transcriptome.tsv')[['mark_key','meas_mean']]
 j=tx[['mark_key','Z_responsiveness']].merge(mc,on='mark_key',how='inner').dropna()
 rho=spearmanr(j.Z_responsiveness,j.meas_mean).correlation
 j.sample(min(4000,len(j)),random_state=2).to_csv(os.path.join(OUT,'ED1c_measurability.csv'),index=False)
-pd.DataFrame([{'corr':round(rho,3),'n':len(j)}]).to_csv(os.path.join(OUT,'ED1c_corr.csv'),index=False)
+# Full precision: the 3-dp copy (-0.025) printed "-0.02" or "-0.03" depending on the platform's rounding of a
+# binary double; the full value (-0.0248) is unambiguous (2026-10-06).
+pd.DataFrame([{'corr':rho,'n':len(j)}]).to_csv(os.path.join(OUT,'ED1c_corr.csv'),index=False)
 print('k coverage (median):',kcov)
 print('biology signed-Z:', dict(zip(b.gene,b.signed_Z.round(2))))
 print('score-vs-measurability (txn): corr=%.3f n=%d'%(rho,len(j)))

@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this code or data, please cite both the manuscript and this archived software release."
 title: "Analysis code and frozen source data for: A multi-omic atlas reveals context-dependent molecular reversibility after weight loss and cardiometabolic intervention"
 type: software
-version: "1.0"
+version: "1.2"
 doi: 10.5281/zenodo.21988803
 license: MIT
 authors:
@@ -22,7 +22,7 @@ keywords:
   - multi-omics
   - molecular reversibility
   - tissue context
-  - Mendelian randomization
+  - genetic prioritization
   - precision medicine
 preferred-citation:
   type: article
@@ -39,6 +39,6 @@ preferred-citation:
       given-names: Bertrand Chin-Ming
       orcid: "https://orcid.org/0000-0002-2218-7115"
       affiliation: "Department of Biomedical Sciences, College of Medicine, Chang Gung University, Taoyuan City 33302, Taiwan"
-  journal: "Genome Medicine"
+  # journal: add on acceptance
   year: 2026
   # doi: 10.xxxx/xxxxx   # add the article DOI once published.

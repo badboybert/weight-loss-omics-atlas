@@ -2,13 +2,16 @@
 # (a) per-layer Z distributions (folded magnitude); (b) biology face-validity (signed Z); (c) not a measurability proxy.
 suppressMessages({library(ggplot2); library(patchwork); library(scales)})
 source("theme_publication_ckm.R")  # bundled alongside this script
+source("figure_style.R")           # house style: U+2212 minus, fmt_signed, fmt_n
 set_publication_defaults_ckm()
 SD <- "source_data"; rd <- function(p) read.csv(file.path(SD, p), stringsAsFactors=FALSE)
 PRO<-"#0072B2"; TXN<-"#009E73"; METAB<-"#CC79A7"; METH<-"#D55E00"; UP<-"#B2182B"; DN<-"#2166AC"; NEU<-"#333333"
-LC <- c(proteome=PRO, transcriptome=TXN, metabolome=METAB, methylation=METH)
+LC <- c(proteome=PRO, transcriptome=TXN, metabolome=METAB, methylome=METH)
 
 # a) per-layer Z_responsiveness distributions
-za <- rd("ED1a_z_dist.csv"); za$layer <- factor(za$layer, levels=c("methylation","metabolome","transcriptome","proteome"))
+# Layer name "methylome" (D8); source data keeps the key "methylation". Order unchanged.
+za <- rd("ED1a_z_dist.csv"); za$layer <- factor(za$layer, levels=c("methylation","metabolome","transcriptome","proteome"),
+                                                labels=c("methylome","metabolome","transcriptome","proteome"))
 pa <- ggplot(za, aes(Z, layer, fill=layer)) +
   geom_violin(scale="width", color=NA, alpha=0.7, width=0.85) +
   scale_fill_manual(values=LC, guide="none") +
@@ -28,15 +31,15 @@ pb <- ggplot(bi, aes(signed_Z, gene, color=signed_Z>0)) +
   geom_point(size=2.4) +
   scale_color_manual(values=c(`TRUE`=UP, `FALSE`=DN), labels=c("down (toward lean)","up"), name=NULL,
                      breaks=c(FALSE,TRUE)) +
-  scale_x_continuous(limits=c(-3,1.2), breaks=c(-2,-1,0,1)) +
+  scale_x_continuous(limits=c(-3,1.2), breaks=c(-2,-1,0,1), labels=lab_minus) +
   labs(x="signed responsiveness Z", y=NULL) +
   theme(axis.text.y=element_text(face="italic"),
-        # TOP-LEFT: every bottom row (SAA1/SAA2/LEP) has a segment running leftward from 0, so any
-        # bottom placement overlaps the data — and the key is too wide for right-justification to
-        # clear it. Only GDF15 (top row) points rightward, leaving the top-left quadrant empty.
-        legend.position="inside", legend.position.inside=c(0.02,0.98), legend.justification=c(0,1),
-        legend.key.size=unit(7,"pt"), legend.text=element_text(size=6.3),
-        legend.background=element_rect(fill=alpha("white",0.7), color=NA))
+        # ABOVE the panel (Stage 4d): at the theme's 9 pt the key is wider than the empty top-left
+        # quadrant (left of x=0) and, inset, sat on the GDF15 lollipop and the x=0 line; every
+        # bottom row (SAA1/SAA2/LEP) runs leftward from 0, so no inset corner is free.
+        legend.position="top", legend.direction="horizontal",
+        legend.margin=margin(0,0,0,0), legend.box.spacing=unit(3,"pt"),
+        legend.key.size=unit(7,"pt"))
 
 # c) score is not a measurability proxy
 mc <- rd("ED1c_measurability.csv"); cc <- rd("ED1c_corr.csv")
@@ -45,7 +48,7 @@ pc <- ggplot(mc, aes(meas_mean, Z_responsiveness)) +
   geom_smooth(method="lm", se=FALSE, color="black", linewidth=0.5, formula=y~x) +
   scale_y_continuous(limits=c(0,4)) +
   annotate("label", x=Inf, y=4, hjust=1, vjust=1, size=2.8, fill="white", linewidth=0,
-           label=sprintf("ρ = %+.2f  (n=%s)", cc$corr[1], format(cc$n[1],big.mark=","))) +
+           label=sprintf("ρ = %s (%s)", fmt_signed(cc$corr[1], 2, plus=TRUE), fmt_n(cc$n[1]))) +
   labs(x="measurability (mean logCPM)", y="responsiveness Z")
 
 fig <- wrap_plots(pa, pb, pc, ncol=3) +
