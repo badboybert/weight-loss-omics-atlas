@@ -29,7 +29,9 @@ pd.DataFrame(rows).to_csv(os.path.join(OUT,'F5b_semaglutide_corr.csv'),index=Fal
 pd.DataFrame([{'platform':'same','mean_rho':0.128,'k':8},{'platform':'cross','mean_rho':0.146,'k':11}]
             ).to_csv(os.path.join(OUT,'F5b_platform_control.csv'),index=False)
 
-# c) layered plasma core: marker x intervention direction grid (rev_beta sign; direction-only harmonization)
+# c) layered plasma core: marker x intervention grid. rev_beta is each panel's PLATFORM-NATIVE effect (SD units,
+# log2 fold change or treatment-effect beta, by source), so before the five panels share one colour scale it is
+# divided by the SD of that panel's rev_beta across all its proteins (2026-10-07; raw rev_beta kept for provenance).
 panels={'surgery\n(BBS)':'reversal_olink_bbs.tsv','diet\n(DiRECT)':'reversal_somascan_direct.tsv',
         'empagliflozin\n(EMPEROR)':'reversal_emperor.tsv','metformin':'nowak_metformin_proteome_reversal.tsv',
         'sema-\nglutide':'step_semaglutide_proteome_reversal.tsv'}
@@ -38,10 +40,12 @@ grid=[]
 for lab,f in panels.items():
     d=pd.read_csv(os.path.join(PROJ,'data/proteome',f),sep='\t')
     d['k']=d['UniProt'].astype(str).str.split(r'[;,_]').str[0]
+    sd=float(pd.to_numeric(d['rev_beta'],errors='coerce').std())
+    assert np.isfinite(sd) and sd>0, f"{f}: no usable rev_beta spread"
     for uid,g in markers.items():
         r=d[d['k']==uid]
         b=float(r.iloc[0]['rev_beta']) if len(r) else np.nan
-        grid.append({'intervention':lab,'marker':g,'rev_beta':b})
+        grid.append({'intervention':lab,'marker':g,'rev_beta':b,'panel_sd':sd,'rev_scaled':b/sd})
 pd.DataFrame(grid).to_csv(os.path.join(OUT,'F5c_layered_core.csv'),index=False)
 
 # e) intervention-pair reversal-correlation matrix (surgery/diet agree; drugs disagree)

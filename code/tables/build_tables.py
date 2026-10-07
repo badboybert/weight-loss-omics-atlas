@@ -36,8 +36,18 @@ wb=Workbook(); wb.remove(wb.active)
 # ---------- Table 2: cohort & design inventory ----------
 m=RD('panel_manifest_full.tsv').copy()
 m['n_pairs']=m['n_pairs'].apply(lambda x:'—' if x is not None and x<0 else x)   # sig-only corroboration panels: n unknown
-m['contributes_to_score']=m['contributes_to_score'].map({True:'Y',False:'',1:'Y',0:''}).fillna('')
-m['persistence_eligible']=m['persistence_eligible'].map({True:'Y',False:'',1:'Y',0:''}).fillna('')
+# Scores / Persist. come from the score engine's OWN input (results/panel_manifest.tsv, read by score_reversibility.py
+# and classify_marks.py), not from the full manifest's rule flags: the rule marked 7 later-added panels "Scores" (and
+# CENTRAL "Persist.") that the engine never read (2026-10-07).
+_eng=RD('panel_manifest.tsv')
+_SCORE=set(_eng.loc[_eng['contributes_to_score'].astype(bool),'panel']); _PERS=set(_eng.loc[_eng['persistence_eligible'].astype(bool),'panel'])
+m['contributes_to_score']=m['panel'].isin(_SCORE).map({True:'Y',False:''})
+m['persistence_eligible']=m['panel'].isin(_PERS).map({True:'Y',False:''})
+assert _SCORE<=set(m['panel']) and _PERS<=set(m['panel']), "engine panels missing from the full manifest"
+assert _SCORE==set(m.loc[m['contributes_to_score'].astype(bool),'panel']) and _PERS==set(m.loc[m['persistence_eligible'].astype(bool),'panel']), \
+    "panel_manifest_full.tsv Scores/Persist. flags disagree with the engine input (re-run src/build_panel_manifest.py)"
+N_AN=int((m['status'].astype(str).str.upper()=='ANALYZED').sum())
+assert N_AN==39, f"{N_AN} analysed panels; pin is 39 (40 until MTBLS218 was excluded, 2026-10-07)"
 # Determinant-eligibility routing (which panels feed which analysis; the k=9/k=3
 # determinant contexts were previously enumerated only in the Methods). Derived, not hardcoded.
 _dp=RD('determinant_per_panel.tsv')
@@ -70,8 +80,8 @@ _families={  # intervention-family reader summary per layer (qualitative groupin
  'metabolome':'bariatric surgery'}
 _design={'proteome':'within-person & randomized-trial contrasts','transcriptome':'mostly within-person (some trial contrasts)',
  'methylation':'within-person','metabolome':'published within-person effects'}
-_roles={'proteome':'score; restoration; drug comparison; durability','transcriptome':'primary determinant test; context; durability',
- 'methylation':'replication; reversible/persistent pole asymmetry','metabolome':'score; restoration'}
+_roles={'proteome':'score; restoration; drug comparison; durability','transcriptome':'score; primary determinant test; context; durability',
+ 'methylation':'score; replication; reversible/persistent pole asymmetry','metabolome':'score; restoration'}
 _limit={'proteome':'platform & estimand heterogeneity','transcriptome':'panel heterogeneity; bulk-tissue composition',
  'methylation':'q-value-only scoring; age-related drift','metabolome':'few contexts; descriptive'}
 _rows=[]
@@ -83,10 +93,10 @@ for lay in _layorder:
                   'Interventions':_families[lay],'Design / estimand':_design[lay],
                   'Primary roles':_roles[lay],'Key limitation':_limit[lay]})
 t2c=pd.DataFrame(_rows)
-assert t2c['Panels (n)'].sum()==40, f"compact Table 2 panel counts sum to {t2c['Panels (n)'].sum()}, not the 40 analysed"
+assert t2c['Panels (n)'].sum()==N_AN, f"compact Table 2 panel counts sum to {t2c['Panels (n)'].sum()}, not the {N_AN} analysed"
 write_sheet(wb,'Table 2','Table 2 | Cohort and study-design summary',
-  'Reader-facing overview of the 40 analysed human intervention panels, one row per molecular layer; the full per-panel registry (accessions, platforms, '
-  'sample sizes, analysis-routing flags and provenance notes) is the "Table 2 - full registry" sheet. Panel counts are the analysed panels per layer and sum to 40. '
+  f'Reader-facing overview of the {N_AN} analysed human intervention panels, one row per molecular layer; the full per-panel registry (accessions, platforms, '
+  f'sample sizes, analysis-routing flags and provenance notes) is the "Table 2 - full registry" sheet. Panel counts are the analysed panels per layer and sum to {N_AN}. '
   'Compartments and interventions are grouped to reader-facing families. Source: supplementary_tables/panel_manifest_full.tsv.',
   t2c,[14,10,30,40,32,34,30],center_cols={'Panels (n)'})
 
@@ -99,7 +109,7 @@ ed1.columns=['Panel / accession','Layer','Platform','Intervention','Tissue','n (
              'Sig. basis','BMI axis','Baseline SD','Role','Status','Scores','Persist.','Determinant','Note']
 ed1=ed1.sort_values(['Layer','Tissue','Panel / accession'])
 write_sheet(wb,'Table 2 - full registry','Table 2 (full registry) | Per-panel cohort and study-design inventory',
-  'Every human intervention panel analysed (40 analysed; 4 layers; 26 contribute to the reversibility score, 8 persistence-eligible). '
+  f'Every human intervention panel considered ({N_AN} analysed of {len(m)}; 4 layers; {len(_SCORE)} contribute to the reversibility score, {len(_PERS)} persistence-eligible). '
   'The Role, Status, Scores, Persist., BMI axis and Determinant columns route each panel to the analyses it enters: Scores = contributes to the reversibility score; '
   'Persist. = persistence-eligible; BMI axis = restoration-eligible (and the axis source); Determinant = enters the determinant meta-analysis, marked Y (k=9) for the '
   'powered transcriptome contexts and Y (k=3) for the inconclusive plasma-proteome contexts. '
@@ -360,7 +370,7 @@ write_sheet(wb,'S9 - equivalence (TOST)','Supplementary Table 9 | Formal practic
   'Equivalence of each transcriptome determinant coefficient to zero against a symmetric SESOI of ±0.05 SD (primary) and ±0.03 SD (secondary), specified for the equivalence analysis. '
   f'Across the continuous and common binary determinant coefficients, {_n05} of {_k} are statistically equivalent within ±0.05 SD (TOST P<0.05) and {_n03} of {_k} within ±0.03 SD; only {_incon.lower()} is inconclusive '
   '(I²=96.9%, CI too wide), consistent with its dynamic-range-covariate role. Genetic causal status is displayed for completeness but is a rare 0/1 binary (9 transcripts) interpreted separately '
-  '(Supplementary Table 14; Fig S8 / Additional file 10): its 90% CI lies inside the SESOI only because the standardized coefficient is compressed by the small predictor variance, so its equivalence '
+  '(Supplementary Table 14; Additional file 8): its 90% CI lies inside the SESOI only because the standardized coefficient is compressed by the small predictor variance, so its equivalence '
   'verdict is reported as NA rather than Yes; on the interpretable '
   'raw scale it is −0.18 SD (95% CI −0.37 to +0.01) and underpowered — not shown equivalent to zero. Source: supplementary_tables/determinant_tost.tsv.',
   s9,[30,14,11,22,17,18,17,18,9],
@@ -583,6 +593,8 @@ ws15.cell(1,3,'No AutoFilter: this sheet stacks several blocks, and a single fil
 
 # ---------- Supp: restoration uncertainty (round-2: CIs / binomial-permutation P for the 52-54% contexts) ----------
 ru=RD('restoration_uncertainty/restoration_uncertainty.tsv').copy()
+# closed-form p0 vs the permutation null, in percentage points: computed, not typed (a typed '0.02 pp' shipped against 0.06)
+_P0_PERM_PP=float((ru['chance_baseline_p0']-ru['perm_null_mean']).abs().max())
 ru=ru.sort_values('pct_toward_lean',ascending=False)
 s16=pd.DataFrame({
     'Context':ru['context'], 'Tissue':ru['tissue'], 'n marks':ru['n_marks'],
@@ -612,7 +624,7 @@ write_sheet(wb,'S16 - restoration uncertainty',
   'empagliflozin/EMPEROR (52%, P = 0.31) and GSE273902 blood (51.5%, P = 0.10); all four are small-n plasma or blood panels, and all are marked with open circles in Fig. 4b. '
   'A SECOND baseline is reported for robustness only: panels differ in the marginal sign balance of their reversal vector (90% of EMPEROR plasma proteins rise — the documented '
   'plasma-volume-contraction effect of SGLT2 inhibition — versus 84% falling for metformin and 50% for semaglutide), so a random pairing against a sign-imbalanced BMI axis does not '
-  'yield 50% but p0 = P(bmi>0)P(rev<0) + P(bmi<0)P(rev>0), here 47.0-53.2% (closed form; confirmed against a 10,000-fold gene-label permutation to 0.02 pp). '
+  f'yield 50% but p0 = P(bmi>0)P(rev<0) + P(bmi<0)P(rev>0), here 47.0-53.2% (closed form; confirmed against a 10,000-fold gene-label permutation to {_P0_PERM_PP:.2f} pp). '
   'p0 is a DIFFERENT ESTIMAND, not a correction to 50%: P(rev>0) is post-treatment and not ancillary, so conditioning on it conditions away part of a genuine global restorative shift. '
   'Only verdicts agreeing under both baselines are relied on; the two that disagree (metformin, blood) are marked and no claim rests on them. Empagliflozin is not distinguishable from '
   'chance under the 50% line (P = 0.31), under p0 (P = 0.20), or after median-centring (P = 0.09) — the one baseline-independent conclusion among the near-chance contexts. '

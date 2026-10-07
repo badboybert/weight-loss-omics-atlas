@@ -58,10 +58,12 @@ DIM <- list(single_col_mm = 89, double_col_mm = 183, max_height_mm = 240)
 save_figure_ckm <- function(plot, filename_base, width_mm = 183, height_mm = 120,
                             dpi = 300, output_dir = "../results/figures/") {
   if (!dir.exists(output_dir)) dir.create(output_dir, recursive = TRUE)
-  ggsave(file.path(output_dir, paste0(filename_base, ".pdf")), plot,
-         width = width_mm, height = height_mm, units = "mm", device = cairo_pdf)
-  ggsave(file.path(output_dir, paste0(filename_base, ".png")), plot,
-         width = width_mm, height = height_mm, units = "mm", dpi = dpi)
+  pdf_path <- file.path(output_dir, paste0(filename_base, ".pdf"))
+  ggsave(pdf_path, plot, width = width_mm, height = height_mm, units = "mm", device = cairo_pdf)
+  # The PNG is a rasterisation of the PDF master (poppler via pdftools), not a second ggsave: the PNG device laid
+  # text out with its own metrics, so every docx-embedded twin was a different layout from the gated PDF (2026-10-07).
+  bm <- pdftools::pdf_render_page(pdf_path, page = 1, dpi = dpi, numeric = TRUE)
+  png::writePNG(bm, file.path(output_dir, paste0(filename_base, ".png")), dpi = dpi)
   message(sprintf("Saved %s.{pdf,png} (%g x %g mm)", filename_base, width_mm, height_mm))
 }
 

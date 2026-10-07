@@ -45,7 +45,7 @@ PANELS = [
  dict(file='data/metabolome/bbs_reversal_metabolon.tsv', layer='metabolome', platform='Metabolon', intervention='bariatric', tissue='serum', n_pairs=264, bmi_axis='ondisk_bmi_mr', base_sd='missing_summary'),
  dict(file='data/metabolome/reversal_raw/bagheri_reversal.tsv', layer='metabolome', platform='Metabolon', intervention='bariatric', tissue='plasma', n_pairs=104, bmi_axis='borrow_bbs', base_sd='missing_summary'),
  dict(file='data/metabolome/reversal_raw/palau_reversal.tsv',   layer='metabolome', platform='Biocrates', intervention='bariatric', tissue='serum', n_pairs=None, bmi_axis='borrow_bbs', base_sd='recompute_palau_S8'),
- dict(file='data/metabolome/reversal_raw/mtbls218_reversal.tsv',layer='metabolome', platform='LC-HRMS',  intervention='bariatric', tissue='serum', n_pairs=44,  bmi_axis='borrow_bbs', base_sd='recompute_mtbls218_maf'),
+ dict(file='data/metabolome/reversal_raw/mtbls218_reversal.tsv',layer='metabolome', platform='LC-HRMS',  intervention='bariatric', tissue='serum', n_pairs=44,  bmi_axis='none', base_sd='none', status='EXCLUDED', note='EXCLUDED — no per-feature effects: the table holds MetaboLights metabolite assignments only (effect/se/p all NA); excluded 2026-10-07'),
 
  # ===== FULL-SET EXTENSION (analyzed datasets beyond the 24 core scoring panels) =====
  # --- proteome drug panels (published affinity summary stats; treatment-effect betas) ---
@@ -125,6 +125,15 @@ for m in PANELS:
         persistence_eligible=persistence_eligible, note=m.get('note',''), path=m['file']))
 
 out=pd.DataFrame(rows)
+# contributes_to_score / persistence_eligible record what the score engine and the persistence classifier actually
+# READ (results/panel_manifest.tsv, the frozen engine input of score_reversibility.py / classify_marks.py), not the
+# floor rule alone: the rule also flagged 7 later-added panels (and CENTRAL for persistence) that never entered the
+# engine, so the registry overstated the score at 26 panels (19 real) and persistence at 8 (7 real) (2026-10-07).
+_eng=pd.read_csv(S('results/panel_manifest.tsv'),sep='\t')
+_es=set(_eng.loc[_eng.contributes_to_score.astype(bool),'panel']); _ep=set(_eng.loc[_eng.persistence_eligible.astype(bool),'panel'])
+assert _es<=set(out.panel) and _ep<=set(out.panel), 'engine panels missing from the full manifest'
+assert not (_es-set(out.panel[out.contributes_to_score])), 'an engine score panel fails the floor rule'
+out['contributes_to_score']=out.panel.isin(_es); out['persistence_eligible']=out.panel.isin(_ep)
 op=S('results/panel_manifest_full.tsv')
 out.to_csv(op, sep='\t', index=False)
 # console summary

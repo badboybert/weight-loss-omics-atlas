@@ -15,7 +15,6 @@ from datetime import datetime
 from docx import Document
 from docx.shared import Pt, Inches, RGBColor
 from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_LINE_SPACING
-from docx.enum.section import WD_ORIENT, WD_SECTION
 from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
 
@@ -68,22 +67,6 @@ def _add_page_number(paragraph):
     for el in (beg, ins, end):
         run._r.append(el)
 _add_page_number(sect.footer.paragraphs[0])
-
-def _new_section(orient):
-    """Start a new section in the given orientation (Round 8: Table 2's seven columns and their long
-    header words — Compartments, Interventions, Transcriptome, heterogeneity — cannot fit portrait
-    without mid-word breaks, so that one table is rendered landscape). Each section carries its own
-    continuous line numbering; the PAGE-field footer is inherited from section 0 (linked)."""
-    s = doc.add_section(WD_SECTION.NEW_PAGE)
-    if orient == "landscape":
-        s.orientation = WD_ORIENT.LANDSCAPE; s.page_width, s.page_height = Pt(792), Pt(612)
-    else:
-        s.orientation = WD_ORIENT.PORTRAIT; s.page_width, s.page_height = Pt(612), Pt(792)
-    for m in ("top_margin", "bottom_margin", "left_margin", "right_margin"):
-        setattr(s, m, Pt(72))
-    _ln = OxmlElement("w:lnNumType"); _ln.set(qn("w:countBy"), "1"); _ln.set(qn("w:restart"), "continuous")
-    s._sectPr.append(_ln)
-    return s
 
 INLINE = re.compile(r"(\*\*[^*]+\*\*|\*[^*]+\*)")
 # Markdown backslash-escapes must be UNESCAPED in plain-text runs, or the literal backslash ships to
@@ -178,14 +161,30 @@ def add_table(rows):
     # Fixed column widths (inches) for the two wide body tables, keyed on the header's first cell, so
     # the numeric columns hold their values on one line while the text columns wrap at spaces. Sum 6.5"
     # = the US-Letter text width (612 - 2x72 pt). Other tables keep autofit.
-    _W = {"Feature": [1.2, 0.8, 1.45, 0.75, 0.55, 1.75]}
+    # Table 2 ("Layer" ...) is laid out PORTRAIT (BMC Medical Genomics, gap G29: no page breaks; the landscape
+    # section it used to sit in also stranded its caption on the page before the table). Each width is the
+    # widest unbreakable 9-pt Arial token in its column ("Transcriptome", "Compartments", "Interventions",
+    # "randomized-", "reversible/persistent", "heterogeneity;") plus cell margins, with >= 0.027" spare;
+    # Interventions gets 1.01" so "exercise; GLP-1" is not split at its hyphen. Word wraps after a hyphen
+    # but NOT after a slash, so "reversible/persistent" alone needs 1.22"; at the Table Grid default margins
+    # (0.075" a side) the seven minima sum to 6.53" > 6.5", hence the narrower _MAR margins below.
+    _W = {"Feature": [1.2, 0.8, 1.45, 0.75, 0.55, 1.75],
+          "Layer": [0.93, 0.53, 1.02, 1.01, 0.83, 1.25, 0.93]}
+    _MAR = {"Layer": 72}   # left/right cell margin in twips (0.05"; Table Grid default 108 = 0.075")
     _w = _W.get(header[0])
     if _w and len(_w) == len(header):
         t.autofit = False; t.allow_autofit = False
         _lay = OxmlElement("w:tblLayout"); _lay.set(qn("w:type"), "fixed"); t._tbl.tblPr.append(_lay)
         for j, wj in enumerate(_w):
+            t.columns[j].width = Inches(wj)   # tblGrid too, so a renderer that lays out from the grid sees these widths
             for cell in t.columns[j].cells:
                 cell.width = Inches(wj)
+        if header[0] in _MAR:
+            _mar = OxmlElement("w:tblCellMar")
+            for _side in ("left", "right"):
+                _e = OxmlElement("w:" + _side); _e.set(qn("w:w"), str(_MAR[header[0]])); _e.set(qn("w:type"), "dxa")
+                _mar.append(_e)
+            t._tbl.tblPr.insert_element_before(_mar, "w:tblLook")
     doc.add_paragraph()
 
 raw = open(MD, encoding="utf-8").read()
@@ -199,12 +198,7 @@ while i < len(lines):
         while i < len(lines) and lines[i].strip().startswith("|"):
             blk.append(lines[i]); i += 1
         if len(blk) >= 2:
-            _landscape = _split_row(blk[0])[0] == "Layer"   # Table 2 (cohort summary): wide -> landscape
-            if _landscape:
-                _new_section("landscape")
             add_table(blk)
-            if _landscape:
-                _new_section("portrait")
         continue
     if ln_.startswith("# "):
         flat_heading(ln_[2:], 0, center=True)
@@ -235,7 +229,9 @@ while i < len(lines):
         if img:
             pic = doc.add_paragraph(); pic.alignment = WD_ALIGN_PARAGRAPH.CENTER
             pic.add_run().add_picture(img, width=Inches(6.5))
-        add_runs(doc.add_paragraph(), ln_)
+        _par = doc.add_paragraph(); add_runs(_par, ln_)
+        if re.match(r"^\*\*Table \d+ \|", ln_):   # BMC: table title ABOVE the table; keep it on the table's page
+            _par.paragraph_format.keep_with_next = True
     i += 1
 
 # core-properties author metadata: creator/author = Bertrand Chin-Ming Tan;

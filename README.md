@@ -1,6 +1,6 @@
 # A multi-omic atlas of context-dependent molecular reversibility after weight loss and cardiometabolic intervention (CKM)
 
-> Code and summary-level source data for a multi-omic atlas of molecular reversibility across 40 human
+> Code and summary-level source data for a multi-omic atlas of molecular reversibility across 39 human
 > weight-loss and cardiometabolic-intervention panels (proteome, transcriptome, methylome, metabolome),
 > testing whether reversibility is an intrinsic property of a molecular mark or a property of tissue and
 > intervention context.
@@ -9,7 +9,7 @@ Analysis code and frozen source data for:
 
 > **A multi-omic atlas reveals context-dependent molecular reversibility after weight loss and cardiometabolic intervention.**
 
-The study asks whether the reversibility of an obesity-associated molecular mark with weight loss is an intrinsic property of the mark or a property of its biological context. Across a 40-panel human multi-omic intervention atlas (plasma/serum proteome, tissue transcriptome, blood/tissue methylome, serum metabolome; four tissues and plasma; six intervention types), each mark is summarized into a per-mark reversibility score and regressed on mark-intrinsic features (genetic constraint, druggability, disease-association burden, cis-regulatory architecture, tissue-specificity and genetically nominated causal status) and against contextual determinants (tissue, intervention, molecular layer). The powered transcriptome determinant analysis finds no continuous or common binary mark-intrinsic feature predicts a practically meaningful amount of reversibility; genetically nominated causal status is reported on the interpretable raw scale as an underpowered contrast. Reversibility is instead organized by shared biological context, is reproducible within and across cohorts, restores toward the lean state in an ordering that tracks weight-loss magnitude (Spearman +0.80 vs weight-loss tier, P = 0.055 — an ordering, not an estimated dose-response), and is durable where measured over the long term.
+The study asks whether the reversibility of an obesity-associated molecular mark with weight loss is an intrinsic property of the mark or a property of its biological context. Across a 39-panel human multi-omic intervention atlas (plasma/serum proteome, tissue transcriptome, blood/tissue methylome, serum metabolome; four tissues and plasma; six intervention types), each mark is summarized into a per-mark reversibility score and regressed on mark-intrinsic features (genetic constraint, druggability, disease-association burden, cis-regulatory architecture, tissue-specificity and genetically nominated causal status) and against contextual determinants (tissue, intervention, molecular layer). The powered transcriptome determinant analysis finds no continuous or common binary mark-intrinsic feature predicts a practically meaningful amount of reversibility; genetically nominated causal status is reported on the interpretable raw scale as an underpowered contrast. Reversibility is instead organized by shared biological context, is reproducible within and across cohorts, restores toward the lean state in an ordering that tracks weight-loss magnitude (Spearman +0.80 vs weight-loss tier, P = 0.055 — an ordering, not an estimated dose-response), and is durable where measured over the long term.
 
 ## Repository layout
 
@@ -96,7 +96,10 @@ repositories and published per-feature effect estimates (accessions as stated in
   expression series), GSE193730 (blood), GSE240184 (DRIFT2, whole blood), GSE107205 (PREDIMED-Navarra, whole blood).
 - **Methylome (ArrayExpress):** CENTRAL under E-MTAB-8956; DIRECT-PLUS under E-MTAB-12527; Leipzig bariatric under
   E-MTAB-13564; Benton (subcutaneous adipose) under E-MTAB-3052.
-- **Metabolome (MetaboLights):** bariatric metabolome panel MTBLS218.
+- **Metabolome:** per-metabolite effects from the supplementary tables of the By-Band-Sleeve preprint (Sunderland et al.)
+  and Bagheri et al., and recomputed (paired six-month minus baseline change) from the per-participant concentrations
+  published by Palau-Rodríguez et al. MetaboLights MTBLS218 was screened but excluded: it provides metabolite
+  assignments without per-feature effects.
 - **Proteome (published summary statistics, not re-derived from individual-level data):** DiRECT (SomaScan)
   and By-Band-Sleeve (Olink) from Goudswaard et al.; semaglutide (STEP, SomaScan) from Maretty et al.;
   empagliflozin (EMPEROR, Olink) from Zannad et al.; long-term RYGB (SomaLogic, 2- and 12-year) from

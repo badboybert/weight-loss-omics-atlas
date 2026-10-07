@@ -20,11 +20,13 @@ rectb <- function(xmin,xmax,ymin,ymax,fill,col,lw=0.4)
 txt <- function(x,y,label,size=2.9,hjust=0.5,fontface="plain",color="black",lineheight=0.95)
   annotate("text", x=x,y=y, label=label, size=size, hjust=hjust, fontface=fontface, color=color, lineheight=lineheight)
 
+# Analysed-panel count read from the manifest, not typed (a typed "40" went stale when MTBLS218 was excluded, 2026-10-07).
+N_AN <- sum(read.delim(file.path(RES,"panel_manifest_full.tsv"), stringsAsFactors=FALSE)$status == "ANALYZED")
 pa <- ggplot() + xlim(0,31.2) + ylim(0,10) +
   # ---- stage 1: intervention atlas ----
   rectb(0.3,9.6,0.4,9.6,BOXG,TXN) +
   txt(4.95,8.95,"INTERVENTION ATLAS",size=2.95,fontface="bold") +
-  txt(1.5,7.5,"40",size=5.0,fontface="bold",color=TXN) +
+  txt(1.5,7.5,as.character(N_AN),size=5.0,fontface="bold",color=TXN) +
   txt(3.1,7.85,"analysis",size=2.9,hjust=0) + txt(3.1,7.1,"panels",size=2.9,hjust=0) +
   txt(0.8,6.0,"within-person & randomized",size=2.7,hjust=0,fontface="italic",color="grey30") +
   txt(0.8,5.1,"Intervention families",size=2.85,hjust=0,fontface="bold") +
@@ -46,9 +48,9 @@ pa <- ggplot() + xlim(0,31.2) + ylim(0,10) +
   annotate("point",x=18.4,y=7.45,size=4.6,shape=21,fill="grey92",color="grey40")+txt(18.4,6.5,"follow-up",size=2.65)+
   annotate("segment",x=13.5,xend=14.6,y=7.45,yend=7.45,arrow=arr,linewidth=0.4)+
   annotate("segment",x=16.4,xend=17.5,y=7.45,yend=7.45,arrow=arr,linewidth=0.4)+
-  rectb(11.5,19.5,4.3,6.0,"white",TXN,lw=0.35)+
+  rectb(11.5,19.5,4.15,6.0,"white",TXN,lw=0.35)+  # ymin 4.3 -> 4.15: descenders sat 0.12 pt above the rule (2026-10-07)
   txt(15.5,5.4,"signed reversal effect",size=2.85,fontface="bold",color=TXN)+
-  txt(15.5,4.7,"standardized (post − pre)",size=2.7)+
+  txt(15.5,4.7,"platform-native change",size=2.7)+  # not "(post − pre)": several panels are treatment-vs-control or crossover (2026-10-07)
   txt(15.5,3.2,"rank-standardized within panel,",size=2.65,fontface="italic",color="grey30")+
   txt(15.5,2.45,"synthesized across panels",size=2.65,fontface="italic",color="grey30")+
   txt(15.5,1.5,"→ direction, magnitude, uncertainty",size=2.65)+
@@ -75,7 +77,11 @@ pa <- ggplot() + xlim(0,31.2) + ylim(0,10) +
 
 # b) data landscape (layer x tissue, bubble = panel n)
 m <- read.delim(file.path(RES,"panel_manifest_full.tsv"), stringsAsFactors=FALSE)
-m <- m[!grepl("EXCLUDED", toupper(m$status)),]
+# Analysed panels only (same rule as N_AN in panel a; 1b had also drawn the corroboration-only and comparator panels),
+# and the Yousri 12-year arm re-measures the 2-year cohort, so its participants are counted once (2026-10-07).
+m <- m[m$status == "ANALYZED",]
+stopifnot(sum(m$panel %in% c("yousri_rygb_2yr","yousri_rygb_12yr")) == 2)
+m <- m[m$panel != "yousri_rygb_12yr",]
 tmap <- c(plasma="plasma/serum", serum="plasma/serum", whole_blood="blood", PBMC="blood",
           SAT_adipose="adipose", skeletal_muscle="muscle", liver="liver", blood="blood",
           blood_neutrophil="blood")
@@ -91,7 +97,8 @@ pb <- ggplot(ag, aes(tis, layer, size=np, color=layer)) +
   geom_point(alpha=0.85) +
   scale_size_area(max_size=9, breaks=c(100,1000,3000), name="panel n") +
   scale_color_manual(values=LAYERCOL, guide="none") +
-  scale_x_discrete(labels=c("plasma/serum"="plasma/serum","blood"="blood","adipose"="adipose","liver"="liver","muscle"="muscle")) +
+  scale_x_discrete(labels=c("plasma/serum"="plasma/serum","blood"="blood","adipose"="adipose","liver"="liver","muscle"="muscle"),
+                   expand=expansion(add=c(0.9,0.3))) +  # the largest bubble was cut flat by the y axis; total span kept at the default 1.2 so label spacing is unchanged
   scale_y_discrete(labels=c("metabolome"="metabolome","methylation"="methylome","proteome"="proteome","transcriptome"="transcriptome")) +
   labs(x=NULL, y=NULL) +
   theme(axis.text.x=element_text(angle=30, hjust=1), legend.position="right")

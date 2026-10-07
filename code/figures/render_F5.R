@@ -57,10 +57,12 @@ ivl <- c("surgery\n(BBS)","diet\n(DiRECT)","sema-\nglutide","metformin","empagli
 xlab <- c("surgery\n(BBS)"="surgery","diet\n(DiRECT)"="diet","sema-\nglutide"="semaglutide",
           "metformin"="metformin","empagliflozin\n(EMPEROR)"="empagliflozin")
 pc_d$intervention <- factor(pc_d$intervention, levels=ivl)
-pc <- ggplot(pc_d, aes(intervention, marker, fill=rev_beta)) +
+# Fill = rev_beta / SD of that panel's rev_beta (prep_F5_data.py): the five panels are platform-native effects on
+# different scales, so raw rev_beta on one colour scale overstated SD-unit panels against EMPEROR's log2 FC (2026-10-07).
+pc <- ggplot(pc_d, aes(intervention, marker, fill=rev_scaled)) +
   geom_tile(color="white", linewidth=0.6) +
-  scale_fill_gradient2(low=DN, mid="white", high=UP, midpoint=0, limits=c(-1,1), oob=scales::squish,
-                       na.value="grey88", name="reversal β", breaks=c(-1,0,1), labels=c("down","0","up")) +
+  scale_fill_gradient2(low=DN, mid="white", high=UP, midpoint=0, limits=c(-4,4), oob=scales::squish,
+                       na.value="grey88", name="reversal\n(panel SD)", breaks=c(-4,0,4), labels=c(paste0("≤", fmt_signed(-4, 0)), "0", "≥+4")) +  # colour is capped at ±4; cells print exact values
   scale_x_discrete(labels=xlab) +
   labs(x=NULL, y=NULL) +
   theme(axis.text.x=element_text(angle=35, hjust=1), axis.text.y=element_text(face="italic"),
@@ -68,7 +70,7 @@ pc <- ggplot(pc_d, aes(intervention, marker, fill=rev_beta)) +
 # In-cell label colour: black or white, whichever contrasts more with the fill the scale gives that cell
 # (same after_scale form as Figure 6c).
 pc <- pc +
-  geom_text(data=pc_d, aes(label=ifelse(is.na(rev_beta),"·",fmt_signed(rev_beta, 1, plus=TRUE)),
+  geom_text(data=pc_d, aes(label=ifelse(is.na(rev_scaled),"·",fmt_signed(rev_scaled, 1, plus=TRUE)),
                            colour=after_scale(contrast_text_col(fill))), size=2.65)
 
 # ---- d) Molecular reversal != clinical benefit: difference estimate with uncertainty (not bars) ----
