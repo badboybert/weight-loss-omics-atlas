@@ -749,7 +749,7 @@
    "license": "CC BY 4.0",
    "features": 468553,
    "file": "tables/lindholm_muscle_dnam__baseline_to_post.tsv.gz",
-   "ci_method": "1.96 standard errors",
+   "ci_method": "none: the source gives no standard error",
    "built": true
   },
   {
@@ -775,7 +775,7 @@
    "license": "CC BY 4.0",
    "features": 763221,
    "file": "tables/landen_muscle_dnam__baseline_to_post.tsv.gz",
-   "ci_method": "1.96 standard errors",
+   "ci_method": "none: the source gives no standard error",
    "built": true
   },
   {
@@ -801,7 +801,7 @@
    "license": "CC BY 4.0",
    "features": 866836,
    "file": "tables/seaborne_muscle_dnam__baseline_to_post.tsv.gz",
-   "ci_method": "1.96 standard errors",
+   "ci_method": "none: the source gives no standard error",
    "built": true
   },
   {
@@ -827,7 +827,7 @@
    "license": "CC BY 4.0",
    "features": 809383,
    "file": "tables/plazaflorido_blood_dnam__baseline_to_post.tsv.gz",
-   "ci_method": "1.96 standard errors",
+   "ci_method": "none: the source gives no standard error",
    "built": true
   },
   {
@@ -931,7 +931,7 @@
    "license": "CC BY 4.0",
    "features": 450315,
    "file": "tables/benton_adipose_dnam__baseline_to_post.tsv.gz",
-   "ci_method": "1.96 standard errors",
+   "ci_method": "none: the source gives no standard error",
    "built": true
   },
   {
@@ -983,7 +983,7 @@
    "license": "CC BY 4.0",
    "features": 485512,
    "file": "tables/arpon_blood_dnam__baseline_to_post.tsv.gz",
-   "ci_method": "1.96 standard errors",
+   "ci_method": "none: the source gives no standard error",
    "built": true
   },
   {
@@ -1143,7 +1143,7 @@
    "license": "CC BY-NC 4.0 (source's terms)",
    "features": 1283,
    "file": "tables/emperor_plasma_prot__baseline_to_post.tsv.gz",
-   "ci_method": "1.96 standard errors",
+   "ci_method": "none: the source gives no standard error",
    "mapped_to_gene": 1272,
    "built": true
   },
@@ -1280,7 +1280,7 @@
    "features": 38,
    "file": "tables/liu_serum_prot__baseline_to_post.tsv.gz",
    "source_note": "holds only the features the source listed as changed, so the FDR here is computed within those rows",
-   "ci_method": "1.96 standard errors",
+   "ci_method": "none: the source gives no standard error",
    "mapped_to_gene": 38,
    "built": true
   },
