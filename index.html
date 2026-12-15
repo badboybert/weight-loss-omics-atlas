@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Bertrand Chin-Ming Tan">
+<title>Weight-loss omics atlas</title>
+<style>
+:root{--ink:#1b1f24;--mut:#5b6570;--line:#d9dee3;--bg:#fff;--soft:#f5f7f9;--up:#B2182B;--dn:#2166AC;--acc:#0b5cab}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 Arial,Helvetica,sans-serif;color:var(--ink);background:var(--bg)}
+header{padding:18px 24px 10px;border-bottom:1px solid var(--line)}h1{font-size:22px;margin:0 0 4px}
+.banner{background:#fff4d6;border-bottom:1px solid #e6cf8a;padding:6px 24px;font-size:13px}
+nav{padding:0 24px;border-bottom:1px solid var(--line)}nav button{border:0;background:none;padding:10px 14px 8px;font:inherit;cursor:pointer;border-bottom:3px solid transparent;color:var(--mut)}
+nav button.on{border-color:var(--acc);color:var(--ink);font-weight:bold}main{padding:16px 24px 60px;max-width:1280px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:10px}label{font-size:12px;color:var(--mut);display:block}
+input,select{font:inherit;padding:7px 9px;border:1px solid #aab3bc;border-radius:4px;background:#fff}#q{width:280px}
+#sug{position:absolute;background:#fff;border:1px solid var(--line);max-height:260px;overflow:auto;z-index:5;min-width:280px;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+#sug div{padding:5px 9px;cursor:pointer}#sug div:hover,#sug div.on{background:var(--soft)}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{position:sticky;top:0;background:var(--soft);cursor:pointer;white-space:nowrap}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.up{color:var(--up)}.dn{color:var(--dn)}.sigq{font-weight:bold}.mut{color:var(--mut)}.pill{font-size:11px;padding:1px 6px;border:1px solid var(--line);border-radius:9px;white-space:nowrap}
+.bar{display:inline-block;height:9px;vertical-align:middle}.note{font-size:13px;color:var(--mut);margin:8px 0}a{color:var(--acc)}
+.sec{display:none}.sec.on{display:block}dl dt{font-weight:bold;margin-top:8px}dl dd{margin:0 0 0 0}
+</style></head><body>
+<div class="banner"><b>Release of 15 December 2026.</b> <span id="meta"></span></div>
+<header><h1>Weight-loss omics atlas</h1><div class="mut">Within-person molecular changes after diet, bariatric surgery, drugs and exercise, across cohorts and omic layers.</div></header>
+<nav><button data-s="search" class="on">Search a feature</button><button data-s="cmp">Comparisons and downloads</button><button data-s="about">Data dictionary</button></nav>
+<main>
+<section id="search" class="sec on">
+ <div class="row">
+  <div><label for="layer">Layer</label><select id="layer"></select></div>
+  <div style="position:relative"><label for="q">Gene, protein, metabolite or CpG site</label><input id="q" autocomplete="off" placeholder="e.g. SCD"><div id="sug" hidden></div></div>
+  <div><label for="fset">Analysis set</label><select id="fset"><option value="">all</option></select></div>
+  <div><label for="ffam">Intervention</label><select id="ffam"><option value="">all</option></select></div>
+  <div><label for="ftis">Tissue</label><select id="ftis"><option value="">all</option></select></div>
+ </div>
+ <div id="status" class="note">Type a name and press Enter.</div>
+ <div id="res"></div>
+</section>
+<section id="cmp" class="sec"><div class="note">One table per comparison. Positive values mean higher after the intervention (or higher in the intervention arm, for the between-arm comparisons: DiRECT, STEP 1 and EMPEROR).</div><div id="cmpt"></div></section>
+<section id="about" class="sec">
+<h2>Add a cohort</h2><p>A cohort enters the atlas as one table per comparison and one line of description; no individual-level data are needed. See the <a href="add_a_cohort/ADD_A_COHORT.md">steps</a>, the <a href="add_a_cohort/cohort_table_template.tsv">table template</a> and the <a href="add_a_cohort/cohort_description_template.tsv">description template</a>.</p>
+<dl>
+<dt>effect</dt><dd>Signed change, post minus pre; the unit is given per comparison. For between-arm trials, intervention minus control.</dd>
+<dt>se, 95% CI</dt><dd>Standard error and interval of the effect. Empty where the source gives no standard error.</dd>
+<dt>n</dt><dd>Participants (pairs) behind the row.</dd>
+<dt>p, FDR</dt><dd>P value as published or from the paired t test; Benjamini-Hochberg FDR computed within the comparison. Six published methylome comparisons give the source's FDR without a standard error or P value.</dd>
+<dt>d</dt><dd>Standardized change: mean divided by SD of the within-person change. Empty for published between-arm effects.</dd>
+<dt>Listed only</dt><dd>The two comparisons of Yousri et al. are listed with a link to the source; its license (CC BY-NC-ND 4.0) does not cover serving a table made from it, so they are not searchable here.</dd>
+<dt>Names</dt><dd>Genes and proteins can be searched by approved symbol, previous symbol, alias, Ensembl gene ID or UniProt accession (HGNC). A previous symbol or alias that HGNC assigns to more than one gene, or that is another gene's approved symbol, is matched only as measured. In the methylome, genes are those of the array annotation, searchable by their current HGNC names as well. Tables carry feature_id (Ensembl gene), gene (approved symbol) and aliases.</dd>
+<dt>Analysis set</dt><dd>Primary panels pass all selection rules; secondary and atlas-only panels are shown for look-up.</dd>
+<dt>Missing values</dt><dd>Empty, never zero. A feature not measured in a comparison has no row. NR means not reported by the source.</dd>
+<dt>Licenses</dt><dd>Tables are CC BY 4.0 except where a comparison states its source's terms. When you reuse a table, cite the atlas and the source study named in the table's citation column.</dd>
+<dt>Assay row</dt><dd>Proteome tables: when a source measures one protein with more than one assay, each row gives its order in the source table (for example 1 of 2). The cross-panel analyses leave these proteins out.</dd>
+<dt>Gene annotations</dt><dd id="annsrc">Shown beside a gene and in <a href="data/gene_annotations.tsv.gz" download>gene_annotations.tsv.gz</a>: protein class, druggability, LOEUF and tissue specificity, as used in the analysis.</dd>
+</dl></section>
+</main>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let REG=null,FEAT={},SH={},ROWS=[],SORT={k:'ord',d:1},CUR='';
+const fmt=(x,k=3)=>x==null?'':(Math.abs(x)>=1e-3&&Math.abs(x)<1e4?Number(x.toPrecision(k)).toString():x.toExponential(1)).replace('-','−');
+const shard=(k,w=2)=>(k.slice(0,w).replace(/[^A-Z0-9]/g,'_')).padEnd(w,'_');
+const tinv=df=>{const z=1.959964,z3=z**3,z5=z**5,z7=z**7;return z+(z3+z)/(4*df)+(5*z5+16*z3+3*z)/(96*df*df)+(3*z7+19*z5+17*z3-15*z)/(384*df**3)};
+async function jq(u){try{return await j(u)}catch(e){return {}}}
+async function j(u){const r=await fetch(u);if(!r.ok)throw new Error(u+' '+r.status);return r.json()}
+async function init(){
+  REG=await j('data/registry.json');const m=REG.meta;
+  $('#meta').textContent=`${m.comparisons} comparisons from ${m.panels} panels. Built ${m.built_on}; ${m.build}. Layers searchable now: ${m.layers_built.join(', ')}. ${m.not_yet.length?' Not yet included: '+m.not_yet.join(', ')+'.':''} Gene names: ${m.hgnc}.`;
+  for(const l of ['transcriptome','proteome','metabolome','methylome'].filter(x=>m.layers_built.includes(x))){const o=document.createElement('option');o.value=o.textContent=l;$('#layer').append(o)}
+  const C=REG.comparisons;for(const [id,k] of [['#fset','set'],['#ffam','family'],['#ftis','tissue']])for(const v of [...new Set(C.map(c=>c[k]))].sort()){const o=document.createElement('option');o.value=o.textContent=v;$(id).append(o)}
+  if(m.annotations)$('#annsrc').innerHTML+=' Sources: '+Object.entries(m.annotations).map(([k,v])=>`<b>${esc(k)}</b>: ${esc(v)}`).join('; ')+'.';
+  drawCmp();await loadFeat();
+  await fromHash();addEventListener('hashchange',fromHash);
+}
+async function fromHash(){const h=new URLSearchParams(location.hash.slice(1)),l=h.get('layer'),q=h.get('q');if(!q||(q===CUR&&(!l||l===$('#layer').value)))return;if(l){$('#layer').value=l;await loadFeat()}$('#q').value=q;go()}
+async function loadFeat(){const l=$('#layer').value;if(!FEAT[l])FEAT[l]=l==='methylome'?[]:await j(`data/features/${l}.json`);$('#q').placeholder=l==='methylome'?'CpG ID or gene, e.g. cg18478105 or SCD':l==='metabolome'?'e.g. glucose':'e.g. SCD'}
+function suggest(){const l=$('#layer').value,v=$('#q').value.trim().toUpperCase(),box=$('#sug');if(!v||!FEAT[l]){box.hidden=true;return}
+  const a=[];for(const f of FEAT[l]){if(f.toUpperCase().startsWith(v)){a.push(f);if(a.length>=12)break}}
+  if(a.length<12)for(const f of FEAT[l]){if(a.length>=12)break;const u=f.toUpperCase();if(!u.startsWith(v)&&u.includes(v))a.push(f)}
+  box.innerHTML=a.map(f=>`<div>${esc(f)}</div>`).join('');box.hidden=!a.length}
+async function go(){const l=$('#layer').value,name=$('#q').value.trim();$('#sug').hidden=true;if(!name)return;const key=name.toUpperCase(),W=l==='methylome'?6:2;
+  $('#status').textContent='Loading…';$('#res').innerHTML='';CUR=name;location.hash=`layer=${encodeURIComponent(l)}&q=${encodeURIComponent(name)}`;
+  const nm=(await jq(`data/names/${l}/${shard(key)}.json`))[key]||[];let keys=[key];
+  if(l==='methylome'){
+    if(!/^((CG|RS)\d{5,}|CH\.\d.*)$/.test(key)){ROWS=[];
+      if(!nm.length){$('#status').textContent=`No CpG site is annotated to "${name}". Enter a CpG ID or an annotated gene symbol.`;return}
+      $('#status').innerHTML=`<b>${esc(name)}</b>: ${nm.length} CpG site${nm.length==1?'':'s'} annotated to this gene on the array. Choose one to see its change in each comparison.`;
+      $('#res').innerHTML='<div style="display:flex;flex-wrap:wrap;gap:6px">'+nm.map(c=>`<a href="#" class="pill cpg">${esc(c)}</a>`).join('')+'</div>';return}
+  }else keys=[...new Set([key,...nm])];
+  ROWS=[];let ord=0;
+  for(const k of keys){const s=shard(k,W);SH[l+s]??=await jq(`data/idx/${l}/${s}.json`);
+    for(const r of SH[l+s][k]||[]){const c=REG.comparisons[r[0]];
+      if(l==='methylome'){const tq=c.source==='rebuilt'&&r[3]>1?tinv(r[3]-1):1.959964,has=r[1]!=null&&r[2]!=null;
+        ROWS.push({ord:ord++,k,c,e:r[1],se:r[2],lo:has?r[1]-tq*r[2]:null,hi:has?r[1]+tq*r[2]:null,n:r[3],p:r[4],q:r[5],d:r[6],t:null})}
+      else ROWS.push({ord:ord++,k,c,e:r[1],se:r[2],lo:r[3],hi:r[4],n:r[5],p:r[6],q:r[7],d:r[8],t:r[9],a:r[10]})}}
+  MULTI=new Set(ROWS.map(r=>r.k)).size>1||ROWS.some(r=>r.k!==key);
+  if(!ROWS.length){$('#status').textContent=`"${name}" is not measured in any ${l} comparison.`;return}
+  ANNOT='';if(l!=='metabolome'&&!/^((CG|RS)\d{5,}|CH\.\d.*)$/.test(key)){try{const A=(await jq(`data/annot/${shard(key)}.json`))[key];
+    if(A){const S=REG.meta.annotations;ANNOT=`<div class="mut" style="margin:4px 0 8px">Gene annotations (as used in the analysis; sources under About): protein class ${esc(A[0]||'none of the five')}; druggable (DGIdb) ${esc(A[1]||'not listed')}; LOEUF ${A[2]??'not available'}; tissue specificity τ ${A[3]??'not available'}.</div>`}}catch(e){}}
+  draw()}
+let ANNOT='';
+let MULTI=false;
+function draw(){const fs=$('#fset').value,ff=$('#ffam').value,ft=$('#ftis').value;
+  let R=ROWS.filter(r=>(!fs||r.c.set===fs)&&(!ff||r.c.family===ff)&&(!ft||r.c.tissue===ft));
+  const k=SORT.k,get=r=>k in r?r[k]:r.c[k];R.sort((a,b)=>{const x=get(a),y=get(b);return (x==null)-(y==null)||(x>y?1:x<y?-1:0)*SORT.d});
+  const np=new Set(R.map(r=>r.c.atlas_id)).size,sigN=R.filter(r=>r.q!=null&&r.q<0.05).length;
+  $('#status').innerHTML=ROWS.length?`<b>${esc(CUR)}</b>: ${R.length} comparison${R.length==1?'':'s'} in ${np} panel${np==1?'':'s'}${R.length<ROWS.length?` (of ${ROWS.length} before filters)`:''}; ${sigN} at FDR &lt; 0.05 (bold).${MULTI?' Matched through HGNC names; the name as measured is shown under each panel.':''}`:'';
+  const mx=Math.max(...R.map(r=>Math.abs(r.d??0)),0.5);
+  const H=[['name','Panel'],['tissue','Tissue'],['family','Intervention'],['comparison','Comparison'],['set','Set'],['n','n','num'],['e','Effect','num'],['lo','95% CI','num'],['p','P','num'],['q','FDR','num'],['d','d','num'],['x','']];
+  $('#res').innerHTML=R.length?`${ANNOT}<table><thead><tr>${H.map(h=>`<th data-k="${h[0]}" class="${h[2]||''}">${h[1]}${SORT.k==h[0]?(SORT.d>0?' ▲':' ▼'):''}</th>`).join('')}</tr></thead><tbody>${R.map(r=>{
+    const v=r.e??r.t,cl=v==null?'':v>0?'up':'dn',w=r.d==null?0:Math.round(60*Math.abs(r.d)/mx);
+    return `<tr class="${r.q!=null&&r.q<0.05?'sigq':''}"><td>${esc(r.c.name)}<div class="mut" style="font-weight:normal">${esc(r.c.accession)}${MULTI?' · measured as '+esc(r.k):''}${r.a?' · assay row '+esc(r.a)+' in the source table':''}</div></td><td>${esc(r.c.tissue)}</td><td>${esc(r.c.family)}</td><td>${esc(r.c.comparison)}<div class="mut" style="font-weight:normal">${esc(r.c.time_to_post)}</div></td><td><span class="pill">${esc(r.c.set)}</span></td><td class="num">${r.n??''}</td>
+    <td class="num ${cl}">${r.e!=null?fmt(r.e)+` <span class="mut" style="font-weight:normal">${esc(unit(r.c.effect_unit))}</span>`:r.t!=null?'t = '+fmt(r.t):''}</td><td class="num">${r.lo!=null?fmt(r.lo)+' to '+fmt(r.hi):''}</td><td class="num">${fmt(r.p,2)}</td><td class="num">${fmt(r.q,2)}</td>
+    <td class="num">${fmt(r.d,2)} <span class="bar" style="width:${w}px;background:var(--${cl||'dn'})"></span></td><td><a href="data/${r.c.file}" download>table</a></td></tr>`}).join('')}</tbody></table>`:'';
+}
+const unit=u=>u.startsWith('log2')?'log2':u.startsWith('expression change on the variance')?'VST':u.startsWith('change in beta')?'beta':u.startsWith('source')?'source units':'';
+function drawCmp(){const C=REG.comparisons;$('#cmpt').innerHTML=`<table><thead><tr><th>Panel</th><th>Layer</th><th>Tissue</th><th>Intervention</th><th>Comparison</th><th>Set</th><th class="num">n</th><th class="num">Features</th><th>Effect unit</th><th>Source</th><th>License</th><th></th></tr></thead><tbody>${C.map(c=>`<tr><td>${esc(c.name)}<div class="mut">${esc(c.atlas_id)}${c.source_note?' · '+esc(c.source_note):''}</div></td><td>${esc(c.layer)}</td><td>${esc(c.tissue)}</td><td>${esc(c.intervention)}</td><td>${esc(c.comparison)}<div class="mut">${esc(c.sampling_phase)}</div></td><td>${esc(c.set)}</td><td class="num">${c.n??"not given"}</td><td class="num">${c.features.toLocaleString('en-US')}</td><td>${esc(c.effect_unit)}</td><td>${esc(c.citation)}<div class="mut">${esc(c.accession)}</div></td><td>${esc(c.license)}</td><td>${c.built?`<a href="data/${c.file}" download>download</a>`:c.link?`<a href="${c.link}" target="_blank" rel="noopener">source</a>`:'<span class="mut">later</span>'}</td></tr>`).join('')}</tbody></table>`}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button,.sec').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('#'+b.dataset.s).classList.add('on')});
+$('#q').addEventListener('input',suggest);$('#q').addEventListener('keydown',e=>{if(e.key==='Enter')go()});
+$('#sug').addEventListener('click',e=>{if(e.target.parentNode.id==='sug'){$('#q').value=e.target.textContent;go()}});
+$('#layer').addEventListener('change',async()=>{await loadFeat();ROWS=[];$('#res').innerHTML='';$('#status').textContent='Type a name and press Enter.'});
+for(const id of ['#fset','#ffam','#ftis'])$(id).addEventListener('change',draw);
+$('#res').addEventListener('click',e=>{if(e.target.classList.contains('cpg')){e.preventDefault();$('#q').value=e.target.textContent;go();return}const k=e.target.dataset?.k;if(!k||k==='x')return;SORT={k,d:SORT.k===k?-SORT.d:1};draw()});
+init().catch(e=>{$('#status').textContent='Could not load the atlas data: '+e.message});
+</script></body></html>
