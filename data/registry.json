@@ -1,7 +1,9 @@
 {
  "meta": {
-  "build": "release 2026-12-15; analysis v1.2.1 + revision R1",
-  "built_on": "2026-12-12",
+  "build": "release 2026-12-15",
+  "with_table": 54,
+  "listed_only": 2,
+  "built_on": "2026-12-15",
   "schema": "v1",
   "layers_built": [
    "metabolome",
@@ -45,6 +47,7 @@
    "license": "CC BY 4.0",
    "features": 24246,
    "file": "tables/lefebvre_liver_rna__baseline_to_end.tsv.gz",
+   "ci_method": "t distribution, n - 1 degrees of freedom",
    "mapped_to_gene": 23401,
    "built": true
   },
@@ -71,6 +74,7 @@
    "license": "CC BY 4.0",
    "features": 24246,
    "file": "tables/lefebvre_liver_rna__baseline_to_end_diet.tsv.gz",
+   "ci_method": "t distribution, n - 1 degrees of freedom",
    "mapped_to_gene": 23401,
    "built": true
   },
@@ -97,6 +101,7 @@
    "license": "CC BY 4.0",
    "features": 24246,
    "file": "tables/lefebvre_liver_rna__baseline_to_end_surgery.tsv.gz",
+   "ci_method": "t distribution, n - 1 degrees of freedom",
    "mapped_to_gene": 23401,
    "built": true
   },
@@ -123,6 +128,7 @@
    "license": "CC BY 4.0",
    "features": 19767,
    "file": "tables/ahrens_liver_rna__baseline_to_post.tsv.gz",
+   "ci_method": "1.96 standard errors",
    "mapped_to_gene": 19291,
    "built": true
   },
@@ -149,6 +155,7 @@
    "license": "CC BY 4.0",
    "features": 14647,
    "file": "tables/roux_blood_rna__baseline_to_post.tsv.gz",
+   "ci_method": "1.96 standard errors",
    "mapped_to_gene": 13235,
    "built": true
   },
@@ -175,6 +182,7 @@
    "license": "CC BY 4.0",
    "features": 12548,
    "file": "tables/castaner_pbmc_rna__baseline_to_post.tsv.gz",
+   "ci_method": "1.96 standard errors",
    "mapped_to_gene": 12312,
    "built": true
   },
@@ -201,6 +209,7 @@
    "license": "CC BY 4.0",
    "features": 7579,
    "file": "tables/altmae_blood_rna__baseline_to_post.tsv.gz",
+   "ci_method": "1.96 standard errors",
    "mapped_to_gene": 7506,
    "built": true
   },
@@ -227,6 +236,7 @@
    "license": "CC BY 4.0",
    "features": 12965,
    "file": "tables/sanchezlopez_neutrophil_rna__baseline_to_post.tsv.gz",
+   "ci_method": "1.96 standard errors",
    "mapped_to_gene": 12036,
    "built": true
   },
@@ -253,6 +263,7 @@
    "license": "CC BY 4.0",
    "features": 18235,
    "file": "tables/vanbussel_adipose_rna__baseline_to_end.tsv.gz",
+   "ci_method": "t distribution, n - 1 degrees of freedom",
    "mapped_to_gene": 17891,
    "built": true
   },
@@ -279,6 +290,7 @@
    "license": "CC BY 4.0",
    "features": 13151,
    "file": "tables/diogenes_adipose_rna__baseline_to_end.tsv.gz",
+   "ci_method": "t distribution, n - 1 degrees of freedom",
    "mapped_to_gene": 13129,
    "built": true
   },
@@ -305,6 +317,7 @@
    "license": "CC BY 4.0",
    "features": 13151,
    "file": "tables/diogenes_adipose_rna__baseline_to_stable.tsv.gz",
+   "ci_method": "t distribution, n - 1 degrees of freedom",
    "mapped_to_gene": 13129,
    "built": true
   },
@@ -331,6 +344,7 @@
    "license": "CC BY 4.0",
    "features": 13151,
    "file": "tables/diogenes_adipose_rna__end_to_stable.tsv.gz",
+   "ci_method": "t distribution, n - 1 degrees of freedom",
    "mapped_to_gene": 13129,
    "built": true
   },
@@ -357,6 +371,7 @@
    "license": "CC BY 4.0",
    "features": 19180,
    "file": "tables/campbell_adipose_rna__baseline_to_end.tsv.gz",
+   "ci_method": "t distribution, n - 1 degrees of freedom",
    "mapped_to_gene": 18573,
    "built": true
   },
@@ -383,6 +398,7 @@
    "license": "CC BY 4.0",
    "features": 36095,
    "file": "tables/kerr_adipose_rna__baseline_to_end.tsv.gz",
+   "ci_method": "t distribution, n - 1 degrees of freedom",
    "mapped_to_gene": 33818,
    "built": true
   },
@@ -409,6 +425,7 @@
    "license": "CC BY 4.0",
    "features": 36095,
    "file": "tables/kerr_adipose_rna__baseline_to_year5.tsv.gz",
+   "ci_method": "t distribution, n - 1 degrees of freedom",
    "mapped_to_gene": 33818,
    "built": true
   },
@@ -435,6 +452,7 @@
    "license": "CC BY 4.0",
    "features": 36095,
    "file": "tables/kerr_adipose_rna__year2_to_year5.tsv.gz",
+   "ci_method": "t distribution, n - 1 degrees of freedom",
    "mapped_to_gene": 33818,
    "built": true
   },
@@ -461,6 +479,7 @@
    "license": "CC BY 4.0",
    "features": 18235,
    "file": "tables/vink_adipose_rna__baseline_to_end.tsv.gz",
+   "ci_method": "t distribution, n - 1 degrees of freedom",
    "mapped_to_gene": 17891,
    "built": true
   },
@@ -487,6 +506,7 @@
    "license": "CC BY 4.0",
    "features": 18235,
    "file": "tables/vink_adipose_rna__baseline_to_stable.tsv.gz",
+   "ci_method": "t distribution, n - 1 degrees of freedom",
    "mapped_to_gene": 17891,
    "built": true
   },
@@ -513,6 +533,7 @@
    "license": "CC BY 4.0",
    "features": 18235,
    "file": "tables/vink_adipose_rna__end_to_stable.tsv.gz",
+   "ci_method": "t distribution, n - 1 degrees of freedom",
    "mapped_to_gene": 17891,
    "built": true
   },
@@ -539,6 +560,7 @@
    "license": "CC BY 4.0",
    "features": 18438,
    "file": "tables/kulkarni2018_adipose_rna__baseline_to_post.tsv.gz",
+   "ci_method": "1.96 standard errors",
    "mapped_to_gene": 15834,
    "built": true
   },
@@ -565,6 +587,7 @@
    "license": "CC BY 4.0",
    "features": 19211,
    "file": "tables/dreher_adipose_rna__baseline_to_post.tsv.gz",
+   "ci_method": "1.96 standard errors",
    "mapped_to_gene": 19053,
    "built": true
   },
@@ -591,6 +614,7 @@
    "license": "CC BY 4.0",
    "features": 18630,
    "file": "tables/magkos_adipose_rna__baseline_to_end.tsv.gz",
+   "ci_method": "t distribution, n - 1 degrees of freedom",
    "mapped_to_gene": 18212,
    "built": true
   },
@@ -617,6 +641,7 @@
    "license": "CC BY 4.0",
    "features": 14009,
    "file": "tables/kulkarni2020_muscle_rna__baseline_to_post.tsv.gz",
+   "ci_method": "1.96 standard errors",
    "mapped_to_gene": 13178,
    "built": true
   },
@@ -643,6 +668,7 @@
    "license": "CC BY 4.0",
    "features": 15931,
    "file": "tables/barberio2016_muscle_rna__baseline_to_post.tsv.gz",
+   "ci_method": "1.96 standard errors",
    "mapped_to_gene": 15599,
    "built": true
   },
@@ -669,6 +695,7 @@
    "license": "CC BY 4.0",
    "features": 22880,
    "file": "tables/barberio2021_muscle_rna__baseline_to_post.tsv.gz",
+   "ci_method": "1.96 standard errors",
    "mapped_to_gene": 19533,
    "built": true
   },
@@ -695,6 +722,7 @@
    "license": "CC BY 4.0",
    "features": 12624,
    "file": "tables/lindholm_muscle_rna__baseline_to_post.tsv.gz",
+   "ci_method": "1.96 standard errors",
    "mapped_to_gene": 11152,
    "built": true
   },
@@ -721,6 +749,7 @@
    "license": "CC BY 4.0",
    "features": 468553,
    "file": "tables/lindholm_muscle_dnam__baseline_to_post.tsv.gz",
+   "ci_method": "1.96 standard errors",
    "built": true
   },
   {
@@ -746,6 +775,7 @@
    "license": "CC BY 4.0",
    "features": 763221,
    "file": "tables/landen_muscle_dnam__baseline_to_post.tsv.gz",
+   "ci_method": "1.96 standard errors",
    "built": true
   },
   {
@@ -771,6 +801,7 @@
    "license": "CC BY 4.0",
    "features": 866836,
    "file": "tables/seaborne_muscle_dnam__baseline_to_post.tsv.gz",
+   "ci_method": "1.96 standard errors",
    "built": true
   },
   {
@@ -796,6 +827,7 @@
    "license": "CC BY 4.0",
    "features": 809383,
    "file": "tables/plazaflorido_blood_dnam__baseline_to_post.tsv.gz",
+   "ci_method": "1.96 standard errors",
    "built": true
   },
   {
@@ -821,6 +853,7 @@
    "license": "CC BY 4.0",
    "features": 866091,
    "file": "tables/directplus_blood_dnam__baseline_to_post.tsv.gz",
+   "ci_method": "t distribution, n - 1 degrees of freedom",
    "built": true
   },
   {
@@ -846,6 +879,7 @@
    "license": "CC BY 4.0",
    "features": 866091,
    "file": "tables/central_blood_dnam__baseline_to_post.tsv.gz",
+   "ci_method": "t distribution, n - 1 degrees of freedom",
    "built": true
   },
   {
@@ -871,6 +905,7 @@
    "license": "CC BY 4.0",
    "features": 865859,
    "file": "tables/mueller_blood_dnam__baseline_to_post.tsv.gz",
+   "ci_method": "t distribution, n - 1 degrees of freedom",
    "built": true
   },
   {
@@ -896,6 +931,7 @@
    "license": "CC BY 4.0",
    "features": 450315,
    "file": "tables/benton_adipose_dnam__baseline_to_post.tsv.gz",
+   "ci_method": "1.96 standard errors",
    "built": true
   },
   {
@@ -921,6 +957,7 @@
    "license": "CC BY 4.0",
    "features": 730727,
    "file": "tables/drift2_blood_dnam__baseline_to_post.tsv.gz",
+   "ci_method": "t distribution, n - 1 degrees of freedom",
    "built": true
   },
   {
@@ -946,6 +983,7 @@
    "license": "CC BY 4.0",
    "features": 485512,
    "file": "tables/arpon_blood_dnam__baseline_to_post.tsv.gz",
+   "ci_method": "1.96 standard errors",
    "built": true
   },
   {
@@ -972,6 +1010,7 @@
    "features": 952,
    "file": "tables/bybandsleeve_serum_metab__baseline_to_post.tsv.gz",
    "source_note": "values from the published supplement (Sunderland 2026, PLoS Med, S2 Table, model 1): a covariate-adjusted mixed-model estimate over 1,398 samples; at most about 413 participants gave a follow-up sample; no standardized change is given",
+   "ci_method": "1.96 standard errors",
    "built": true
   },
   {
@@ -997,6 +1036,8 @@
    "license": "CC BY-NC 4.0 (source's terms)",
    "features": 1304,
    "file": "tables/bagheri_plasma_metab__baseline_to_post.tsv.gz",
+   "source_note": "holds only the features the source listed as changed, so the FDR here is computed within those rows",
+   "ci_method": "1.96 standard errors",
    "built": true
   },
   {
@@ -1022,6 +1063,7 @@
    "license": "CC BY 4.0",
    "features": 139,
    "file": "tables/palau_serum_metab__baseline_to_post.tsv.gz",
+   "ci_method": "1.96 standard errors",
    "built": true
   },
   {
@@ -1047,6 +1089,8 @@
    "license": "CC BY 4.0",
    "features": 1472,
    "file": "tables/bybandsleeve_serum_prot__baseline_to_post.tsv.gz",
+   "ci_method": "1.96 standard errors",
+   "mapped_to_gene": 1461,
    "built": true
   },
   {
@@ -1072,6 +1116,8 @@
    "license": "CC BY 4.0",
    "features": 4385,
    "file": "tables/direct_plasma_prot__baseline_to_post.tsv.gz",
+   "ci_method": "1.96 standard errors",
+   "mapped_to_gene": 4296,
    "built": true
   },
   {
@@ -1097,6 +1143,8 @@
    "license": "CC BY-NC 4.0 (source's terms)",
    "features": 1283,
    "file": "tables/emperor_plasma_prot__baseline_to_post.tsv.gz",
+   "ci_method": "1.96 standard errors",
+   "mapped_to_gene": 1272,
    "built": true
   },
   {
@@ -1122,6 +1170,8 @@
    "license": "CC BY 4.0",
    "features": 6402,
    "file": "tables/step1_serum_prot__baseline_to_post.tsv.gz",
+   "ci_method": "1.96 standard errors",
+   "mapped_to_gene": 6299,
    "built": true
   },
   {
@@ -1147,6 +1197,8 @@
    "license": "CC BY 4.0",
    "features": 372,
    "file": "tables/connolly_plasma_prot__baseline_to_post.tsv.gz",
+   "ci_method": "1.96 standard errors",
+   "mapped_to_gene": 372,
    "built": true
   },
   {
@@ -1172,6 +1224,8 @@
    "license": "CC BY 4.0",
    "features": 503,
    "file": "tables/weweralbrechtsen_plasma_prot__baseline_to_post.tsv.gz",
+   "ci_method": "1.96 standard errors",
+   "mapped_to_gene": 436,
    "built": true
   },
   {
@@ -1197,6 +1251,9 @@
    "license": "CC BY 4.0",
    "features": 151,
    "file": "tables/masood_plasma_prot__baseline_to_post.tsv.gz",
+   "source_note": "holds only the features the source listed as changed, so the FDR here is computed within those rows",
+   "ci_method": "1.96 standard errors",
+   "mapped_to_gene": 148,
    "built": true
   },
   {
@@ -1222,6 +1279,9 @@
    "license": "CC BY 4.0",
    "features": 38,
    "file": "tables/liu_serum_prot__baseline_to_post.tsv.gz",
+   "source_note": "holds only the features the source listed as changed, so the FDR here is computed within those rows",
+   "ci_method": "1.96 standard errors",
+   "mapped_to_gene": 38,
    "built": true
   },
   {
@@ -1249,6 +1309,7 @@
    "file": null,
    "link": "https://pubmed.ncbi.nlm.nih.gov/34796696/",
    "source_note": "not served here: see Table S1 of Yousri et al. 2022 (paired t, P and n for each of 1,297 proteins)",
+   "ci_method": "not served",
    "built": false
   },
   {
@@ -1276,6 +1337,7 @@
    "file": null,
    "link": "https://pubmed.ncbi.nlm.nih.gov/34796696/",
    "source_note": "not served here: see Table S1 of Yousri et al. 2022 (paired t, P and n for each of 1,297 proteins)",
+   "ci_method": "not served",
    "built": false
   },
   {
@@ -1301,6 +1363,7 @@
    "license": "CC BY 4.0",
    "features": 22846,
    "file": "tables/schutte_adipose_rna__baseline_to_end.tsv.gz",
+   "ci_method": "t distribution, n - 1 degrees of freedom",
    "mapped_to_gene": 20755,
    "built": true
   },
@@ -1327,6 +1390,7 @@
    "license": "CC BY 4.0",
    "features": 14987,
    "file": "tables/poitou_adipose_rna__baseline_to_post.tsv.gz",
+   "ci_method": "t distribution, n - 1 degrees of freedom",
    "mapped_to_gene": 14411,
    "built": true
   },
@@ -1353,6 +1417,7 @@
    "license": "CC BY 4.0",
    "features": 12130,
    "file": "tables/pileggi_muscle_rna__baseline_to_post.tsv.gz",
+   "ci_method": "t distribution, n - 1 degrees of freedom",
    "mapped_to_gene": 12130,
    "built": true
   },
@@ -1360,7 +1425,7 @@
    "i": 52,
    "id": "kovac_muscle_rna__baseline_to_post",
    "atlas_id": "kovac_muscle_rna",
-   "name": "Kovac et al.",
+   "name": "Kovac et al., expression",
    "layer": "transcriptome",
    "tissue": "skeletal muscle",
    "intervention": "bariatric surgery",
@@ -1379,6 +1444,7 @@
    "license": "CC BY 4.0",
    "features": 13117,
    "file": "tables/kovac_muscle_rna__baseline_to_post.tsv.gz",
+   "ci_method": "t distribution, n - 1 degrees of freedom",
    "mapped_to_gene": 12351,
    "built": true
   },
@@ -1386,7 +1452,7 @@
    "i": 53,
    "id": "kovac_muscle_meth__baseline_to_post",
    "atlas_id": "kovac_muscle_meth",
-   "name": "Kovac et al.",
+   "name": "Kovac et al., methylation",
    "layer": "methylome",
    "tissue": "skeletal muscle",
    "intervention": "bariatric surgery",
@@ -1405,6 +1471,7 @@
    "license": "CC BY 4.0",
    "features": 737218,
    "file": "tables/kovac_muscle_meth__baseline_to_post.tsv.gz",
+   "ci_method": "t distribution, n - 1 degrees of freedom",
    "built": true
   },
   {
@@ -1430,6 +1497,7 @@
    "license": "CC BY 4.0",
    "features": 13989,
    "file": "tables/wang_muscle_rna__baseline_to_post.tsv.gz",
+   "ci_method": "t distribution, n - 1 degrees of freedom",
    "mapped_to_gene": 13989,
    "built": true
   },
@@ -1456,6 +1524,7 @@
    "license": "CC BY 4.0",
    "features": 18820,
    "file": "tables/vion_muscle_rna__baseline_to_post.tsv.gz",
+   "ci_method": "t distribution, n - 1 degrees of freedom",
    "mapped_to_gene": 18820,
    "built": true
   }

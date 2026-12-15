@@ -1,6 +1,6 @@
 # Adding a cohort to the atlas
 
-Template version 1.1 (12 December 2026). Sections 3 and 4 were extended after six series were added with version 1.0.
+Template version 1.1 (12 December 2026).
 
 A cohort enters the atlas as one table per comparison plus one line of description. No individual-level data are needed.
 
@@ -48,5 +48,5 @@ One row per comparison. Write NR where neither the deposit nor the source report
   change are NR unless the paper gives them, and are then marked "as reported for the study".
 
 ## 5. Submitting
-Open an issue in the repository with the two files attached, or a pull request that adds them under `incoming/`.
+Open an issue in the repository (https://github.com/badboybert/weight-loss-omics-atlas) with the two files attached, or a pull request that adds them under `incoming/`.
 A cohort is listed after the table passes the build checks (finite values, one unit, sign convention, n present).
