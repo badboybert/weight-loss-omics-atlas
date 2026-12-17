@@ -207,10 +207,10 @@
    "design": "within-person; exercise arm of a randomized trial",
    "identity_check": "yes; 2 children excluded",
    "license": "CC BY 4.0",
-   "features": 7579,
+   "features": 7447,
    "file": "tables/altmae_blood_rna__baseline_to_post.tsv.gz",
    "ci_method": "1.96 standard errors",
-   "mapped_to_gene": 7506,
+   "mapped_to_gene": 7374,
    "built": true
   },
   {
