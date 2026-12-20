@@ -1,6 +1,18 @@
-# P20 — women and men in DiOGenes
+# P20 women men DiOGenes
 
-Logged 2026-12-11 14:46 UTC, before the analysis was run. Rule as written by the co-writer (there numbered P19 / D59).
+**When logged.** Logged on 2026-12-11 14:46 UTC and committed to the repository before the analysis was run (commit 9e641ae 2026-12-11T22:46:20+08:00, branch revision-R1-analysis-plan, local).
+
+**Stated departures.**
+- The deposit records no sex, so expression sex was used, as the rule allows. It agrees with the last digit of the participant ID in all 211 participants, and no participant changes expression sex between visits.
+- The smaller group is the 61 men, so n = 61 and the men enter every draw in full.
+- Intervals: median over the 200 draws plus or minus 1.96 SD over 1000 resamples in which women and men are each resampled with replacement (n per group). The rule did not fix the number of resamples.
+- The deposit has no age, BMI or weight per participant, so the descriptive table holds the counts by sex only.
+
+---
+
+The entry as logged (revision_R1/03_ledger/DECISIONS.md, lines 1108 to 1140), word for word:
+
+### P20 — rule, word for word from C29 section 2 (where it is called P19 and D59)
 
 ## 2. Women and men in DiOGenes (D59): P19, logged before it runs
 

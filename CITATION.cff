@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this code or data, please cite both the manuscript and this archived software release."
 title: "Analysis code and source data for: Transient and lasting adipose responses to weight loss: a re-analysis of public human intervention studies and a searchable multi-omic atlas"
 type: software
-version: "2.0.0"
+version: "2.0.1"
 doi: 10.5281/zenodo.21988803
 license: MIT
 repository-code: "https://github.com/badboybert/weight-loss-omics-atlas"

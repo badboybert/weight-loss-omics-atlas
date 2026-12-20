@@ -11,7 +11,8 @@ weight loss or a cardiometabolic intervention, and provides a searchable atlas o
 - `code/revision_R1/` the code of the revised manuscript (analysis, figures, atlas builder, R re-computations); start with its
   `README.md`.
 - `results/revision_R1/` the ledger of every reported number (`ledger/NUMBERS.tsv`) and the result files it reads.
-- `analysis_plan/` analysis rules that were committed before their data were read.
+- `analysis_plan/` the analysis rules that were logged before their data were analyzed; its `README.md` says what shows the order for each.
+- `annotations/` the annotation tables as used: the druggability flag, protein classes and the liver cis-eQTL gene list.
 - `code/analysis`, `code/figures`, `code/tables`, `source_data/`, `supplementary_tables/` the earlier submitted analysis
   (release v1.2.1), kept unchanged. The sections below describe that analysis.
 - The atlas site is served from the `gh-pages` branch. Its tables under CC BY 4.0 are archived at https://doi.org/10.5281/zenodo.25451054.

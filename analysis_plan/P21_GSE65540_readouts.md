@@ -1,6 +1,17 @@
-# P21 — lipogenic and respiratory-chain readouts in GSE65540
+# P21 GSE65540 readouts
 
-Logged 2026-12-11 14:46 UTC, before the series was downloaded.
+**When logged.** Logged on 2026-12-11 14:46 UTC and committed before the series was downloaded (commit 9e641ae 2026-12-11T22:46:20+08:00; the download log starts at 22:47 local time, one minute after the commit).
+
+**Stated departures.**
+- Interval for readout A: estimate plus or minus 1.96 SD of the 2,000 resamples; the percentile interval is reported beside it and gives the same reading.
+- All 22 pairs are used (bypass 15, banding 7); the by-procedure values are descriptive and outside the rule.
+- The rule said to run only if the editor grants the extension. The author approved running it on 2026-12-11 on the assumption of the extension (D64), before the editor replied.
+
+---
+
+The entry as logged (revision_R1/03_ledger/DECISIONS.md, lines 1141 to 1168), word for word:
+
+### P21 — rule, word for word from C32 section 7 (confirmed by the author, C33 section 2)
 
 ## 7. On hold for the author: C29 section 3, extended (P21)
 
