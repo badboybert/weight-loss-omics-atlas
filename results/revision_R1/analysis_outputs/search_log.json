@@ -1,0 +1,58 @@
+{
+ "date": "2026-12-11",
+ "geo_query": "(\"weight loss\" OR \"weight reduction\" OR \"bariatric surgery\" OR \"gastric bypass\" OR \"sleeve gastrectomy\" OR \"caloric restriction\" OR \"calorie restriction\" OR \"energy restriction\" OR \"low calorie diet\" OR \"very low calorie diet\" OR \"lifestyle intervention\" OR semaglutide OR liraglutide OR tirzepatide) AND \"Homo sapiens\"[Organism] AND gse[Entry Type] AND (\"expression profiling by array\"[DataSet Type] OR \"expression profiling by high throughput sequencing\"[DataSet Type] OR \"methylation profiling by array\"[DataSet Type] OR \"methylation profiling by high throughput sequencing\"[DataSet Type] OR \"protein profiling by mass spec\"[DataSet Type] OR \"protein profiling by protein array\"[DataSet Type])",
+ "terms": [
+  "\"weight loss\"",
+  "\"weight reduction\"",
+  "\"bariatric surgery\"",
+  "\"gastric bypass\"",
+  "\"sleeve gastrectomy\"",
+  "\"caloric restriction\"",
+  "\"calorie restriction\"",
+  "\"energy restriction\"",
+  "\"low calorie diet\"",
+  "\"very low calorie diet\"",
+  "\"lifestyle intervention\"",
+  "semaglutide",
+  "liraglutide",
+  "tirzepatide"
+ ],
+ "geo_hits": 288,
+ "arrayexpress_hits": {
+  "\"weight loss\"": 46,
+  "\"weight reduction\"": 3,
+  "\"bariatric surgery\"": 34,
+  "\"gastric bypass\"": 22,
+  "\"sleeve gastrectomy\"": 2,
+  "\"caloric restriction\"": 7,
+  "\"calorie restriction\"": 9,
+  "\"energy restriction\"": 2,
+  "\"low calorie diet\"": 7,
+  "\"very low calorie diet\"": 2,
+  "\"lifestyle intervention\"": 8,
+  "semaglutide": 0,
+  "liraglutide": 1,
+  "tirzepatide": 0
+ },
+ "pride_hits": {
+  "\"weight loss\"": 18,
+  "\"weight reduction\"": 0,
+  "\"bariatric surgery\"": 20,
+  "\"gastric bypass\"": 9,
+  "\"sleeve gastrectomy\"": 4,
+  "\"caloric restriction\"": 6,
+  "\"calorie restriction\"": 5,
+  "\"energy restriction\"": 0,
+  "\"low calorie diet\"": 2,
+  "\"very low calorie diet\"": 0,
+  "\"lifestyle intervention\"": 0,
+  "semaglutide": 1,
+  "liraglutide": 0,
+  "tirzepatide": 0
+ },
+ "unique_records": {
+  "GEO": 288,
+  "ArrayExpress": 106,
+  "PRIDE": 46
+ }
+}

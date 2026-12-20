@@ -1,0 +1,37 @@
+index	title	tissue	condition	participant	visit	arm	all3	y_gene_mean	expr_sex	best_match_participant	best_match_is_own	mean_r_own	max_r_other
+GSM1808396	PWL005-A	Subcutaneous adipose tissue	Before	PWL005	baseline	diet	False	3.43	F	PWL005	True	0.40388627103996794	0.20272316367121912
+GSM1808397	PWL005-B	Subcutaneous adipose tissue	5% weight loss	PWL005	wl5	diet	False	3.47	F	PWL005	True	0.44251494317151857	0.33247370739728827
+GSM1808398	PWL005-C	Subcutaneous adipose tissue	10% weight loss	PWL005	wl10	diet	False	3.52	F	PWL005	True	0.4869014899862039	0.29827252451702524
+GSM1808399	PWL005-D	Subcutaneous adipose tissue	15% weight loss	PWL005	end_wl	diet	False	3.42	F	PWL005	True	0.29970473694464456	0.4024488766196468
+GSM1808400	PWL010-B	Subcutaneous adipose tissue	5% weight loss	PWL010	wl5	diet	False	7.16	M	PWL010	True	0.41726123579540264	0.3501232314139952
+GSM1808401	PWL010-C	Subcutaneous adipose tissue	10% weight loss	PWL010	wl10	diet	False	7.46	M	PWL010	True	0.4577782124929586	0.14405393105052508
+GSM1808402	PWL010-D	Subcutaneous adipose tissue	15% weight loss	PWL010	end_wl	diet	False	7.44	M	PWL010	True	0.39444614565792085	0.0955529319911402
+GSM1808403	PWL081-A	Subcutaneous adipose tissue	Before	PWL081	baseline	diet	False	3.68	F	PWL081	True	0.45310782475342437	0.2848164762565038
+GSM1808404	PWL081-B	Subcutaneous adipose tissue	5% weight loss	PWL081	wl5	diet	False	3.45	F	PWL081	True	0.4805159586375786	0.24083428070280036
+GSM1808405	PWL081-C	Subcutaneous adipose tissue	10% weight loss	PWL081	wl10	diet	False	3.5	F	PWL081	True	0.2912552082406055	0.2974451870777263
+GSM1808406	PWL081-D	Subcutaneous adipose tissue	15% weight loss	PWL081	end_wl	diet	False	3.52	F	PWL081	True	0.3993553204798462	0.2638174688150216
+GSM1808407	PWL107-A	Subcutaneous adipose tissue	Before	PWL107	baseline	diet	False	3.58	F	PWL107	True	0.42515188656732633	0.14130322276759494
+GSM1808408	PWL107-B	Subcutaneous adipose tissue	5% weight loss	PWL107	wl5	diet	False	3.6	F	PWL107	True	0.4352352622677404	0.11907288834832687
+GSM1808409	PWL107-C	Subcutaneous adipose tissue	10% weight loss	PWL107	wl10	diet	False	3.58	F	PWL107	True	0.4364216922404223	0.2848164762565038
+GSM1808410	PWL107-D	Subcutaneous adipose tissue	15% weight loss	PWL107	end_wl	diet	False	3.54	F	PWL107	True	0.5120145559535484	0.060096842763571225
+GSM1808411	PWL124-A	Subcutaneous adipose tissue	Before	PWL124	baseline	diet	False	3.45	F	PWL124	True	0.46414690431604666	0.1924554457991086
+GSM1808412	PWL124-B	Subcutaneous adipose tissue	5% weight loss	PWL124	wl5	diet	False	3.61	F	PWL124	True	0.49967226328198583	0.3292110025938865
+GSM1808413	PWL124-C	Subcutaneous adipose tissue	10% weight loss	PWL124	wl10	diet	False	3.55	F	PWL124	True	0.45825891883760783	0.204347543167212
+GSM1808414	PWL124-D	Subcutaneous adipose tissue	15% weight loss	PWL124	end_wl	diet	False	3.72	F	PWL124	True	0.2844301107254479	0.1848621827163244
+GSM1808415	PWL136-A	Subcutaneous adipose tissue	Before	PWL136	baseline	diet	False	3.52	F	PWL136	True	0.516079195179239	0.2552305371462678
+GSM1808416	PWL136-B	Subcutaneous adipose tissue	5% weight loss	PWL136	wl5	diet	False	3.57	F	PWL140	False	0.2559501871068178	0.32900525481781573
+GSM1808417	PWL136-C	Subcutaneous adipose tissue	10% weight loss	PWL136	wl10	diet	False	3.66	F	PWL136	True	0.4844062537225353	0.3292110025938865
+GSM1808418	PWL136-D	Subcutaneous adipose tissue	15% weight loss	PWL136	end_wl	diet	False	3.68	F	PWL136	True	0.528970979125399	0.22309656773562514
+GSM1808419	PWL140-A2	Subcutaneous adipose tissue	Before	PWL140	baseline	diet	False	3.56	F	PWL005	False	0.17024339694344412	0.4024488766196468
+GSM1808420	PWL140-B2	Subcutaneous adipose tissue	5% weight loss	PWL140	wl5	diet	False	3.45	F	PWL140	True	0.29840746784565164	0.13575027453767846
+GSM1808421	PWL140-C	Subcutaneous adipose tissue	10% weight loss	PWL140	wl10	diet	False	3.61	F	PWL140	True	0.31775103592678383	0.3501232314139952
+GSM1808422	PWL140-D	Subcutaneous adipose tissue	15% weight loss	PWL140	end_wl	diet	False	3.46	F	PWL140	True	0.37583940993304576	0.30112134838749494
+GSM1808423	PWL158-A	Subcutaneous adipose tissue	Before	PWL158	baseline	diet	False	3.66	F	PWL158	True	0.23277327520430524	0.20729048950614212
+GSM1808424	PWL158-B	Subcutaneous adipose tissue	5% weight loss	PWL158	wl5	diet	False	3.52	F	PWL158	True	0.2757735832635256	0.305414051587628
+GSM1808425	PWL158-C	Subcutaneous adipose tissue	10% weight loss	PWL158	wl10	diet	False	3.61	F	PWL158	True	0.329165477672316	0.13239976295161224
+GSM1808426	PWL158-D	Subcutaneous adipose tissue	15% weight loss	PWL158	end_wl	diet	False	3.58	F	PWL158	True	0.1631016043682698	0.2852115147584194
+GSM1808427	PWL171-A	Subcutaneous adipose tissue	Before	PWL171	baseline	diet	False	3.61	F	PWL171	True	0.3716497091355764	0.15498101544514684
+GSM1808428	PWL171-B	Subcutaneous adipose tissue	5% weight loss	PWL171	wl5	diet	False	3.61	F	PWL171	True	0.29257897038284514	0.28521151475841944
+GSM1808429	PWL171-C	Subcutaneous adipose tissue	10% weight loss	PWL171	wl10	diet	False	3.47	F	PWL171	True	0.44615921175461337	0.16838243155746832
+GSM1808430	PWL171-D	Subcutaneous adipose tissue	15% weight loss	PWL171	end_wl	diet	False	3.72	F	PWL171	True	0.3846563045482794	0.22665076424105196
+GSM1808431	PWL010-A	Subcutaneous adipose tissue	Before	PWL010	baseline	diet	False	7.21	M	PWL010	True	0.3747636728662089	0.15909574697430398

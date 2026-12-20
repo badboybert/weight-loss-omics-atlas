@@ -1,0 +1,11 @@
+suppressMessages({library(readxl); library(data.table); library(jsonlite)})
+R1 <- "<PROJECT>/signature-pivot/revision_R1"
+x <- suppressMessages(read_excel("<PROJECT>/data/proteome/raw/yousri_tables_s003.xlsx", sheet="Supplementary_Table1", col_names=FALSE, col_types="text"))
+cat("dim", dim(x), "\n"); print(excel_sheets("<PROJECT>/data/proteome/raw/yousri_tables_s003.xlsx"))
+op <- options(width=250); print(as.data.frame(x[1:6,]), right=FALSE); print(as.data.frame(x[c(nrow(x)-3):nrow(x),]))
+reg <- fread(file.path(R1,"03_ledger/REGISTRY.tsv"), sep="\t", quote="", na.strings=NULL, colClasses="character")
+print(reg[, .(panel, layer, set, comparison, source, effect_unit, n, features, atlas_file)])
+idm <- fread(file.path(R1,"01_tables_out/2026-12-10_K13_reply-to-C19/ATLAS_ID_map.tsv"), sep="\t", quote="", colClasses="character", header=TRUE)
+print(idm)
+af <- fread(file.path(R1,"01_tables_out/2026-12-11_K17_reply-to-C24/ADDITIONAL_FILE_all_panels_draft9.tsv"), sep="\t", quote="", colClasses="character", header=TRUE, na.strings=NULL, encoding="UTF-8")
+cat("AF rows", nrow(af), "\n"); print(af[, c("Atlas ID","Panel","Analysis set","Omic layer","Source","Accession","Intervention family","n analyzed"), with=FALSE])

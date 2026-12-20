@@ -1,0 +1,35 @@
+{
+ "diogenes_without_third_visit": {
+  "n": 104,
+  "genes": 83,
+  "rose_during_diet": 80,
+  "share": 0.963855421686747,
+  "rose_fdr05_within_set": 64,
+  "fell_fdr05_within_set": 0,
+  "median_log2_change": 0.16602464937246764,
+  "all_747_share_rose": 0.9170013386880856,
+  "all_747_measured": 747
+ },
+ "vink_all": {
+  "n": 48,
+  "genes": 83,
+  "rose_during_diet": 80,
+  "share": 0.963855421686747,
+  "rose_fdr05_within_set": 55,
+  "fell_fdr05_within_set": 0,
+  "median_log2_change": 0.18860662976900736,
+  "all_747_share_rose": 0.9732262382864793,
+  "all_747_measured": 747
+ },
+ "diogenes_all": {
+  "n": 211,
+  "genes": 83,
+  "rose_during_diet": 83,
+  "share": 1.0,
+  "rose_fdr05_within_set": 72,
+  "fell_fdr05_within_set": 0,
+  "median_log2_change": 0.19028264990350083,
+  "all_747_share_rose": 0.9518072289156626,
+  "all_747_measured": 747
+ }
+}

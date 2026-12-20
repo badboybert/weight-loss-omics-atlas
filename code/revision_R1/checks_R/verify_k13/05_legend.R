@@ -1,0 +1,15 @@
+library(data.table)
+R1 <- "<PROJECT>/signature-pivot/revision_R1"
+S <- readRDS(file.path(R1,"04_analysis/verify_k13/S.rds")); E <- S$E; b <- S$b
+L <- data.table(row=rep(seq_len(nrow(b)), ncol(b)), panel=rep(b$Panel, ncol(b)), col=rep(names(b), each=nrow(b)), v=unlist(lapply(names(b), function(j) b[[j]])))
+cat("### any parenthesised marker-like token (letters, commas)\n"); mk <- regmatches(L$v, gregexpr("\\(([a-z](, ?[a-z])*)\\)", L$v)); print(table(unlist(mk)))
+cat("\n### cells with k / j / l markers\n"); print(L[grepl("\\((([a-z], ?)*[jkl](, ?[a-z])*)\\)", v)], nrow=50)
+cat("\n### SE / SEM mentions\n"); print(L[grepl("SEM?\\b", v)])
+cat("\n### phrase cells\n"); print(L[grepl("not reported|not established|not tabulated|not confirmed|not extracted|not using|unclear|unknown", v, ignore.case=TRUE), .(panel, col, v)], nrow=60)
+cat("\n### sampling phase 'not applicable'\n"); print(b[`Sampling phase`=="not applicable", .(Panel, `Intervention as analyzed`)], nrow=30)
+cat("\n### sampling phase NR\n"); print(b[`Sampling phase`=="NR", .(Panel, `Intervention as analyzed`)], nrow=30)
+cat("\n### attrition all\n"); print(b[, .(Panel, Attrition)], nrow=50)
+cat("\n### cells with range / median words (mean (SD) unless stated)\n"); print(L[col %in% c("Age, years","BMI, kg/m2","Weight change at post sample","Post-intervention sample","Glycemic status at baseline") & grepl("\\([0-9.]+ ?(to|-|–) ?[0-9.]+\\)|\\([0-9.]+, [0-9.]+\\)", v), .(panel, col, v)], nrow=60)
+cat("\n### Wewer Albrechtsen row + evidence\n"); r <- b[grepl("Wewer", Panel)]; for (j in names(r)) cat(sprintf("  %-30s %s\n", j, r[[j]]))
+r <- E[panel=="bariatric_ms_proteome"]; for (i in seq_len(nrow(r))) cat(sprintf("\n[%s] %s\n  val: %s\n  corr: %s\n  how: %s\n", r$field[i], r$verdict[i], substr(r$value_extracted[i],1,300), substr(r$corrected_value[i],1,200), substr(r$how_checked[i],1,200)))
+cat("\n### Narath row\n"); r <- b[grepl("Narath", Panel)]; for (j in names(r)) cat(sprintf("  %-30s %s\n", j, r[[j]]))

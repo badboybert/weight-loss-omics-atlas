@@ -1,0 +1,12 @@
+options(width=220, digits=4)
+g <- read.delim("../../data/features/bmi_axis_transcriptome.tsv", sep="\t", quote="", stringsAsFactors=FALSE); g$fdr <- p.adjust(g$bmi_p, "BH"); ref <- g[g$fdr<0.05,]
+core <- read.delim("p13_core_genes.tsv", sep="\t", quote="", stringsAsFactors=FALSE)
+L <- readLines("gene_sets/Reactome_Pathways_2024.gmt"); fa <- strsplit(L[grepl("^Fatty Acid Metabolism\t", L)], "\t")[[1]][-(1:2)]; cat("Reactome FA term genes (library):", length(fa), "\n")
+cf <- core[core$gene %in% fa, c("gene","direction","d_bypass_2y","q_bypass_2y")]; print(table(cf$direction))
+m <- merge(cf, ref, by="gene"); m$opposite <- (m$direction=="down") == (m$bmi_beta>0); print(m[order(m$direction, m$bmi_beta),])
+cat("ALL core in FA term with reference:", nrow(m), " opposite:", sum(m$opposite), "\n")
+d <- m[m$direction=="down",]; cat("FALLEN core FA genes (the 25) with reference:", nrow(d), " opposite:", sum(d$opposite), " with:", sum(!d$opposite), "\n")
+cat("fallen FA core genes without a reference at FDR<0.05:", setdiff(cf$gene[cf$direction=="down"], ref$gene), "\n")
+r <- read.delim("../03_ledger/REGISTRY.tsv", sep="\t", quote="", stringsAsFactors=FALSE, check.names=FALSE)
+print(table(table(r$panel))); print(r[grepl("yousri", r$panel), c("panel","set","comparison","n","features","changed_fdr05")]); print(r[grepl("olink_bbs|somascan|step_", r$panel), c("panel","set","comparison","n","features","changed_fdr05")])
+print(table(r$layer[!duplicated(r$panel)])); print(table(r$identity_screened[!duplicated(r$panel)], r$set[!duplicated(r$panel)]))

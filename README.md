@@ -1,17 +1,24 @@
-# A multi-omic atlas of context-dependent molecular reversibility after weight loss and cardiometabolic intervention (CKM)
+# Weight-loss omics atlas: analysis code and source data
 
-> Code and summary-level source data for a multi-omic atlas of molecular reversibility across 39 human
-> weight-loss and cardiometabolic-intervention panels (proteome, transcriptome, methylome, metabolome),
-> testing whether reversibility is an intrinsic property of a molecular mark or a property of tissue and
-> intervention context.
+> Code and summary-level results for: **Transient and lasting adipose responses to weight loss: a re-analysis of public human intervention studies and a searchable multi-omic atlas.**
 
-Analysis code and frozen source data for:
+The study re-analyzes public human intervention studies that measured genes, proteins, CpG sites or metabolites before and after
+weight loss or a cardiometabolic intervention, and provides a searchable atlas of the per-comparison results
+(56 comparisons from 47 panels): https://badboybert.github.io/weight-loss-omics-atlas/
 
-> **A multi-omic atlas reveals context-dependent molecular reversibility after weight loss and cardiometabolic intervention.**
+## What is where
 
-The study asks whether the reversibility of an obesity-associated molecular mark with weight loss is an intrinsic property of the mark or a property of its biological context. Across a 39-panel human multi-omic intervention atlas (plasma/serum proteome, tissue transcriptome, blood/tissue methylome, serum metabolome; four tissues and plasma; six intervention types), each mark is summarized into a per-mark reversibility score and regressed on mark-intrinsic features (genetic constraint, druggability, disease-association burden, cis-regulatory architecture, tissue-specificity and genetically nominated causal status) and against contextual determinants (tissue, intervention, molecular layer). The powered transcriptome determinant analysis finds no continuous or common binary mark-intrinsic feature predicts a practically meaningful amount of reversibility; genetically nominated causal status is reported on the interpretable raw scale as an underpowered contrast. Reversibility is instead organized by shared biological context, is reproducible within and across cohorts, restores toward the lean state in an ordering that tracks weight-loss magnitude (Spearman +0.80 vs weight-loss tier, P = 0.055 — an ordering, not an estimated dose-response), and is durable where measured over the long term.
+- `code/revision_R1/` the code of the revised manuscript (analysis, figures, atlas builder, R re-computations); start with its
+  `README.md`.
+- `results/revision_R1/` the ledger of every reported number (`ledger/NUMBERS.tsv`) and the result files it reads.
+- `analysis_plan/` analysis rules that were committed before their data were read.
+- `code/analysis`, `code/figures`, `code/tables`, `source_data/`, `supplementary_tables/` the earlier submitted analysis
+  (release v1.2.1), kept unchanged. The sections below describe that analysis.
+- The atlas site is served from the `gh-pages` branch. Its tables under CC BY 4.0 are archived at https://doi.org/10.5281/zenodo.25451054.
 
-## Repository layout
+---
+
+## Earlier analysis (v1.2.1): repository layout
 
 ```
 code/

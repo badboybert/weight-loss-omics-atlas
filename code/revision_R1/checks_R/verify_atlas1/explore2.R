@@ -1,0 +1,12 @@
+suppressMessages({library(readxl); library(data.table)})
+R1 <- "<PROJECT>/signature-pivot/revision_R1"
+x <- suppressMessages(read_excel("<PROJECT>/data/proteome/raw/yousri_tables_s003.xlsx", sheet="Supplementary_Table1", col_names=FALSE, col_types="text"))
+print(data.frame(col=1:ncol(x), r2=unlist(x[2,]), r3=unlist(x[3,]), r4=substr(unlist(x[4,]),1,12), last=substr(unlist(x[nrow(x),]),1,12), row.names=NULL))
+cat("nonNA col1:", sum(!is.na(x[[1]])), " rows:", nrow(x), "\n"); print(tail(substr(x[[1]],1,80),4))
+options(width=300)
+reg <- fread(file.path(R1,"03_ledger/REGISTRY.tsv"), sep="\t", quote="", na.strings=NULL, colClasses="character")
+print(reg[, .(panel=substr(panel,1,34), layer=substr(layer,1,6), set, comparison=substr(comparison,1,30), source, eu=substr(effect_unit,1,28), n, features, atlas_file)])
+idm <- fread(file.path(R1,"01_tables_out/2026-12-10_K13_reply-to-C19/ATLAS_ID_map.tsv"), sep="\t", quote="", colClasses="character", header=TRUE)
+setnames(idm, c("name","legacy","id")); print(idm)
+af <- fread(file.path(R1,"01_tables_out/2026-12-11_K17_reply-to-C24/ADDITIONAL_FILE_all_panels_draft9.tsv"), sep="\t", quote="", colClasses="character", header=TRUE, na.strings=NULL, encoding="UTF-8")
+cat("AF rows", nrow(af), "\n"); print(af[, .(id=`Atlas ID`, Panel, set=`Analysis set`, lay=substr(`Omic layer`,1,6), Source=substr(Source,1,40), Acc=substr(Accession,1,30), fam=`Intervention family`, n=substr(`n analyzed`,1,40))])

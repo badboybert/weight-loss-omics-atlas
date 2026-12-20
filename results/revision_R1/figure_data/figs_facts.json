@@ -1,0 +1,80 @@
+{
+ "fig3b_n": {
+  "DiOGenes|End of diet": 107,
+  "DiOGenes|Later visit": 107,
+  "Kerr, gastric bypass|2 years": 49,
+  "Kerr, gastric bypass|5 years": 36,
+  "Vink|End of diet": 46,
+  "Vink|Later visit": 46
+ },
+ "fig4b": {
+  "No change between 2 and 12 years": 320,
+  "Moved back": 310,
+  "Moved further": 236,
+  "n": 866
+ },
+ "fig5a": {
+  "lcd_fdr05": 392,
+  "vlcd_fdr05": 3079,
+  "counts": {
+   "Neither": 8289,
+   "Very-low-calorie only": 2794,
+   "Both arms": 285,
+   "Low-calorie only": 107
+  },
+  "rho": 0.6941393561086302,
+  "lo": 0.4865101649824292,
+  "hi": 0.9017685472348311
+ },
+ "fig5b": {
+  "genes": 24246,
+  "diet_fdr05": 11,
+  "surgery_fdr05": 4117,
+  "rho": 0.3280910802956154,
+  "lo": 0.2068539898506487,
+  "hi": 0.449328170740582,
+  "counts": {
+   "Neither": 20125,
+   "Surgery only": 4110,
+   "Both groups": 7,
+   "Diet only": 4
+  }
+ },
+ "fig6a": {
+  "shared": 567,
+  "changed_bbs": 182,
+  "rho": 0.46810322193768594,
+  "same_sign": 0.8131868131868132
+ },
+ "fig7a": {
+  "comparisons": 56,
+  "panels": 47,
+  "families": {
+   "Bariatric surgery": 20,
+   "Diet or lifestyle": 19,
+   "Exercise": 9,
+   "Drug": 7,
+   "Diet and surgery": 1
+  },
+  "registry_comparisons": 49,
+  "registry_panels": 40
+ },
+ "fig1a": {
+  "panels": 40,
+  "by_set": {
+   "Secondary": 22,
+   "Primary": 15,
+   "Atlas only": 3
+  }
+ },
+ "fig7c": {
+  "cohorts": 3,
+  "cpgs": 730668,
+  "share_one_direction": 0.3532589356588765,
+  "chance": 0.25
+ },
+ "fig7b": {
+  "rows": 31,
+  "panels": 23
+ }
+}

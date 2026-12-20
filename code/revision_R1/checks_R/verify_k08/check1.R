@@ -1,0 +1,37 @@
+options(width=250, digits=4)
+rd <- function(f) read.delim(f, sep="\t", quote="", check.names=FALSE, stringsAsFactors=FALSE)
+cat("\n== P12\n")
+p <- rd("p12_v2.tsv"); print(names(p))
+diet <- c("gse84046_adipose","gse141221_adipose","gse43471_adipose","gse77962_adipose")
+dd <- p[p$discovery %in% diet & p$replication %in% diet,]
+cat("n pairs", nrow(dd), "\n")
+for (v in c("rho","same_sign","chance","same_sign_lo","rho_ceiling","same_sign_ceiling","n_genes","k_disc_fdr05")) if (v %in% names(dd)) cat(v, range(dd[[v]]), "\n")
+print(dd[,c("discovery","replication","n_disc","n_rep","k_disc_fdr05","rho","same_sign","chance","same_sign_lo")])
+db <- p[xor(p$discovery=="gse199063_adipose", p$replication=="gse199063_adipose"),]
+print(db[,c("discovery","replication","rho","rho_lo","rho_hi","same_sign")])
+cat("\n== P9\n")
+q <- rd("p9_pairs.tsv"); 
+bar <- c("bbs","yousri_2y"); tr <- c("direct","step1")
+x <- q[(q$discovery %in% bar & q$replication %in% tr) | (q$discovery %in% tr & q$replication %in% bar),]
+print(x[,c("discovery","replication","shared_proteins","rho","k_discovery_fdr05","same_sign","chance_same_sign")])
+cat("bar-trial same_sign range", range(x$same_sign), " chance", range(x$chance_same_sign), "\n")
+t2 <- q[q$discovery %in% tr & q$replication %in% tr,]; print(t2[,c("discovery","replication","rho","k_discovery_fdr05","same_sign","chance_same_sign")])
+print(q[q$discovery %in% c("bbs","yousri_2y","yousri_12y") & q$replication %in% c("bbs","yousri_2y","yousri_12y","direct","step1"),c("discovery","replication","shared_proteins","rho","k_discovery_fdr05","same_sign","same_sign_p05")])
+print(rd("p9_panels.tsv"))
+cat("\n== P15\n"); d <- rd("p15_direction.tsv"); d$calc <- d$opposite_to_bmi/d$with_reference; print(d[,c(1,3,4,5,7,6)])
+cat("\n== P13b\n"); b <- rd("p13b_summary.tsv"); b$core_pct <- 100*b$core_fdr05/b$core_measured; b$non_pct <- 100*b$noncore_fdr05/b$noncore_measured; b$diff <- b$core_pct-b$non_pct; b$dir <- 100*b$core_fdr05_same_direction_as_transcript/b$core_fdr05
+b$non_dir <- 100*b$noncore_fdr05_same_direction_as_transcript/b$noncore_fdr05
+print(b[,c("panel","core_measured","core_fdr05","noncore_measured","noncore_fdr05","core_pct","non_pct","diff","dir","non_dir","fisher_p_core_vs_noncore_fdr05")])
+for(i in 1:nrow(b)) if(!is.na(b$core_fdr05_same_direction_as_transcript[i])) cat(b$panel[i], "binom p dir vs 0.5:", binom.test(b$core_fdr05_same_direction_as_transcript[i], b$core_fdr05[i])$p.value, "\n")
+cat("\n== P6\n"); s <- rd("p6_summary.tsv"); print(s)
+pp <- rd("p6_per_panel.tsv"); print(unique(pp[,c("panel","n","genes")]))
+w <- reshape(pp[,c("panel","annotation","coef")], idvar="annotation", timevar="panel", direction="wide"); print(w)
+ann <- setdiff(unique(pp$annotation), c("baseline_expression","changed_in_other_cohorts"))
+e <- pp[pp$annotation %in% ann & abs(pp$coef)>0.05 & (pp$lo>0 | pp$hi<0),]; cat("annotation-by-panel |coef|>0.05 & CI excl 0:", nrow(e), "\n"); print(e)
+print(pp[pp$annotation=="changed_in_other_cohorts",])
+print(unique(pp$annotation))
+cat("\n== P5\n"); print(rd("p5_groups.tsv")); print(rd("p5_signcheck.tsv"))
+cat("\n== P8\n"); print(rd("p8_summary.tsv"))
+cat("\n== P7 within\n"); print(rd("p7_within.tsv")); print(rd("p7_diff.tsv")); print(rd("p7_extra_within_ci.tsv"))
+cat("\n== P14\n"); print(rd("p14_summary.tsv"))
+cat("\n== p12b\n"); print(rd("p12b_arms_vs_bypass.tsv")); print(rd("p16_step2.tsv")); print(rd("p2_liver.tsv")[,1:14])

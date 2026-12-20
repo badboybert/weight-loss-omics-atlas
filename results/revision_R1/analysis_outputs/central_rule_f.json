@@ -1,0 +1,13 @@
+{
+ "central_all": 120,
+ "removed_also_in_analysed_directplus": 24,
+ "removed_by_directplus_arm": {
+  "MED": 12,
+  "greenMED": 12
+ },
+ "central_rule_f": 96,
+ "cpgs": 866091,
+ "fdr05_all120": 41186,
+ "fdr05_rule_f": 33321,
+ "spearman_standardized_change_120_vs_rule_f": 0.9463253408428403
+}

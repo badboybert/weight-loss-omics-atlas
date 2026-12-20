@@ -1,0 +1,32 @@
+{
+ "genes_rebuilt": 20190,
+ "genes_old": 20190,
+ "shared": 20190,
+ "per_class": {
+  "is_secreted": {
+   "rebuilt": 2140,
+   "old": 2140,
+   "differ_in_shared": 0
+  },
+  "is_membrane": {
+   "rebuilt": 7912,
+   "old": 8023,
+   "differ_in_shared": 111
+  },
+  "is_enzyme": {
+   "rebuilt": 4643,
+   "old": 4643,
+   "differ_in_shared": 0
+  },
+  "is_tf": {
+   "rebuilt": 1714,
+   "old": 1717,
+   "differ_in_shared": 3
+  },
+  "is_kinase": {
+   "rebuilt": 625,
+   "old": 625,
+   "differ_in_shared": 0
+  }
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "metabolome": {
+  "shared": 396,
+  "bbs_features": 952,
+  "bagheri_features": 1304,
+  "bbs_changed": 605,
+  "bagheri_changed": 1245,
+  "bbs->bagheri": {
+   "discovery_fdr05": 294,
+   "same_direction": 0.9625850340136054,
+   "chance": 0.5067168281453995,
+   "same_direction_and_fdr05": 0.9421768707482994,
+   "rho_effect_over_se": 0.8363342637869948
+  },
+  "bagheri->bbs": {
+   "discovery_fdr05": 382,
+   "same_direction": 0.9031413612565445,
+   "chance": 0.5072716695753345,
+   "same_direction_and_fdr05": 0.725130890052356,
+   "rho_effect_over_se": 0.8363342637869948
+  }
+ },
+ "scd": {
+  "comparisons": 25,
+  "panels": 17,
+  "transcriptome_comparisons": 26,
+  "transcriptome_panels": 18,
+  "fell": 13,
+  "fell_fdr05": 5,
+  "rose_fdr05": 2,
+  "adipose_comparisons": 14,
+  "adipose_fell_fdr05": 5
+ },
+ "p5_in_universe": {
+  "genes": 11587,
+  "changed_in_at_least_one": 7643,
+  "opposite_in_two": 82
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "atlas_id": "poitou_adipose_rna",
+ "gse": "GSE65540",
+ "samples": 44,
+ "participants_with_both_visits": 22,
+ "participants_with_one_visit": [],
+ "pairs_used": 22,
+ "pairs_left_out": {},
+ "identity_genes_usable": 9,
+ "switch_counts": {
+  "0": 17,
+  "1": 5
+ },
+ "samples_called_male_by_expression": 0,
+ "genes": 14987,
+ "genes_dropped_zero_variance": 0,
+ "sex_label_available": true,
+ "notes": [
+  "15 women had gastric bypass and 7 adjustable gastric banding; pooled as bariatric surgery"
+ ]
+}

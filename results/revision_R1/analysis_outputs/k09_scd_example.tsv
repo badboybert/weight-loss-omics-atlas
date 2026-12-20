@@ -1,0 +1,26 @@
+panel	comparison	tissue	effect	q	n
+liver_table (GSE83452)	baseline to post (both routes)	liver	0.0047652830188678	0.9865061657451816	53
+liver_table (GSE83452)	diet route	liver	0.1788074999999998	0.6145728598151858	28
+liver_table (GSE83452)	surgery route	liver	-0.1901619999999999	0.4611051043851032	25
+gse48452_liver_table	as published	liver	0.002440384076923	0.9959551074426661	13
+gse273902_blood_table	as published	whole blood	0.0062075101016461	0.9730916201835632	24
+gse28358_pbmc_diet_table	as published	PBMC	0.0710020770489582	0.8334513367962165	18
+gse310742_blood_glp1ra_table	as published	blood neutrophils	-0.150866371381462	0.7909543444195559	11
+adipose_table (GSE84046)	baseline to end of diet	subcutaneous adipose	-1.0037682052272727	0.03098223074285487	22
+gse141221_adipose_table	baseline to end of diet	subcutaneous adipose	-1.5903635390093065	1.6700413527705856e-49	211
+gse141221_adipose_table	baseline to later visit	subcutaneous adipose	-0.2574164001046271	0.034587484270384806	107
+gse141221_adipose_table	end of diet to later visit	subcutaneous adipose	1.396464977757584	1.4539027598890913e-17	107
+gse43471_adipose_table	baseline to month 6	subcutaneous adipose	-0.5546649296427492	0.01632167873021289	25
+gse199063_adipose_table	baseline to 2 years	subcutaneous adipose	-0.2046938775510204	0.5212607430795502	49
+gse199063_adipose_table	baseline to 5 years	subcutaneous adipose	-0.0150000000000001	0.9823325693581808	36
+gse199063_adipose_table	2 to 5 years	subcutaneous adipose	0.3182857142857141	0.3347512298919358	35
+gse77962_adipose_diet_table	baseline to end of diet	subcutaneous adipose	-1.2418681191458332	5.1890676716121405e-08	48
+gse77962_adipose_diet_table	baseline to stable weight	subcutaneous adipose	-0.3585297261956521	0.07157237240533183	46
+gse77962_adipose_diet_table	end of diet to stable weight	subcutaneous adipose	0.917639668108696	7.442043618143627e-06	46
+gse107894_adipose_metformin_table	as published	subcutaneous adipose	-1.329591452149142	0.32164526633082724	14
+gse224310_adipose_exercise_table	as published	subcutaneous adipose	0.2211111111111113	0.9931436907422719	9
+gse70529_adipose_dose_table	baseline to stable weight (about 10 months)	subcutaneous adipose	-0.7683124444444442	0.48891707858410455	9
+gse157585_muscle_table	as published	skeletal muscle	0.1572055901762729	0.5991083766332539	47
+gse83352_muscle_exercise_table	as published	skeletal muscle	-0.1254771428571427	0.7118136455026383	42
+gse161643_muscle_bariatric_table	as published	skeletal muscle	0.2107264210694406	0.9194606684569293	12
+gse60655_muscle_expression_table	as published	skeletal muscle	0.2454179836636091	0.4853298771027139	11

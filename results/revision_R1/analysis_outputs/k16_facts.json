@@ -1,0 +1,28 @@
+{
+ "lefebvre": {
+  "n": 53,
+  "women": 36,
+  "age_mean": 43.32,
+  "age_sd": 13.84
+ },
+ "publications": {
+  "all_43_panels": 41,
+  "atlas_40_panels": 38,
+  "panels_all": 43,
+  "panels_atlas": 40,
+  "shared": {
+   "25484259": [
+    "gse60655_muscle_exercise",
+    "gse60655_muscle_expression_table"
+   ],
+   "34796696": [
+    "yousri_rygb_12yr",
+    "yousri_rygb_2yr"
+   ],
+   "38030643": [
+    "reversal_olink_bbs",
+    "reversal_somascan_direct"
+   ]
+  }
+ }
+}

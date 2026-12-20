@@ -1,10 +1,12 @@
 cff-version: 1.2.0
 message: "If you use this code or data, please cite both the manuscript and this archived software release."
-title: "Analysis code and frozen source data for: A multi-omic atlas reveals context-dependent molecular reversibility after weight loss and cardiometabolic intervention"
+title: "Analysis code and source data for: Transient and lasting adipose responses to weight loss: a re-analysis of public human intervention studies and a searchable multi-omic atlas"
 type: software
-version: "1.2.1"
+version: "2.0.0"
 doi: 10.5281/zenodo.21988803
 license: MIT
+repository-code: "https://github.com/badboybert/weight-loss-omics-atlas"
+url: "https://badboybert.github.io/weight-loss-omics-atlas/"
 authors:
   - family-names: Hsueh
     given-names: Cheng-Yu
@@ -26,7 +28,7 @@ keywords:
   - precision medicine
 preferred-citation:
   type: article
-  title: "A multi-omic atlas reveals context-dependent molecular reversibility after weight loss and cardiometabolic intervention"
+  title: "Transient and lasting adipose responses to weight loss: a re-analysis of public human intervention studies and a searchable multi-omic atlas"
   authors:
     - family-names: Hsueh
       given-names: Cheng-Yu

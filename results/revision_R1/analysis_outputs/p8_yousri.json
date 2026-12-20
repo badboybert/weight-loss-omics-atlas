@@ -1,0 +1,21 @@
+{
+ "proteins": 1297,
+ "n_per_protein": [
+  191,
+  201
+ ],
+ "fdr05_2y": 866,
+ "fdr05_12y": 878,
+ "bonferroni_2y": 560,
+ "bonferroni_12y": 606,
+ "spearman_2y_vs_12y_all": 0.701435102520397,
+ "of_fdr05_2y": {
+  "same_sign_at_12y": 730,
+  "same_sign_and_fdr05_at_12y": 589,
+  "late_change_opposes_fdr05": 310,
+  "late_change_continues_fdr05": 236,
+  "opposite_sign_and_fdr05_at_12y": 61
+ },
+ "retained_12y_standardized": 0.7649202177811951,
+ "note": "2 y and 12 y share each person's baseline sample and no individual data are public, so the correlation and the retained share carry shared-baseline noise that cannot be removed by splitting; they are upper-leaning."
+}

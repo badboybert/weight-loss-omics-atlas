@@ -1,0 +1,138 @@
+{
+ "n_participants": 211,
+ "women": 150,
+ "men": 61,
+ "n_per_group": 61,
+ "universe_genes": 11475,
+ "draws": 200,
+ "resamples": 1000,
+ "seeds": {
+  "draws": 20261229,
+  "reference": 20261230,
+  "resamples": 20261231
+ },
+ "sex_source": "expression sex (XIST minus mean of Y-linked genes); the deposit records no sex",
+ "sex_visits_disagree": [],
+ "sex_min_gap_to_cut": {
+  "pre": 2.9383119493722916,
+  "post": 3.084015354514122
+ },
+ "id_suffix_by_expr_sex": {
+  "1": {
+   "F": 0,
+   "M": 61
+  },
+  "2": {
+   "F": 150,
+   "M": 0
+  }
+ },
+ "fingerprint": "f6277a1cd5a9c7e94250e6749c77eff3",
+ "S1_w_to_m": {
+  "median": 0.965791891948631,
+  "lo": 0.8976858286844623,
+  "hi": 1.0338979552127996,
+  "draw_p2.5": 0.8968146801883295,
+  "draw_p97.5": 0.9843901674031907,
+  "reference_median": 0.9773141598703172,
+  "reference_p2.5": 0.9196902285418442,
+  "reference_p97.5": 0.9926807556471685,
+  "share_of_reference_draws_below_median": 0.27
+ },
+ "chance_w_to_m": {
+  "median": 0.5546219622369981,
+  "lo": 0.5164943267384696,
+  "hi": 0.5927495977355266,
+  "draw_p2.5": 0.529240466314528,
+  "draw_p97.5": 0.5741577136380226,
+  "reference_median": 0.5566838170620867,
+  "reference_p2.5": 0.5281768555569646,
+  "reference_p97.5": 0.5853219943744523,
+  "share_of_reference_draws_below_median": 0.46
+ },
+ "k_women": {
+  "median": 2816.0,
+  "lo": 1691.1636124074034,
+  "hi": 3940.8363875925966,
+  "draw_p2.5": 2014.675,
+  "draw_p97.5": 3791.7500000000005,
+  "reference_median": 2987.5,
+  "reference_p2.5": 1884.275,
+  "reference_p97.5": 3870.15,
+  "share_of_reference_draws_below_median": 0.395
+ },
+ "S1_m_to_w": {
+  "median": 0.9657840440165062,
+  "lo": 0.8934058896474862,
+  "hi": 1.0381621983855263,
+  "draw_p2.5": 0.9253352819807428,
+  "draw_p97.5": 0.9818002063273727,
+  "reference_median": 0.9803808937748821,
+  "reference_p2.5": 0.9136150486186186,
+  "reference_p97.5": 0.9946959399478734,
+  "share_of_reference_draws_below_median": 0.255
+ },
+ "chance_m_to_w": {
+  "median": 0.5683907663630943,
+  "lo": 0.5253939772567308,
+  "hi": 0.6113875554694578,
+  "draw_p2.5": 0.5420231050696298,
+  "draw_p97.5": 0.5931637163500583,
+  "reference_median": 0.5572364253093156,
+  "reference_p2.5": 0.525951430441591,
+  "reference_p97.5": 0.5899501523738461,
+  "share_of_reference_draws_below_median": 0.725
+ },
+ "k_men": {
+  "median": 2908.0,
+  "lo": 1792.7301691569653,
+  "hi": 4023.2698308430345,
+  "draw_p2.5": 2908.0,
+  "draw_p97.5": 2908.0,
+  "reference_median": 2803.0,
+  "reference_p2.5": 1849.45,
+  "reference_p97.5": 3863.475,
+  "share_of_reference_draws_below_median": 0.58
+ },
+ "S2_rho": {
+  "median": 0.7184452207883532,
+  "lo": 0.5811925755364283,
+  "hi": 0.855697866040278,
+  "draw_p2.5": 0.567600280411045,
+  "draw_p97.5": 0.7823621650721723,
+  "reference_median": 0.7455514680778574,
+  "reference_p2.5": 0.5791771596044538,
+  "reference_p97.5": 0.8129231649928134,
+  "share_of_reference_draws_below_median": 0.285
+ },
+ "S3": {
+  "genes_fdr05": 5,
+  "genes_p05": 878,
+  "expected_p05_by_chance": 574,
+  "opposite_sign_among_fdr05": 4,
+  "genes": [
+   "OAF",
+   "WISP2",
+   "SLC5A3",
+   "DPT",
+   "DUSP6"
+  ],
+  "top10": [
+   "OAF",
+   "WISP2",
+   "SLC5A3",
+   "DPT",
+   "DUSP6",
+   "SLC31A2",
+   "SFRP1",
+   "KRT16",
+   "URB2",
+   "ARHGEF16"
+  ]
+ },
+ "full_groups": {
+  "changed_fdr05_women": 5498,
+  "changed_fdr05_men": 2908,
+  "rho_d_full": 0.7661250875780082
+ }
+}

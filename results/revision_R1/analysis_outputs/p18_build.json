@@ -1,0 +1,26 @@
+{
+ "baseline_to_end": {
+  "ER_high_quality": 26,
+  "ER_low_quality": 24
+ },
+ "baseline_to_end_all": {
+  "ER_low_quality": 27,
+  "ER_high_quality": 27
+ },
+ "baseline_to_end_strict": {
+  "ER_high_quality": 22,
+  "ER_low_quality": 18
+ },
+ "baseline_to_end_control": {
+  "control": 18
+ },
+ "baseline_to_end_control_all": {
+  "control": 18
+ },
+ "baseline_to_end_control_strict": {
+  "control": 11
+ },
+ "genes": 22846,
+ "probes_one_symbol": 25088,
+ "sex": "{('ER_high_quality', 'Female'): 15, ('ER_high_quality', 'Male'): 12, ('ER_low_quality', 'Female'): 14, ('ER_low_quality', 'Male'): 13, ('control', 'Female'): 9, ('control', 'Male'): 9}"
+}

@@ -1,0 +1,44 @@
+accession	n	type	date	pmids	title	named_in_project
+GSE88794	1231	Expression profiling by array	2019/07/23	31238007	Transcriptome as marker for nutrition-related health: added value of time course analyses during challenge tests before and after energy restriction	True
+GSE95640	382	Expression profiling by high throughput sequencing	2018/03/01	29234017;28793995;32514005;36992941	Transcriptome profiling from adipose tissue during low-caloric diet reveals predictors of long-term weight and glycemic outcomes in obese, non-diabetic subjects	True
+GSE197285	288	Expression profiling by array	2022/02/23	35102369	Diverging metabolic effects of two energy restricted diets differing in nutrient quality: a 12-week randomized controlled trial in subjects with abdominal obesity	False
+GSE320593	172	Expression profiling by high throughput sequencing	2026/10/02		Perioperative use of dexamethasoneglucorticosteroids is a major cofounder of transcriptome analysis of surgical biopsies	False
+GSE122279	159	Protein profiling by protein array	2021/08/24	34845204	High-throughput mediation analysis of human proteome and metabolome identifies mediators of post-bariatric surgical diabetes control	False
+GSE103769	114	Expression profiling by array; Methylation profiling by genome tiling array	2017/11/08	28978976;29203860	One year weight-loss intervention in healthy obese individuals at three time-points	False
+GSE126963	111	Expression profiling by array	2019/05/01	31164724	Prospective analyses of white adipose tissue gene expression in relation to long-term body weight changes	False
+GSE282733	108	Expression profiling by high throughput sequencing	2025/07/18	40683252	Genetic Effects in Response to Exercise and Diet-induced Weight-loss in Human Skeletal Muscle Tissues	False
+GSE154306	107	Expression profiling by high throughput sequencing	2020/11/18	33135737	Identification of a human gut-derived LEAP2 fragment as a novel insulin secretagogue 	False
+GSE19494	88	Expression profiling by array	2010/10/01	20739421	Subcutaneous adipose tissue (SAT) gene expression patterns between weight control and regaining weight subjects	False
+GSE278745	84	Expression profiling by high throughput sequencing	2026/07/27	42899010	The Effects of Refined Carbohydrates on Systemic Immunity: Results from a Randomized Controlled Feeding Trial	False
+GSE181339	78	Expression profiling by array	2023/10/11	36564895	Study of the usefulness of human peripheral blood mononuclear cells for the analysis of metabolic recovery after weight loss (METAHEALTH-TEST)	True
+GSE66159	76	Expression profiling by array	2016/07/13	19656771	Biomarkers of dietary energy restriction in women at increased risk of breast cancer	False
+GSE245948	76	Expression profiling by high throughput sequencing	2024/10/19		A dynamic subcutaneous adipose transcriptome of human insulin resistance identifies a molecular predisposition shared with visceral adipose tissue	False
+GSE66161	74	Expression profiling by array	2016/07/13	27233359	Intermittent energy restriction in overweight women at increased risk of breast cancer	True
+GSE271700	73	Expression profiling by array	2024/07/09	38162016	Transcriptome Changes and Metabolic Outcomes After Bariatric Surgery in Adults With Obesity and Type 2 Diabetes	False
+GSE341455	70	Expression profiling by high throughput sequencing	2026/07/31	42537502	Skeletal muscle reprogramming of metabolic, ribosomal and developmental pathways contributes to Roux-en-Y gastric bypass-induced adaptation in women [2]	False
+GSE53378	64	Expression profiling by array; Non-coding RNA profiling by array	2014/12/31	26252355	Adipose transcriptome and microRNA profiles after surgery-induced weight loss	False
+GSE10306	60	Expression profiling by array	2008/03/01	18559852	Changes in Prostate Gene Expression in a Cohort Undergoing an Intensive Nutrition and Lifestyle Intervention	False
+GSE9157	59	Expression profiling by array	2007/09/26	18208606	Expression profiling of human adipose tissue in obese and lean subjects and in various clinical conditions	False
+GSE281598	56	Expression profiling by high throughput sequencing	2025/11/11	39410706	Gastric Bypass Elicits Persistent Gut Adaptation and Unique Diabetes Remission-Related Metabolic Gene Regulation	False
+GSE272137	52	Methylation profiling by array	2024/07/17	38977261	Different effects of bariatric surgery on epigenetic plasticity in skeletal muscle of individuals with and without type 2 diabetes [methylation array]	True
+GSE272133	52	Expression profiling by high throughput sequencing	2024/07/17	38977261	Different effects of bariatric surgery on epigenetic plasticity in skeletal muscle of individuals with and without type 2 diabetes	False
+GSE143319	50	Expression profiling by high throughput sequencing	2020/04/14	32099031	Inhibition of Grb14, a negative modulator of insulin signaling,  improves glucose homeostasis without causing cardiac dysfunction	False
+GSE11975	48	Expression profiling by array	2009/05/12	19401422	Gene Expression in Adipose Tissue during Weight Loss	False
+GSE59034	48	Expression profiling by array	2017/06/01	30332637	A Memory for Obesity in Adipose Tissue	True
+GSE134913	48	Expression profiling by array	2019/08/14	31519890	Dynamic changes of muscle insulin sensitivity after metabolic surgery I	False
+GSE158850	48	Expression profiling by array	2021/08/23	34250814	Skeletal muscle adaptations to an 8-week weight loss intervention in younger and older obese men	False
+GSE32575	48	Expression profiling by array	2012/05/24	22272346	Transcriptome analysis of circulating monocytes in obese patients before and three months after bariatric surgery	False
+GSE35710	48	Expression profiling by array	2013/01/22	23264395	Human s.c adipose tissue gene expression during diet-induced weight loss	False
+GSE69248	47	Expression profiling by array	2015/12/07	26492845	Expression profiles of 32-gene signature in liver tissue of obese subjects with NASH undergoing bariatric surgery.	False
+GSE130563	46	Expression profiling by array	2019/12/03	31769424;33527776;40349340	Skeletal Muscle Fibrosis in Pancreatic Cancer Patients with Respect to Survival	False
+GSE65540	44	Expression profiling by high throughput sequencing	2015/03/31	25938420	Impact of bariatric surgery on RNA-seq gene expression profiles of adipose tissue in humans	True
+GSE95624	42	Expression profiling by array	2017/07/21	28482007	Molecular biomarkers for weight control in obese individuals subjected to a multi-phase dietary intervention	False
+GSE323980	40	Expression profiling by high throughput sequencing	2026/03/10		Diet Composition Shapes Sleep, Quality of Life, and Gene Expression in Obesity: A Randomized Trial.	False
+GSE66306	38	Expression profiling by high throughput sequencing	2015/07/09	25938420	Impact of bariatric surgery on RNA-seq gene expression profiles of peripheral monocytes in humans	True
+GSE63117	38	Expression profiling by array	2016/10/24	27551314	Differences in genome-wide gene expression response in PBMCs between young and old men upon caloric restriction	False
+GSE351786	38	Expression profiling by high throughput sequencing	2026/10/22		Inflammatory signature of subcutaneous fat after weight loss and regain in women undergoing repeated bariatric surgery	False
+GSE159809	38	Expression profiling by array	2021/08/23	34250814	Adipose tissue adaptations to an 8-week weight loss intervention in younger and older obese men,	False
+GSE31428	37	Expression profiling by array	2014/06/01		Final efficacy and biomarker analysis of the sorafenib arm of the BATTLE (Biomarker-Integrated Approaches of Targeted Therapy for Lung Cancer Elimination) trial	False
+GSE83223	35	Expression profiling by array	2017/09/03	28735374;32296077;34722599	Global Transcriptional Profiling of Women Following Roux-en-Y Gastric Bypass	True
+GSE274137	34	Expression profiling by high throughput sequencing	2024/10/15	39652636	Adipose tissue biology and effect of weight loss in women with lipedema	False
+GSE281144	34	Expression profiling by array	2024/11/09	36541157	Gut Adaptation After Gastric Bypass in Humans Reveals Metabolically Significant Shift in Fuel Metabolism	False

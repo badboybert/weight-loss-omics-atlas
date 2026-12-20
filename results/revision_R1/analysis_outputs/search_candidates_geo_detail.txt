@@ -1,0 +1,140 @@
+## GSE154306 107 Expression profiling b PMID ['33135737']
+  Identification of a human gut-derived LEAP2 fragment as a novel insulin secretagogue 
+  The mechanisms underlying Roux-en-Y gastric bypass (RYGB) surgery-induced weight loss and the immediate postoperative beneficial metabolic effects associated with the operation remain uncertain. We aimed to identify novel gut-derived peptides with therapeutic potential in obesity and/or diabetes by determining genome-wide expression patterns in isolated human small intestinal e
+  samples: [('Cohort#_A_Patient#', 28), ('Cohort#_C_Patient#', 27), ('Cohort#_P_Patient#', 27), ('Cohort#_B_Patient#', 24)]
+## GSE19494 88 Expression profiling b PMID ['20739421']
+  Subcutaneous adipose tissue (SAT) gene expression patterns between weight control and regaining weig
+  Objective: This work aimed at identifying and characterizing differences in subcutaneous adipose tissue (SAT) gene expression patterns between subjects succeeding weight control against subjects regaining weight 6 months after a low calorie diet program. Methods: Weight-reduced obese subjects from 8 European countries were randomized into 4 diets differing in protein and glycem
+  samples: [('Unsuccessful subject under HGI/HP ', 12), ('Successful subject under HGI/HP di', 12), ('Unsuccessful subject under HGI/LP ', 12), ('Successful subject under LGI/LP di', 12)]
+## GSE278745 84 Expression profiling b PMID ['42899010']
+  The Effects of Refined Carbohydrates on Systemic Immunity: Results from a Randomized Controlled Feed
+  Objective To explore the effects of three diets differing in amount and type of refined carbohydrates on peripheral immunity. Methods After a weight loss of 15% with a very low carbohydrate diet (VLCD), participants were randomized to isocaloric diets: VLCD diet; high carbohydrate diet with high starch content (HC-Starch); or high carbohydrate diet with high sugar content (HC-S
+  samples: [('FD-#-#-START', 22), ('FD-#-#-POS', 22), ('FE-#-#-POS', 20), ('FE-#-#-START', 20)]
+## GSE181339 78 Expression profiling b PMID ['36564895']
+  Study of the usefulness of human peripheral blood mononuclear cells for the analysis of metabolic re
+  The aim of this study is to design and validate a test, METAHEALTH-TEST, based on gene expression analysis in blood cells, to quickly and easily analyse metabolic health. This test will be used to analyse metabolic improvement in overweight/obese individuals and in metabolically obese normal-weight (MONW) individuals after undergoing a weight loss intervention and/or an interve
+  samples: [('Woman_OW/OB_#_#hr fast_#months', 24), ('Man_OW/OB_#_#hr fast_#months', 24), ('Man_NW_#_#hr fast_#months', 12), ('Woman_NW_#_#hr fast_#months', 12)]
+## GSE66159 76 Expression profiling b PMID ['19656771']
+  Biomarkers of dietary energy restriction in women at increased risk of breast cancer
+  Dietary energy restriction (DER) reduces risk of spontaneous mammary cancer in rodents. In humans, DER in premenopausal years seems to reduce risk of postmenopausal breast cancer. Markers of DER are required to develop acceptable DER regimens for breast cancer prevention. We therefore examined markers of DER in the breast, adipose tissue, and serum. Nineteen overweight or obese
+  samples: [('ACER#_#', 22), ('BCER#_#', 20), ('BC#_#', 18), ('AC#_#', 16)]
+## GSE245948 76 Expression profiling b PMID []
+  A dynamic subcutaneous adipose transcriptome of human insulin resistance identifies a molecular pred
+  Subcutaneous adipose tissue (SAT) is classically viewed as a metabolic buffer for lipid deposition during positive caloric balance, while visceral adipose tissue (VAT) is viewed as the dominant contributor and prime mediator of insulin resistance (IR) and cardiometabolic disease risk. Nevertheless, a growing body of data suggests that similar morphologic and molecular changes m
+  samples: [('P#', 76)]
+## GSE66161 74 Expression profiling b PMID ['27233359']
+  Intermittent energy restriction in overweight women at increased risk of breast cancer
+  Lymphocyte and breast tissue samples from overweight woman at increased risk of breast cancer before and after 1 month of intermittant energy restriction Introduction  Observational studies indicate that weight loss and energy restriction reduce breast cancer risk. Intermittent energy restriction (IER) reduces weight as well as, or more than continuous energy restriction (CER),
+  samples: [('BIER#_#', 36), ('LIER#_#', 34), ('BIER#_#a', 2), ('BIER#_#b', 2)]
+## GSE271700 73 Expression profiling b PMID ['38162016']
+  Transcriptome Changes and Metabolic Outcomes After Bariatric Surgery in Adults With Obesity and Type
+  We aimed to characterize bariatric surgery-induced transcriptome changes associated with diabetes remission and the predictive role of the baseline transcriptome.
+  samples: [('Patient # at (T#)', 73)]
+## GSE341455 70 Expression profiling b PMID ['42537502']
+  Skeletal muscle reprogramming of metabolic, ribosomal and developmental pathways contributes to Roux
+  Background: Understanding how skeletal muscle responds to weight loss is crucial for developing targeted strategies to manage obesity and promote sustained improvement in metabolic health. Here, we investigated the molecular mechanisms underlying skeletal muscle reprogramming of gene expression and metabolic activity following Roux-en-Y gastric bypass (RYGB). Methods: Forty-one
+  samples: [('Muscle_Patient#_Post-RYGB', 35), ('Muscle_Patient#_Pre-RYGB', 35)]
+## GSE53378 64 Expression profiling b PMID ['26252355']
+  Adipose transcriptome and microRNA profiles after surgery-induced weight loss
+  This SuperSeries is composed of the SubSeries listed below.
+  samples: [('#_POST [mRNA]', 16), ('#_PRE [mRNA]', 16), ('#_POST [miRNA]', 16), ('#_PRE [miRNA]', 16)]
+## GSE10306 60 Expression profiling b PMID ['18559852']
+  Changes in Prostate Gene Expression in a Cohort Undergoing an Intensive Nutrition and Lifestyle Inte
+  The GEMINAL Study- Gene Expression Modulation by Intervention with Nutrition and Lifestyle  We conducted a pilot study to examine changes in gene expression in men diagnosed with low risk prostate cancer who participated in an intensive nutrition and lifestyle intervention. We profiled gene expression in morphologically normal tissues from prostate biopsies of all 30 participan
+  samples: [('#B-RAN_#month', 8), ('#D-LAN_#month', 3), ('#D-LBN_#month', 3), ('#D-RAN_#month', 3)]
+## GSE9157 59 Expression profiling b PMID ['18208606']
+  Expression profiling of human adipose tissue in obese and lean subjects and in various clinical cond
+  This SuperSeries is related to a manuscript published in Genome Biology. The abstract of this manuscript follows here: Background Investigations performed in mice and humans have acknowledged obesity as a low-grade inflammatory disease. Several molecular mechanisms have been convincingly involved in activating inflammatory processes and altering cell composition in white adipos
+  samples: [('SHED#', 14), ('#', 13), ('SHEA#', 6), ('SHDL#', 6)]
+## GSE281598 56 Expression profiling b PMID ['39410706']
+  Gastric Bypass Elicits Persistent Gut Adaptation and Unique Diabetes Remission-Related Metabolic Gen
+  Abstract: Objective: We have previously shown that early intestinal adaptation precedes and relates to metabolic improvement in humans after Roux-en-Y gastric bypass surgery (RYGB). We hypothesized that intestinal adaptation would persist at the one-year postoperative timepoint, and that gene expression (GE) signatures would relate to Type 2 diabetes (T2D) remission, providing 
+  samples: [('P_#_D', 15), ('B_#_D', 15), ('P_#_C', 13), ('B_#_C', 13)]
+## GSE272137 52 Methylation profiling  PMID ['38977261']
+  Different effects of bariatric surgery on epigenetic plasticity in skeletal muscle of individuals wi
+  Bariatric surgery is highly effective for the treatment of obesity in individuals without (OB ) and in those with type 2 diabetes (T2D ). However, whether bariatric surgery triggers similar or distinct molecular changes in OB and T2D remains unknown. Given that individuals with type 2 diabetes often exhibit more severe metabolic deterioration, we hypothesized that bariatric sur
+  samples: [('OB_Participant_#_w#', 26), ('T#D_Participant_#_w#', 26)]
+## GSE272133 52 Expression profiling b PMID ['38977261']
+  Different effects of bariatric surgery on epigenetic plasticity in skeletal muscle of individuals wi
+  Bariatric surgery is highly effective for the treatment of obesity in individuals without (OB ) and in those with type 2 diabetes (T2D ). However, whether bariatric surgery triggers similar or distinct molecular changes in OB and T2D remains unknown. Given that individuals with type 2 diabetes often exhibit more severe metabolic deterioration, we hypothesized that bariatric sur
+  samples: [('OB_Participant_#_w#', 26), ('T#D_Participant_#_w#', 26)]
+## GSE143319 50 Expression profiling b PMID ['32099031']
+  Inhibition of Grb14, a negative modulator of insulin signaling,  improves glucose homeostasis withou
+  Insulin resistance increases patient’s risk of developing type 2 diabetes (T2D), nonalcoholic  steatohepatitis (NASH) and a host of other comorbidities including  cardiovascular disease and cancer. At the molecular level, insulin exerts its function  through the insulin receptor (IR), a transmembrane receptor tyrosine kinase. Data from  human genetic studies have shown that Grb
+  samples: [('MHO#', 15), ('MUO#', 15), ('Post#', 10), ('Pre#', 10)]
+## GSE11975 48 Expression profiling b PMID ['19401422']
+  Gene Expression in Adipose Tissue during Weight Loss
+  We investigated the regulation of adipose tissue (AT) gene expression during different phases of a dietary weight loss program and its relationship with insulin sensitivity. Obese women followed a weight reduction program composed of an energy restriction phase (ER) with a 4-week very-low-calorie diet and a weight stabilization period (WS) composed of a 2-month low-calorie diet
+  samples: [('# adipose tissue energy restrictio', 16), ('# adipose tissue dietary intervent', 16), ('# adipose tissue weight stabilizat', 16)]
+## GSE59034 48 Expression profiling b PMID ['30332637']
+  A Memory for Obesity in Adipose Tissue
+  To identify transcriptional alterations in subcutaneous human white adipose tissue of post-obese subjects, global gene expression measurements were performed. Three groups, obese before and after bariatric surgery as well as never-obese controls, were compared to dissect candidate genes.
+  samples: [('WAT - before bariatric surgery - r', 16), ('WAT - after bariatric surgery - re', 16), ('WAT - never-obese control - rep#', 16)]
+## GSE134913 48 Expression profiling b PMID ['31519890']
+  Dynamic changes of muscle insulin sensitivity after metabolic surgery I
+  The mechanisms underlying improved insulin sensitivity after surgically-induced weight loss are still unclear. We monitored skeletal muscle metabolism in obese individuals before and over 52 weeks after metabolic surgery. Initial weight loss occurs in parallel with a decrease in muscle oxidative capacity and respiratory control ratio. Persistent elevation of intramyocellular li
+  samples: [('BAR-MD#_T#wks', 2), ('BAR-IK#_T#wks', 2), ('BAR-RR#_T#wks', 2), ('MM#_T#wks', 2)]
+## GSE158850 48 Expression profiling b PMID ['34250814']
+  Skeletal muscle adaptations to an 8-week weight loss intervention in younger and older obese men
+  Vastus lateralis Skeletal muscle transcriptomes were analyzed between 13 young  and 12 elderly obese men during a lifestyle intervention. Lifestyle intervention: Individuals underwent 8-weeks of calorie-restriction of 20% below their daily energy requirement aerobic combined to two sessions of resistance exercise per weeks.
+  samples: [('CF#V#_Skeletal muscle from obese i', 4), ('BJ#V#_Skeletal muscle from obese i', 4), ('DJ#V#_Skeletal muscle from obese i', 4), ('RS#V#_Skeletal muscle from obese i', 2)]
+## GSE32575 48 Expression profiling b PMID ['22272346']
+  Transcriptome analysis of circulating monocytes in obese patients before and three months after bari
+  Low-grade chronic inflammation plays an important role in the development of obesity and obesity-associated disorders such as insulin resistance, type 2 diabetes, the metabolic syndrome and atherosclerosis. One possible link between obesity and inflammation is the enhanced activation of circulating monocytes making them more prone to infiltration into the adipose and vascular t
+  samples: [('Monocyte_obese_before_bariatric_su', 18), ('Monocyte_obese_after_bariatric_sur', 18), ('Monocyte_lean_rep#', 6), ('Monocyte_lean_pool#', 6)]
+## GSE35710 48 Expression profiling b PMID ['23264395']
+  Human s.c adipose tissue gene expression during diet-induced weight loss
+  Obesity has considerable effects on morbidity and mortality and the prevalence of obesity has been increasing rapidly worldwide during the past two decades. Even if obesity affects the entire individual, adipose tissue play a central role in the development of obesity. Expression profiling of adipose tissue may give insights into mechanisms contributing to obesity and obesity-r
+  samples: [('s.c.adiposetissue_w#', 48)]
+## GSE69248 47 Expression profiling b PMID ['26492845']
+  Expression profiles of 32-gene signature in liver tissue of obese subjects with NASH undergoing bari
+  Background & Aims: Bariatric surgery is associated with improved outcomes in subjects with severe obesity. We aimed to determine the prognostic relevance of liver histology in a large cohort of obese patients undergoing bariatric surgery. Methods: In a single center cohort of 492 subjects undergoing Roux-en-Y gastric bypass bariatric surgery with routine perioperative liver bio
+  samples: [('GUbs#', 47)]
+## GSE130563 46 Expression profiling b PMID ['31769424', '33527776', '40349340']
+  Skeletal Muscle Fibrosis in Pancreatic Cancer Patients with Respect to Survival
+  Skeletal muscle wasting is a devastating consequence of cancer that may be responsible for nearly 30% of cancer-related deaths. In addition to muscle atrophy, we have identified significant muscle fiber damage and replacement of muscle with fibrotic tissue in rectus abdominis muscle biopsies from cachectic pancreatic ductal adenocarcinoma (PDAC) patients that associates with po
+  samples: [('Cachectic PDAC, rectus abdominis m', 17), ('Non-cancer control, rectus abdomin', 16), ('Pancreatitis, rectus abdominis mus', 8), ('Non-cachectic PDAC, rectus abdomin', 5)]
+## GSE65540 44 Expression profiling b PMID ['25938420']
+  Impact of bariatric surgery on RNA-seq gene expression profiles of adipose tissue in humans
+  Bariatric surgery is the most effective therapy of severe human obesity. It is associated with improvements in metabolic and non metabolic co-morbidities which are thought to be mediated by a decrease of adipose tissue inflammation. However, the molecular mechanisms behind these beneficial effects are poorly understood. We analyzed expression profiles in subcutaneous adipose ti
+  samples: [('SAT#_T#', 44)]
+## GSE95624 42 Expression profiling b PMID ['28482007']
+  Molecular biomarkers for weight control in obese individuals subjected to a multi-phase dietary inte
+  Subcutaneous adipose tissue transcriptomes were compared between 21 obese individuals that either maintained weight loss (good controllers) or regained weight (poor controllers) during a 2-phase dietary Intervention. Dietary intervention: Individuals underwent 8-weeks of calorie-restriction, then 6-months of ad libitum diet.
+  samples: [('Individual #_B', 21), ('Individual #_A', 21)]
+## GSE323980 40 Expression profiling b PMID []
+  Diet Composition Shapes Sleep, Quality of Life, and Gene Expression in Obesity: A Randomized Trial.
+  Obesity affects quality of life and sleep, making effective weight loss an attractive intervention.  The role of diet composition on outcomes has not been determined. Our aim is to compare a ketogenic diet against an isocaloric balanced diet for effects on quality of life, sleep, circadian rhythm and gene expression in obesity. Twenty-four people affected by obesity completed t
+  samples: [('Whole blood, donor D#B', 20), ('Whole blood, donor D#A', 20)]
+## GSE66306 38 Expression profiling b PMID ['25938420']
+  Impact of bariatric surgery on RNA-seq gene expression profiles of peripheral monocytes in humans
+  Genome-wide expression profiles in peripheral monocytes (PM) from 19 obese women before and 3 months after bariatric surgery using the RNA-seq technology. This dataset is linked to the dataset GSE65540 providing expression profiles in subcutaneous adipose tissue (SAT) in the same population. Due to exclusion of some individuals for technical reasons, the overlap between the 2 d
+  samples: [('PM#_T#', 38)]
+## GSE63117 38 Expression profiling b PMID ['27551314']
+  Differences in genome-wide gene expression response in PBMCs between young and old men upon caloric 
+  Caloric restriction (CR) is considered to increase lifespan and to prevent various age-related diseases in different non-human organisms. Only a limited number of CR studies have been performed in humans, and results put CR as a beneficial tool to decrease risk factors in several age-related diseases. The question remains at what age CR should be implemented to be most effectiv
+  samples: [('PBMC_p#_t#w_Young', 20), ('PBMC_p#_t#w_Old', 18)]
+## GSE351786 38 Expression profiling b PMID []
+  Inflammatory signature of subcutaneous fat after weight loss and regain in women undergoing repeated
+  We compared adipose tissue transcriptomes from women undergoing primary bariatric surgery (p-BS) or repeated bariatric surgery (r-BS) following documented weight loss and subsequent regain. Bulk RNA-seq of matched subcutaneous and visceral adipose tissue samples was used to investigate group-associated molecular changes, including inflammatory signatures.
+  samples: [('visceral adipose tissue, pBS, #.VI', 10), ('subcutaneous adipose tissue, pBS, ', 10), ('subcutaneous adipose tissue, rBS, ', 9), ('visceral adipose tissue, rBS, #.VI', 9)]
+## GSE159809 38 Expression profiling b PMID ['34250814']
+  Adipose tissue adaptations to an 8-week weight loss intervention in younger and older obese men,
+  Abdominal subcutaneous adipose tissue transcriptomes were analyzed between 11 young  and 8 elderly obese men during a lifestyle intervention. Lifestyle intervention: Individuals underwent 8-weeks of calorie-restriction of 20% below their daily energy requirement aerobic combined to two sessions of resistance exercise per weeks.
+  samples: [('BJ#.V#.Yng', 4), ('BC#.V#.Yng', 2), ('TF#.V#.Yng', 2), ('RP#.V#.Yng', 2)]
+## GSE31428 37 Expression profiling b PMID []
+  Final efficacy and biomarker analysis of the sorafenib arm of the BATTLE (Biomarker-Integrated Appro
+  Purpose: To determine the 8-week disease control rate (DCR) of sorafenib monotherapy in patients with advanced non-small-cell lung cancer (NSCLC) in the BATTLE trial. Methods: Patients with pre-treated NSCLC consented to baseline biopsies for pre-specified biomarkers assessment and biomarker discovery. Sorafenib was given at 400 mg orally twice daily until tumor progression or 
+  samples: [('LM#', 37)]
+## GSE83223 35 Expression profiling b PMID ['28735374', '32296077', '34722599']
+  Global Transcriptional Profiling of Women Following Roux-en-Y Gastric Bypass
+  Analysis of changes in gene expression after weight loss. The hypothesis tested in this study was that the weight loss caused by Roux-en-Y Gastric bypass may alter the expression of genes involved in multiple molecular pathways related to obesity. The results will generate important data for studies involving treatment of obesity, which is characterized as a multifactorial dise
+  samples: [('Preoperative Period, P#', 13), ('Postoperative Period, PP#', 13), ('Control Group, C#', 6), ('Control Group, CC#', 2)]
+## GSE274137 34 Expression profiling b PMID ['39652636']
+  Adipose tissue biology and effect of weight loss in women with lipedema
+  Lipedema is a lipodystrophic disease characterized by marked increases in lower-body subcutaneous adipose tissue, anecdotally reported to: i) increase inflammation and fibrosis and impair microvascular and lymphatic circulation in the affected adipose tissue, ii) reduce risk of developing obesity-related cardiometabolic abnormalities; and iii) be resistant to diet-induced weigh
+  samples: [('LIP.# beefore weight loss, SAAT', 9), ('LIP.# beefore weight loss, SFAT', 9), ('LIP.# after weight loss, SFAT', 8), ('LIP.# after weight loss, SAAT', 8)]
+## GSE281144 34 Expression profiling b PMID ['36541157']
+  Gut Adaptation After Gastric Bypass in Humans Reveals Metabolically Significant Shift in Fuel Metabo
+  Objective: Roux-en-Y gastric bypass surgery (RYGB) is among the most effective therapies for obesity and type 2 diabetes (T2D), and intestinal adaptation is a proposed mechanism for these effects. We hypothesized that intestinal adaptation precedes and relates to metabolic improvement in humans after RYGB. Methods: This was a prospective, longitudinal first-in-human study of ge
+  samples: [('# #-month', 22), ('# baseline', 12)]

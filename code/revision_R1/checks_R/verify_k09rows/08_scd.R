@@ -1,0 +1,12 @@
+suppressMessages(library(data.table)); options(width = 250)
+rg <- fread("../03_ledger/REGISTRY.tsv", sep = "\t", quote = ""); cat("registry rows", nrow(rg), "; layers:"); print(table(rg$layer))
+tr <- rg[layer == "transcriptome"]; cat("transcriptome comparisons", nrow(tr), "distinct panels", uniqueN(tr$panel), "distinct atlas files", uniqueN(tr$atlas_file), "\n")
+res <- rbindlist(lapply(seq_len(nrow(tr)), function(i) { f <- file.path("verify_k09rows/pq", sub("\\.parquet$", ".tsv", tr$atlas_file[i])); stopifnot(file.exists(f)); t <- fread(f, sep = "\t", quote = "", select = c("feature", "effect", "q", "n"))
+  h <- t[feature == "SCD"]; ci <- t[toupper(feature) == "SCD" | grepl("(^|[;|/ ,])SCD($|[;|/ ,])", feature)]; al <- t[grepl("^SCD[0-9]?$|^ENSG00000099194|^6319$|STEAROYL", toupper(feature))]
+  data.table(panel = tr$panel[i], comparison = tr$comparison[i], tissue = tr$tissue[i], file = tr$atlas_file[i], features = nrow(t), n_exact = nrow(h), n_loose = nrow(ci), other_ids = paste(setdiff(al$feature, "SCD"), collapse = ","), effect = h$effect[1], q = h$q[1], n = h$n[1], example_ids = paste(head(t$feature, 3), collapse = ",")) }))
+print(res[, .(panel, comparison, tissue, features, n_exact, n_loose, other_ids, effect = round(effect, 3), q = signif(q, 3), n)])
+hit <- res[n_exact > 0]; cat("\ncomparisons returning SCD:", nrow(hit), "; distinct panels:", uniqueN(hit$panel), "; lacking:\n"); print(res[n_exact == 0, .(panel, comparison, tissue, features, example_ids, other_ids)])
+ad <- hit[grepl("adipose", tissue)]; cat("subcutaneous adipose comparisons:", nrow(ad), "(tissue labels:", paste(unique(ad$tissue), collapse = ";"), "); fell FDR<0.05:", sum(ad$effect < 0 & ad$q < 0.05), "; rose FDR<0.05:", sum(ad$effect > 0 & ad$q < 0.05), "\n")
+cat("all: fell", sum(hit$effect < 0), " fell FDR<0.05", sum(hit$effect < 0 & hit$q < 0.05), " rose FDR<0.05", sum(hit$effect > 0 & hit$q < 0.05), ":", paste(hit[effect > 0 & q < 0.05]$panel, hit[effect > 0 & q < 0.05]$comparison, sep = " / ", collapse = " ; "), "\n")
+pj <- fread("k09_scd_example.tsv"); cat("project k09_scd_example.tsv rows", nrow(pj), "; same rows & values:", nrow(pj) == nrow(hit) && all(pj$panel == hit$panel & pj$comparison == hit$comparison) && max(abs(pj$effect - hit$effect)) < 1e-9 && max(abs(pj$q - hit$q) / hit$q) < 1e-6, "\n")
+cat("transcriptome atlas files on disk not in the registry:", paste(setdiff(sub("\\.tsv$", ".parquet", list.files("verify_k09rows/pq", "table__|muscle|blood|liver|adipose")), rg$atlas_file), collapse = ", "), "\n")

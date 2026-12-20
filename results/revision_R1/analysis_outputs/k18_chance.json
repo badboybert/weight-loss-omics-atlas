@@ -1,0 +1,83 @@
+{
+ "adipose_diet_4": {
+  "cohorts": [
+   "adipose_table__baseline_to_end",
+   "gse141221_adipose_table__baseline_to_end",
+   "gse43471_adipose_table__baseline_to_end",
+   "gse77962_adipose_diet_table__baseline_to_end"
+  ],
+  "as_is": {
+   "features": 11587,
+   "share_rose_per_cohort": [
+    0.4788,
+    0.6723,
+    0.503,
+    0.5734
+   ],
+   "observed_all_one_direction": 0.4074,
+   "chance_product_rule": 0.1291,
+   "chance_by_permutation_mean": 0.1294,
+   "chance_if_half": 0.125,
+   "observed_all_up": 0.2372,
+   "observed_all_down": 0.1702,
+   "chance_all_up": 0.0928,
+   "chance_all_down": 0.0362
+  },
+  "cohort_median_removed": {
+   "features": 11587,
+   "share_rose_per_cohort": [
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "observed_all_one_direction": 0.4068,
+   "chance_product_rule": 0.125,
+   "chance_by_permutation_mean": 0.1249,
+   "chance_if_half": 0.125,
+   "observed_all_up": 0.1938,
+   "observed_all_down": 0.213,
+   "chance_all_up": 0.0625,
+   "chance_all_down": 0.0625
+  }
+ },
+ "blood_methylome_3": {
+  "cohorts": [
+   "directplus__baseline_to_post",
+   "central_emtab8956__baseline_to_post",
+   "drift2__baseline_to_post"
+  ],
+  "as_is": {
+   "features": 730668,
+   "share_rose_per_cohort": [
+    0.5019,
+    0.5345,
+    0.4615
+   ],
+   "observed_all_one_direction": 0.3533,
+   "chance_product_rule": 0.2487,
+   "chance_by_permutation_mean": 0.2487,
+   "chance_if_half": 0.25,
+   "observed_all_up": 0.1745,
+   "observed_all_down": 0.1788,
+   "chance_all_up": 0.1238,
+   "chance_all_down": 0.1249
+  },
+  "cohort_median_removed": {
+   "features": 730668,
+   "share_rose_per_cohort": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "observed_all_one_direction": 0.3553,
+   "chance_product_rule": 0.25,
+   "chance_by_permutation_mean": 0.25,
+   "chance_if_half": 0.25,
+   "observed_all_up": 0.1768,
+   "observed_all_down": 0.1785,
+   "chance_all_up": 0.125,
+   "chance_all_down": 0.125
+  }
+ }
+}

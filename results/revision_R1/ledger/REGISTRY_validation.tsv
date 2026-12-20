@@ -1,0 +1,2 @@
+panel	layer	tissue	intervention	set	identity_screened	b_scope	comparison	source	effect_unit	n	features	changed_fdr05	atlas_file
+schutte_adipose (GSE197285)	transcriptome	subcutaneous adipose	25% energy restriction, 12 weeks	validation (identified by the dated search)	True	source trial	baseline to end of diet	rebuilt	log2 expression change	50	22846	653	schutte_adipose__baseline_to_end.parquet

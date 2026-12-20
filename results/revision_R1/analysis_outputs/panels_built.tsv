@@ -1,0 +1,21 @@
+panel	contrast	set	n_pairs	arms	n_genes	n_fdr05
+gse84046_adipose	baseline_to_end	primary	22	"{""high_protein"": 12, ""normal_protein"": 10}"	18235	260
+gse43471_adipose	baseline_to_end	primary	25	"{""diet"": 9, ""diet+exercise"": 16}"	19180	597
+gse43471_adipose	baseline_to_end_exercise_only	secondary	14	"{""exercise"": 14}"	19180	0
+gse141221_adipose	baseline_to_end	primary	211	"{""LCD"": 211}"	13151	7124
+gse141221_adipose	baseline_to_end_all3	P7	107	"{""LCD"": 107}"	13151	5284
+gse141221_adipose	baseline_to_stable	P7	107	"{""LCD"": 107}"	13151	4711
+gse141221_adipose	end_to_stable	P7	107	"{""LCD"": 107}"	13151	3830
+gse77962_adipose	baseline_to_end	primary	48	"{""LCD"": 24, ""VLCD"": 24}"	18235	4113
+gse77962_adipose	baseline_to_end_LCD	P12b	24	"{""LCD"": 24}"	18235	329
+gse77962_adipose	baseline_to_end_VLCD	P12b	24	"{""VLCD"": 24}"	18235	3355
+gse77962_adipose	baseline_to_end_all3	P7	46	"{""LCD"": 22, ""VLCD"": 24}"	18235	3998
+gse77962_adipose	baseline_to_stable	P7	46	"{""LCD"": 22, ""VLCD"": 24}"	18235	1181
+gse77962_adipose	end_to_stable	P7	46	"{""LCD"": 22, ""VLCD"": 24}"	18235	1789
+gse199063_adipose	baseline_to_end	primary	49	"{""RYGB"": 49}"	36095	7884
+gse199063_adipose	baseline_to_year5	P8	36	"{""RYGB"": 36}"	36095	6416
+gse199063_adipose	year2_to_year5	P8	35	"{""RYGB"": 35}"	36095	658
+gse83452_liver	baseline_to_end	primary	53	"{""diet"": 28, ""surgery"": 25}"	24246	4030
+gse83452_liver	baseline_to_end_diet	P2	28	"{""diet"": 28}"	24246	11
+gse83452_liver	baseline_to_end_surgery	P2	25	"{""surgery"": 25}"	24246	4117
+gse70529_adipose	baseline_to_end	secondary	9	"{""diet"": 9}"	18630	1

@@ -1,0 +1,87 @@
+{
+ "universe_U4": 11587,
+ "sig_per_panel": {
+  "gse84046_adipose": 432,
+  "gse141221_adipose": 6368,
+  "gse43471_adipose": 689,
+  "gse77962_adipose": 3776
+ },
+ "core": {
+  "total": 584,
+  "up": 244,
+  "down": 340,
+  "in_all_4": 104
+ },
+ "any_3_but_opposite_in_fourth": 0,
+ "external": {
+  "bypass_2y": {
+   "core_genes_measured": 581,
+   "same_sign": 500,
+   "same_sign_fdr05": 389,
+   "opposite_sign_fdr05": 36
+  },
+  "liver": {
+   "core_genes_measured": 543,
+   "same_sign": 319,
+   "same_sign_fdr05": 106,
+   "opposite_sign_fdr05": 60
+  }
+ },
+ "after_the_diet": {
+  "gse141221_adipose": {
+   "core_genes_measured": 584,
+   "same_sign_later_visit": 523,
+   "same_sign_fdr05_later_visit": 347
+  },
+  "gse77962_adipose": {
+   "core_genes_measured": 584,
+   "same_sign_later_visit": 572,
+   "same_sign_fdr05_later_visit": 306
+  },
+  "in_shared_undone_component": {
+   "core_down_then_up_after_diet": 107,
+   "core_up_then_down_after_diet": 52,
+   "moving_further_after_diet": 2
+  }
+ },
+ "leave_one_out": {
+  "gse84046_adipose": {
+   "core_3_of_3": 374,
+   "core_2_of_3": 2772,
+   "share_of_full_core_significant_in_all_remaining_3": 0.6404109589041096
+  },
+  "gse141221_adipose": {
+   "core_3_of_3": 106,
+   "core_2_of_3": 643,
+   "share_of_full_core_significant_in_all_remaining_3": 0.1815068493150685
+  },
+  "gse43471_adipose": {
+   "core_3_of_3": 303,
+   "core_2_of_3": 2645,
+   "share_of_full_core_significant_in_all_remaining_3": 0.5188356164383562
+  },
+  "gse77962_adipose": {
+   "core_3_of_3": 113,
+   "core_2_of_3": 810,
+   "share_of_full_core_significant_in_all_remaining_3": 0.1934931506849315
+  }
+ },
+ "libraries": {
+  "GO_BP": {
+   "name": "GO_Biological_Process_2025",
+   "terms_tested": 1985,
+   "universe_genes_in_any_term": 8772
+  },
+  "Reactome": {
+   "name": "Reactome_Pathways_2024",
+   "terms_tested": 1134,
+   "universe_genes_in_any_term": 7082
+  }
+ },
+ "terms_fdr05": {
+  "GO_BP|core_down": 19,
+  "GO_BP|core_up": 7,
+  "Reactome|core_down": 2,
+  "Reactome|core_up": 39
+ }
+}

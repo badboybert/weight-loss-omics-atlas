@@ -1,0 +1,29 @@
+panel	participant	a	visit_a	b	visit_b	genes_usable	switches	switched_genes	sex_change
+gse43471_adipose	12	P12_baseline	baseline	P12_end_wl	end_wl	12	1	HLA-DQB1	True
+gse43471_adipose	13	P13_baseline	baseline	P13_end_wl	end_wl	12	2	NLRP2,KIR3DL2	False
+gse43471_adipose	14	P14_baseline	baseline	P14_end_wl	end_wl	12	1	NLRP2	True
+gse43471_adipose	16	P16_baseline	baseline	P16_end_wl	end_wl	12	2	LRRC37A2,KIR3DL2	False
+gse43471_adipose	17	P17_baseline	baseline	P17_end_wl	end_wl	12	1	KIR3DL2	True
+gse43471_adipose	20	P20_baseline	baseline	P20_end_wl	end_wl	12	2	LRRC37A2,KIR3DL2	True
+gse43471_adipose	21	P21_baseline	baseline	P21_end_wl	end_wl	12	3	LRRC37A,LCE3C,KIR3DL2	False
+gse43471_adipose	22	P22_baseline	baseline	P22_end_wl	end_wl	12	2	HLA-DQB1,NLRP2	False
+gse43471_adipose	23	P23_baseline	baseline	P23_end_wl	end_wl	12	1	LRRC37A2	True
+gse43471_adipose	25	P25_baseline	baseline	P25_end_wl	end_wl	12	0		True
+gse43471_adipose	26	P26_baseline	baseline	P26_end_wl	end_wl	12	2	HLA-DQB1,LCE3C	True
+gse43471_adipose	27	P27_baseline	baseline	P27_end_wl	end_wl	12	3	HLA-DQB1,FAM118A,NLRP2	False
+gse43471_adipose	29	P29_baseline	baseline	P29_end_wl	end_wl	12	1	FAM118A	True
+gse43471_adipose	35	P35_baseline	baseline	P35_end_wl	end_wl	12	3	LRRC37A,LCE3C,THEM4	True
+gse43471_adipose	37	P37_baseline	baseline	P37_end_wl	end_wl	12	2	NLRP2,KIR3DL2	False
+gse43471_adipose	38	P38_baseline	baseline	P38_end_wl	end_wl	12	3	LCE3C,THEM4,KIR3DL2	False
+gse43471_adipose	4	P4_baseline	baseline	P4_end_wl	end_wl	12	1	KIR3DL2	True
+gse43471_adipose	40	P40_baseline	baseline	P40_end_wl	end_wl	12	2	LCE3C,KIR3DL2	False
+gse43471_adipose	43	P43_baseline	baseline	P43_end_wl	end_wl	12	2	LCE3C,THEM4	True
+gse43471_adipose	44	P44_baseline	baseline	P44_end_wl	end_wl	12	0		True
+gse43471_adipose	45	P45_baseline	baseline	P45_end_wl	end_wl	12	3	LRRC37A2,LCE3C,KIR3DL2	False
+gse43471_adipose	46	P46_baseline	baseline	P46_end_wl	end_wl	12	2	LRRC37A,NLRP2	False
+gse43471_adipose	47	P47_baseline	baseline	P47_end_wl	end_wl	12	0		True
+gse43471_adipose	5	P5_baseline	baseline	P5_end_wl	end_wl	12	2	LCE3C,KIR3DL2	False
+gse43471_adipose	7	P7_baseline	baseline	P7_end_wl	end_wl	12	2	NLRP2,KIR3DL2	False
+gse83452_liver	L39_53	GSM2203290	end_wl	GSM2203304	baseline	1	1	HLA-DRB5	True
+gse83452_liver	L59_89	GSM2203310	baseline	GSM2203337	end_wl	1	0		True
+gse83452_liver	L64_117	GSM2203315	end_wl	GSM2203365	baseline	1	0		True

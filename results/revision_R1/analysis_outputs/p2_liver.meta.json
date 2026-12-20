@@ -1,0 +1,24 @@
+{
+ "n": {
+  "diet": 28,
+  "surgery": 25
+ },
+ "genes": 24246,
+ "fdr05_full": {
+  "diet": 11,
+  "surgery": 4117
+ },
+ "magnitude": {
+  "median_abs_standardized_change": {
+   "diet": 0.16859467168315717,
+   "surgery": 0.23203427942557425
+  },
+  "median_abs_mean_log2_change": {
+   "diet": 0.05071908235549927,
+   "surgery": 0.06977097511291504
+  }
+ },
+ "B": 1000,
+ "S": 200,
+ "fingerprint": "a0208649caef49b4281e94fdb44a799f"
+}

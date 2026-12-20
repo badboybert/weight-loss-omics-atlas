@@ -1,0 +1,5 @@
+suppressMessages(library(data.table))
+c <- fread("04_analysis/p13_core_genes.tsv"); p <- fread("04_analysis/p17_input_genes.tsv")
+cat("core", nrow(c), " p17 sets:\n"); print(p[, .N, by=set])
+m <- merge(c[, .(gene, direction)], p[, .(gene, set)], by="gene")
+print(m[, .N, by=.(direction, set)])

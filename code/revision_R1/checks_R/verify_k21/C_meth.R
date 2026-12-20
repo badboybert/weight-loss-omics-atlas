@@ -1,0 +1,15 @@
+suppressMessages(library(data.table))
+root <- "<PROJECT>/signature-pivot"
+con <- gzfile(file.path(root, "data/k21_series/GSE272137/GSE272137_processed_data_methylation.tsv.gz")); l <- readLines(con, n = 120001); close(con)
+X <- fread(text = l, sep = "\t", header = TRUE); id <- X[[1]]; M <- as.matrix(X[, -1]); cat("rows read", nrow(M), "cols", ncol(M), "\n")
+sm <- readLines(gzfile(file.path(root, "data/k21_series/GSE272137/GSE272137_series_matrix.txt.gz"))); g <- function(k, j = 1) gsub('"', "", strsplit(sm[startsWith(sm, k)][j], "\t")[[1]][-1]); ti <- g("!Sample_title")
+cat("cols == titles:", setequal(colnames(M), ti), "; any description line:", any(startsWith(sm, "!Sample_description")), "\n"); ch <- sm[startsWith(sm, "!Sample_characteristics")]; for (c in ch) { v <- gsub('"', "", strsplit(c, "\t")[[1]][-1]); print(table(v, visit = sub(".*_", "", ti))) }
+sm2 <- readLines(gzfile(file.path(root, "data/k21_series/GSE272133/GSE272133_series_matrix.txt.gz"))); g2 <- function(k) gsub('"', "", strsplit(sm2[startsWith(sm2, k)][1], "\t")[[1]][-1]); sexR <- setNames(sub(".*: ", "", gsub('"', "", strsplit(sm2[grepl("Sex:", sm2)][1], "\t")[[1]][-1])), g2("!Sample_title")); sexM <- setNames(sub(".*: ", "", gsub('"', "", strsplit(sm[grepl("Sex:", sm)][1], "\t")[[1]][-1])), ti)
+cat("same titles in RNA and methylation series:", setequal(names(sexR), names(sexM)), "; sex labels identical per title:", all(sexR[names(sexM)] == sexM), "\n")
+part <- unique(sub("_w[0-9]+$", "", colnames(M))); pre <- paste0(part, "_w0"); post <- paste0(part, "_w52"); stopifnot(all(c(pre, post) %in% colnames(M)), length(part) == 26)
+set.seed(8); pk <- sort(sample(nrow(M), 1000)); D <- M[pk, post] - M[pk, pre]; m <- rowMeans(D); s <- apply(D, 1, sd); p <- 2 * pt(-abs(m / s) * sqrt(26), 25)
+c0 <- fread(file.path(root, "revision_R1/06_atlas/incoming/kovac_muscle_meth/cohort_table.tsv")); cat("cohort table rows", nrow(c0), " unique", uniqueN(c0$feature), " n", unique(c0$n), "\n"); k <- match(id[pk], c0$feature); cat("of 1000 CpGs found in table:", sum(!is.na(k)), "; max abs diff effect", max(abs(m - c0$effect[k]), na.rm = TRUE), " se", max(abs(s / sqrt(26) - c0$se[k]), na.rm = TRUE), " d", max(abs(m / s - c0$d[k]), na.rm = TRUE), " log10 p", max(abs(log10(p) - log10(c0$p[k])), na.rm = TRUE), "\n")
+q <- p.adjust(c0$p, "BH"); cat("BH FDR<0.05 on the table's p:", sum(q < 0.05), "; P<0.05:", sum(c0$p < 0.05), " expected", 0.05 * nrow(c0), "; value range of beta in sample", range(M), "; NA", sum(is.na(M)), "\n")
+cat("probe id types:", table(substr(id, 1, 2)), "\n")
+# methylation identity: SNP-like probes (rs) absent? use trimodal CpGs: high between-person variance, tiny within
+v <- apply(M, 1, var); top <- order(-v)[1:300]; C <- cor(M[top, pre], M[top, post]); cat("identity via 300 most variable CpGs (first 120k rows): own cor range", round(range(diag(C)), 3), "; max off-diag", round(max(C[row(C) != col(C)]), 3), "; pairs where own not best:", part[apply(C, 1, which.max) != 1:26 | apply(C, 2, which.max) != 1:26], "\n")

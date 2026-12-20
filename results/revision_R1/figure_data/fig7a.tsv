@@ -1,0 +1,25 @@
+layer	tissue_group	family	comparisons
+Metabolome	Plasma or serum	Bariatric surgery	3
+Methylome	Adipose tissue	Bariatric surgery	1
+Methylome	Blood	Bariatric surgery	1
+Methylome	Blood	Diet or lifestyle	4
+Methylome	Blood	Exercise	1
+Methylome	Skeletal muscle	Bariatric surgery	1
+Methylome	Skeletal muscle	Exercise	3
+Proteome	Plasma or serum	Bariatric surgery	4
+Proteome	Plasma or serum	Diet or lifestyle	1
+Proteome	Plasma or serum	Drug	5
+Transcriptome	Adipose tissue	Bariatric surgery	4
+Transcriptome	Adipose tissue	Diet or lifestyle	10
+Transcriptome	Adipose tissue	Drug	1
+Transcriptome	Adipose tissue	Exercise	1
+Transcriptome	Blood	Bariatric surgery	1
+Transcriptome	Blood	Diet or lifestyle	1
+Transcriptome	Blood	Drug	1
+Transcriptome	Blood	Exercise	1
+Transcriptome	Liver	Bariatric surgery	2
+Transcriptome	Liver	Diet and surgery	1
+Transcriptome	Liver	Diet or lifestyle	1
+Transcriptome	Skeletal muscle	Bariatric surgery	3
+Transcriptome	Skeletal muscle	Diet or lifestyle	2
+Transcriptome	Skeletal muscle	Exercise	3

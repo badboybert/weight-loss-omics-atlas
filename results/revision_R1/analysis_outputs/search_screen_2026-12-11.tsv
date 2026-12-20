@@ -1,0 +1,28 @@
+accession	repository	tissue_layer	design_from_metadata	pairs_estimate	screen_class	note
+GSE197285	GEO	adipose transcriptome	12-week 25% energy restriction, two diets and a control arm (Schutte 2022, PMID 35102369)	about 72 (two diet arms of 40, samples before and after)	likely eligible, meets the primary-set size	Wageningen Belly Fat Study; distinct from Van Bussel et al.
+GSE282733	GEO	skeletal muscle transcriptome	16-week diet and exercise weight loss	about 54	likely eligible	PMID 40683252
+GSE341455	GEO	skeletal muscle transcriptome	before and after gastric bypass	35	likely eligible	PMID 42537502
+GSE272133;GSE272137	GEO	skeletal muscle transcriptome and methylome	bariatric surgery, with and without type 2 diabetes	26 (13 per group)	likely eligible if groups pooled	PMID 38977261
+GSE158850	GEO	skeletal muscle transcriptome	8-week energy restriction with exercise, men	about 24	likely eligible	PMID 34250814
+GSE159809	GEO	adipose transcriptome	same study as GSE158850	19	borderline (size)	PMID 34250814
+GSE65540	GEO	adipose transcriptome	before and 3 months after bariatric surgery	22	likely eligible	PMID 25938420
+GSE66306	GEO	monocyte transcriptome	same study as GSE65540	19	borderline (size)	PMID 25938420
+GSE32575	GEO	monocyte transcriptome	before and 3 months after bariatric surgery	18	borderline (size)	PMID 22272346
+GSE323980	GEO	whole-blood transcriptome	ketogenic against balanced diet	20	borderline (size)	no publication linked
+GSE63117	GEO	PBMC transcriptome	caloric restriction, young and old men	about 19	borderline (size)	PMID 27551314
+GSE103769	GEO	adipose transcriptome and methylome	one-year weight-loss intervention, three time points	19	borderline (size)	PMID 28978976
+GSE126963	GEO	adipose transcriptome	long-term weight change in women	17 losing weight	borderline (size; intervention unclear)	PMID 31164724
+GSE66161	GEO	breast tissue and lymphocyte transcriptome	one month of intermittent energy restriction	about 17-18	borderline (size; tissue outside the atlas)	PMID 27233359
+GSE88794	GEO	PBMC transcriptome	20% energy restriction against control, challenge-test time course	not derivable from metadata	needs the publication	PMID 31238007
+GSE122279	GEO	plasma proteome	gastric bypass against medical management, up to 3 years (SLIMM-T2D)	not derivable from metadata	needs the publication	PMID 34845204
+GSE271700	GEO	transcriptome, tissue not stated	bariatric surgery, type 2 diabetes	not derivable from metadata	needs the publication	PMID 38162016
+GSE35710	GEO	adipose transcriptome	diet-induced weight loss, time course	not derivable from metadata	needs the publication	PMID 23264395
+GSE134913	GEO	skeletal muscle transcriptome	metabolic surgery, 52 weeks	not derivable from metadata	needs the publication	PMID 31519890
+GSE154306	GEO	intestinal transcriptome	gastric bypass	not derivable from metadata	needs the publication; tissue outside the atlas	PMID 33135737
+GSE245948	GEO	adipose transcriptome	insulin resistance, design unclear	not derivable from metadata	needs the publication	no publication linked
+GSE181339	GEO	PBMC transcriptome	6-month weight-loss intervention	unclear, probably below 17	needs the publication	PMID 36564895
+GSE95640;GSE19494;GSE95624	GEO	adipose transcriptome	DiOGenes	-	same cohort as an included panel	DiOGenes is in the primary set as GSE141221
+GSE53378;GSE59034;GSE11975;GSE83223;GSE274137;GSE143319;GSE281598;GSE281144;GSE66159;GSE9157	GEO	adipose, intestine or breast transcriptome	before and after diet or surgery	8 to 16	too small (fewer than 17 pairs)	
+GSE320593;GSE351786;GSE278745;GSE69248;GSE10306;GSE130563;GSE31428	GEO	various	no before-and-after weight-loss contrast, not genome-wide, or not a weight-loss study	-	not eligible	
+E-MEXP-1055;E-MTAB-13354;E-MTAB-16620;E-MTAB-2372;E-MTAB-2604;E-MTAB-3161;E-MTAB-5926;E-TABM-862;E-TABM-864	ArrayExpress	blood, muscle or adipose transcriptome or methylome	before and after diet, lifestyle or surgery (by title)	not in the search record	not assessed: size needs the record page	
+PXD004242;PXD005216;PXD013231;PXD008071;PXD012213;PXD038526;PXD056694;PXD057848;PXD061410;PXD034182;PXD063904	PRIDE	plasma, muscle, adipose or urine proteome	weight loss, caloric restriction or bariatric surgery (by title)	not in the search record	not assessed: raw mass-spectrometry data, no effect table	PXD005216 and PXD013231 are DiOGenes plasma

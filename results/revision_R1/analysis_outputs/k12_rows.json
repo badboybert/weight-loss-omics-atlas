@@ -1,0 +1,62 @@
+{
+ "leipzig_16": {
+  "n": 16,
+  "women": 8,
+  "age_mean": 51.6,
+  "age_sd": 9.925992813483864,
+  "age_min": 33.7,
+  "age_max": 65.0,
+  "bmi_sdrf_mean": 54.2875,
+  "bmi_sdrf_sd": 7.660276322257137,
+  "weight_change_kg_mean": -53.650000000000006,
+  "weight_change_kg_sd": 22.99553579864289,
+  "weight_change_pct_mean": -31.562108136595334,
+  "weight_change_pct_sd": 8.018570849571905,
+  "years_between_mean": 2.75625,
+  "years_between_min": 0.7999999999999972,
+  "years_between_max": 6.699999999999996
+ },
+ "leipzig_all": {
+  "n": 18,
+  "women": 9,
+  "age_mean": 50.205555555555556,
+  "age_sd": 11.124243383245135,
+  "age_min": 25.9,
+  "age_max": 65.0,
+  "bmi_sdrf_mean": 54.483333333333334,
+  "bmi_sdrf_sd": 7.612393146164004,
+  "weight_change_kg_mean": -54.13333333333334,
+  "weight_change_kg_sd": 21.646301137634957,
+  "weight_change_pct_mean": -31.781615727311994,
+  "weight_change_pct_sd": 7.63703604624524,
+  "years_between_mean": 2.6166666666666667,
+  "years_between_min": 0.7999999999999972,
+  "years_between_max": 6.699999999999996
+ },
+ "leipzig_excluded": [
+  2,
+  11
+ ],
+ "landen_pairs": {
+  "n": 68,
+  "women": 20,
+  "age_mean": 32.8058941307593,
+  "age_sd": 8.546928310772032
+ },
+ "landen_52": {
+  "n": 52,
+  "women": 20,
+  "age_mean": 33.05279317953993,
+  "age_sd": 8.561332709496611,
+  "age_min": 18.2614647501711,
+  "age_max": 47.0,
+  "people_with_two_pairs": 16,
+  "characteristics_keys": [
+   "age",
+   "sex",
+   "subject id",
+   "tissue",
+   "treatment/timepoint"
+  ]
+ }
+}

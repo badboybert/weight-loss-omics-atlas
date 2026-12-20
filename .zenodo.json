@@ -1,6 +1,6 @@
 {
-  "title": "Analysis code and frozen source data for: A multi-omic atlas reveals context-dependent molecular reversibility after weight loss and cardiometabolic intervention",
-  "description": "Code and summary-level source data for a multi-omic atlas of molecular reversibility across 39 human weight-loss and cardiometabolic-intervention panels (proteome, transcriptome, methylome, metabolome), testing whether reversibility is an intrinsic property of a molecular mark or a property of tissue and intervention context. The repository holds the analysis engines, the figure and table builders, and the frozen summary-level source data. Across the 39-panel atlas (four tissues and plasma; six intervention types), a per-mark reversibility score is regressed on mark-intrinsic features (genetic constraint, druggability, disease-association burden, cis-regulatory architecture, tissue-specificity and genetically nominated causal status) and against contextual determinants (tissue, intervention, molecular layer). The powered transcriptome determinant analysis finds no continuous or common binary mark-intrinsic feature predicts a practically meaningful amount of reversibility; genetic causal status is reported on the interpretable raw scale as an underpowered contrast. Reversibility is instead organized by shared biological context: across the settings measured, tissue and intervention context organized reversal more strongly than the portable mark-intrinsic features tested. All inputs are summary-level; no individual-level data are included. Repository contents regenerate every reported figure, table and headline number from the frozen source data.",
+  "title": "Analysis code and source data for: Transient and lasting adipose responses to weight loss: a re-analysis of public human intervention studies and a searchable multi-omic atlas",
+  "description": "Code and summary-level results for a re-analysis of public human intervention studies of weight loss (diet, bariatric surgery, drugs and exercise) across the transcriptome, proteome, metabolome and methylome, and the builder of the Weight-loss omics atlas (56 comparisons from 47 panels; https://badboybert.github.io/weight-loss-omics-atlas/). The folder code/revision_R1 holds the code of the revised manuscript; code/analysis, code/figures and code/tables hold the code of the earlier submitted analysis.",
   "upload_type": "software",
   "access_right": "open",
   "license": "MIT",
@@ -23,23 +23,32 @@
   "keywords": [
     "weight loss",
     "obesity",
+    "adipose tissue",
+    "energy restriction",
+    "bariatric surgery",
+    "transcriptome",
+    "proteome",
+    "de novo lipogenesis",
     "multi-omics",
-    "molecular reversibility",
-    "tissue context",
-    "genetic prioritization",
-    "proteomics",
-    "transcriptomics",
-    "DNA methylation",
-    "precision medicine",
-    "cardiovascular-kidney-metabolic"
+    "atlas"
   ],
   "related_identifiers": [
     {
       "relation": "references",
       "scheme": "doi",
       "identifier": "10.64898/2026.07.27.26358659"
+    },
+    {
+      "relation": "isSupplementTo",
+      "scheme": "url",
+      "identifier": "https://badboybert.github.io/weight-loss-omics-atlas/"
+    },
+    {
+      "relation": "isSupplementedBy",
+      "scheme": "doi",
+      "identifier": "10.5281/zenodo.25451054"
     }
   ],
-  "version": "1.2.1",
+  "version": "2.0.0",
   "language": "eng"
 }

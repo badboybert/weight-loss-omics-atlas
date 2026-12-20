@@ -1,0 +1,14 @@
+{
+ "n_three_visits": 35,
+ "controls": 28,
+ "universe": 11475,
+ "S": 200,
+ "B": 500,
+ "full_sample_fdr05": {
+  "baseline_to_2y": 4894,
+  "baseline_to_5y": 4751,
+  "2y_to_5y": 678,
+  "2y_to_5y_genes_opposing_their_2y_change": 0.6784660766961652
+ },
+ "weight_stable_vs_regain": "not run: no weight per participant in the deposit"
+}

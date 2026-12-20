@@ -1,0 +1,200 @@
+[
+ [
+  "GSE103682",
+  16,
+  "Expression profiling by array",
+  [
+   "30481042"
+  ],
+  "Short-term low calorie diet remodels skeletal muscle lipid profile and metabolic gene expr",
+  "OBJECTIVE Diet intervention in obese adults is the first strategy to induce weight loss and to improve insulin sensitivity. We hypothesized that improvements in insulin sensitivity after weight loss from a short-term dietary intervention tracks with alteration",
+  [
+   [
+    "Muscle_pre-diet_#",
+    8
+   ],
+   [
+    "Muscle_post-diet_#",
+    8
+   ]
+  ]
+ ],
+ [
+  "GSE103768",
+  57,
+  "Methylation profiling by genom",
+  [
+   "28978976"
+  ],
+  "Epigenome-wide analysis of healthy obese individuals during a one-year weightloss interven",
+  "Genome wide DNA methylation profiling of healthy obese individuals during a one-year weight loss intervention. The Illumina Infinium 450k Human DNA methylation Beadchip was used to obtain DNA methylation profiles across approximately 485,000 CpGs. Adipose tiss",
+  [
+   [
+    "WeightRegainers#_T#",
+    39
+   ],
+   [
+    "WeightLosers#_T#",
+    18
+   ]
+  ]
+ ],
+ [
+  "GSE135066",
+  145,
+  "Methylation profiling by genom",
+  [
+   "31519890"
+  ],
+  "Dynamic changes of muscle insulin sensitivity after metabolic surgery",
+  "This SuperSeries is composed of the SubSeries listed below.",
+  [
+   [
+    "NA#_T#wks",
+    3
+   ],
+   [
+    "BAR-MG#_T#wks",
+    3
+   ],
+   [
+    "BAR-DN#_T#wks",
+    3
+   ],
+   [
+    "BAR-IG#_T#wks",
+    3
+   ]
+  ]
+ ],
+ [
+  "GSE164305",
+  18,
+  "Methylation profiling by high ",
+  [
+   "33933146"
+  ],
+  "Weight Loss after Roux-En Y Gastric Bypass Surgery Reveals Novel Skeletal Muscle Promoter-",
+  "The mechanisms of weight loss and metabolic improvements following bariatric surgery in skeletal muscle are not well known, however epigenetic modifications are likely to contribute. The aim of our study was to investigate skeletal muscle DNA methylation after",
+  [
+   [
+    "BS# pre, Obese_Muscle",
+    7
+   ],
+   [
+    "BS# post, Obese_Muscle",
+    7
+   ],
+   [
+    "T#, Lean_Muscle",
+    3
+   ],
+   [
+    "P#, Lean_Muscle",
+    1
+   ]
+  ]
+ ],
+ [
+  "GSE181339",
+  78,
+  "Expression profiling by array",
+  [
+   "36564895"
+  ],
+  "Study of the usefulness of human peripheral blood mononuclear cells for the analysis of me",
+  "The aim of this study is to design and validate a test, METAHEALTH-TEST, based on gene expression analysis in blood cells, to quickly and easily analyse metabolic health. This test will be used to analyse metabolic improvement in overweight/obese individuals a",
+  [
+   [
+    "Woman_OW/OB_#_#hr fast_#months",
+    24
+   ],
+   [
+    "Man_OW/OB_#_#hr fast_#months",
+    24
+   ],
+   [
+    "Man_NW_#_#hr fast_#months",
+    12
+   ],
+   [
+    "Woman_NW_#_#hr fast_#months",
+    12
+   ]
+  ]
+ ],
+ [
+  "GSE205891",
+  62,
+  "Expression profiling by high t",
+  [
+   "36084645"
+  ],
+  "Worksite-based intensive lifestyle therapy has profound cardiometabolic benefits in people",
+  "Weight loss and physical activity are the cornerstones of therapy for type 2 diabetes. However, providing an effective lifestyle intervention is difficult because of limited availability of reliable programs, patient inconvenience, and cost. A worksite setting",
+  [
+   [
+    "Fat_#A",
+    17
+   ],
+   [
+    "Fat_#B",
+    17
+   ],
+   [
+    "Muscle_#B",
+    14
+   ],
+   [
+    "Muscle_#A",
+    14
+   ]
+  ]
+ ],
+ [
+  "GSE218896",
+  8,
+  "Expression profiling by high t",
+  [],
+  "A new adipocyte-specific long non-coding RNA engages impaired fatty acid sensing and dysli",
+  "The relevance of adipose-derived long noncoding RNAs (lncRNAs) to the regulation of gene expression patterns related to the obese phenotype remains elusive. Here, the analysis of transcriptomes of adipose tissue before-after significant weight loss led to the ",
+  [
+   [
+    "si.LINC#.D#.#_S#",
+    4
+   ],
+   [
+    "CTRL#.D#_S#",
+    4
+   ]
+  ]
+ ],
+ [
+  "GSE230002",
+  26,
+  "Expression profiling by high t",
+  [
+   "37365374"
+  ],
+  "Exercise training markedly augments dietary weight loss-induced improvements in multi-orga",
+  "The additional therapeutic effects of regular exercise during a dietary weight loss program in people with obesity and prediabetes are unclear. We evaluated the effect of 10% weight loss, induced within ~5 months by calorie-restriction alone (Diet-ONLY, n=8) o",
+  [
+   [
+    "PE-#Post",
+    7
+   ],
+   [
+    "PE-#Pre",
+    7
+   ],
+   [
+    "PSQ-#Pre",
+    6
+   ],
+   [
+    "PSQ-#Post",
+    6
+   ]
+  ]
+ ]
+]

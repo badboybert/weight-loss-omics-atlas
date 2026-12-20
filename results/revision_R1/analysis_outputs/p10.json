@@ -1,0 +1,21 @@
+{
+ "preprint_metabolon": 952,
+ "published_metabolon": 952,
+ "matched": 952,
+ "preprint_not_in_published": [],
+ "published_n_samples": [
+  1398
+ ],
+ "spearman": 1.0,
+ "pearson": 0.9999999998369947,
+ "max_abs_difference": 4.5844801123018364e-05,
+ "median_abs_difference": 2.7394229495936173e-08,
+ "same_sign": 1.0,
+ "changed_fdr05_preprint": 605,
+ "changed_fdr05_published": 605,
+ "changed_in_both_same_sign": 605,
+ "changed_only_preprint": 0,
+ "changed_only_published": 0,
+ "changed_in_both_opposite_sign": 0,
+ "published_changed_by_source_fdr_all_metabolon": 606
+}

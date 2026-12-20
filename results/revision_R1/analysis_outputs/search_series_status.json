@@ -1,0 +1,25 @@
+{
+ "rows": 70,
+ "by_status": {
+  "identified by title; not assessed": 20,
+  "not eligible: fewer than 17 pairs": 13,
+  "identified; 17 to 19 pairs; not yet included": 10,
+  "identified; eligibility not decided from repository metadata": 9,
+  "not eligible: no before-and-after weight-loss contrast or not genome-wide": 8,
+  "identified; likely eligible; not yet included": 6,
+  "same cohort as an included panel": 3,
+  "included after the search, as a validation cohort only (P18)": 1
+ },
+ "geo_rows": 50,
+ "meets_primary_size_not_included": [
+  "GSE158850",
+  "GSE272133",
+  "GSE272137",
+  "GSE282733",
+  "GSE341455",
+  "GSE65540"
+ ],
+ "named_not_returned": [
+  "GSE103768"
+ ]
+}

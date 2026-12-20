@@ -1,0 +1,11 @@
+key	label	design	with_reference	opposite_to_bmi	share
+bbs	"By-Band-Sleeve
+(surgery, about 3 years)"	Within-person change	47	42	0.8936170212765957
+yousri_2y	"Yousri
+(bypass, 2 years)"	Within-person change	107	92	0.8598130841121495
+yousri_12y	"Yousri
+(bypass, 12 years)"	Within-person change	93	72	0.7741935483870968
+direct	"DiRECT
+(diet, 1 year)"	Randomized comparison	85	79	0.9294117647058824
+step1	"STEP 1
+(semaglutide, 68 weeks)"	Randomized comparison	132	124	0.9393939393939394

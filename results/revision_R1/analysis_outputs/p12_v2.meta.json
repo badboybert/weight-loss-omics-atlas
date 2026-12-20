@@ -1,0 +1,14 @@
+{
+ "fingerprint": "f6277a1cd5a9c7e94250e6749c77eff3",
+ "B": 2000,
+ "S": 200,
+ "seed": 20261209,
+ "universe_genes": 11475,
+ "n": {
+  "gse84046_adipose": 22,
+  "gse141221_adipose": 211,
+  "gse43471_adipose": 25,
+  "gse77962_adipose": 48,
+  "gse199063_adipose": 49
+ }
+}

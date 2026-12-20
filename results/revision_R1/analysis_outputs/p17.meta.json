@@ -1,0 +1,27 @@
+{
+ "universe_U12": 11953,
+ "n_sig_both": 1153,
+ "input": {
+  "down_after_diet": 747,
+  "up_after_diet": 397,
+  "opposite": 9
+ },
+ "libraries": {
+  "GO_BP": {
+   "name": "GO_Biological_Process_2025",
+   "terms_tested": 2002,
+   "universe_genes_in_any_term": 8935
+  },
+  "Reactome": {
+   "name": "Reactome_Pathways_2024",
+   "terms_tested": 1138,
+   "universe_genes_in_any_term": 7206
+  }
+ },
+ "terms_fdr05": {
+  "GO_BP|down_after_diet": 61,
+  "GO_BP|up_after_diet": 25,
+  "Reactome|down_after_diet": 34,
+  "Reactome|up_after_diet": 39
+ }
+}

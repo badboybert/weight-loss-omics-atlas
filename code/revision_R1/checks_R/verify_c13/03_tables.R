@@ -1,0 +1,21 @@
+suppressMessages(library(data.table))
+R1 <- "<PROJECT>/signature-pivot/revision_R1"
+WL <- "<PROJECT>"
+cat("#### p6\n"); p6 <- fread(file.path(R1, "04_analysis/p6_per_panel.tsv")); print(unique(p6$panel)); print(unique(p6$annotation))
+print(p6[grepl("83452", panel)], digits=5)
+print(p6[grepl("other|changed", annotation)], digits=4)
+cat("#### bbs\n"); b <- fread(file.path(WL, "data/proteome/reversal_olink_bbs.tsv"))
+cat("rows", nrow(b), " NA p", sum(is.na(b$rev_p)), " BH<0.05 from rev_p", sum(p.adjust(b$rev_p, "BH") < 0.05), " rev_q<0.05", sum(b$rev_q < 0.05),
+    " distinct UniProt", uniqueN(b$UniProt), " distinct assay_id", uniqueN(b$assay_id), " distinct gene", uniqueN(b$gene), " NA/empty UniProt", sum(is.na(b$UniProt) | b$UniProt==""), "\n")
+cat("max |BH - rev_q|", max(abs(p.adjust(b$rev_p,"BH") - b$rev_q)), "\n")
+print(b[UniProt %in% b[duplicated(UniProt), UniProt]][order(UniProt)][1:20])
+cat("UniProt entries containing separators:", sum(grepl("[;,_ ]", b$UniProt)), "\n")
+cat("#### registry\n"); r <- fread(file.path(R1, "03_ledger/REGISTRY.tsv"), sep="\t"); m <- fread(file.path(R1, "03_ledger/MEMBERSHIP_44_panels.tsv"), sep="\t")
+cat("registry rows", nrow(r), " distinct panel", uniqueN(r$panel), " distinct comparison strings", uniqueN(r$comparison), " dup panel+comparison", sum(duplicated(r[, .(panel, comparison)])), "\n")
+print(r[, .N, by=panel][N > 1]); print(table(r$set, useNA="a"))
+print(unique(r$panel)[grepl("ousri", unique(r$panel))])
+cat("membership rows", nrow(m), " distinct panel", uniqueN(m$panel), "\n"); print(table(m$set, useNA="a"))
+print(m[grepl("ousri", panel), .(panel, set)])
+cat("registry panels not in membership:", setdiff(r$panel, m$panel), "\n"); cat("membership panels not in registry:\n"); print(m[!panel %in% r$panel, .(panel, set)])
+cat("line counts: registry", length(readLines(file.path(R1, "03_ledger/REGISTRY.tsv"))) - 1, " membership", length(readLines(file.path(R1, "03_ledger/MEMBERSHIP_44_panels.tsv"))) - 1, "\n")
+print(r[, .(panel, comparison, set, n)])

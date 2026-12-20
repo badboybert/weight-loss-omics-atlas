@@ -1,0 +1,32 @@
+panel	tissue	family	comparison	set	n	effect	lo	hi	q
+Lefebvre et al.	Liver	Diet and surgery	baseline to post (both routes)	primary	53	0.00476528	-0.201496	0.211026	0.986506
+Lefebvre et al.	Liver	Diet or lifestyle	diet route	primary	28	0.178807	-0.101124	0.458739	0.614573
+Lefebvre et al.	Liver	Bariatric surgery	surgery route	primary	25	-0.190162	-0.496856	0.116532	0.461105
+Ahrens et al.	Liver	Bariatric surgery	baseline to post	secondary	13	0.00244038	-0.322522	0.327403	0.995955
+Roux et al.	Blood	Bariatric surgery	baseline to post	secondary	24	0.00620751	-0.228214	0.240629	0.973092
+Castaner et al.	Blood	Diet or lifestyle	baseline to post	secondary	18	0.0589571	-0.10539	0.223304	0.928674
+Sanchez-Lopez et al.	Blood	Drug	baseline to post	secondary	11	-0.150866	-0.877162	0.575429	0.790954
+Van Bussel et al.	Adipose tissue	Diet or lifestyle	baseline to end of diet	primary	22	-1.00377	-1.4521	-0.555434	0.0309822
+DiOGenes	Adipose tissue	Diet or lifestyle	baseline to end of diet	primary	211	-1.59036	-1.73935	-1.44138	1.67004e-49
+DiOGenes	Adipose tissue	Diet or lifestyle	baseline to later visit	primary	107	-0.257416	-0.455048	-0.0597846	0.0345875
+DiOGenes	Adipose tissue	Diet or lifestyle	end of diet to later visit	primary	107	1.39646	1.16343	1.6295	1.4539e-17
+Campbell et al.	Adipose tissue	Diet or lifestyle	baseline to month 6	primary	25	-0.554665	-0.810904	-0.298426	0.0163217
+Kerr et al.	Adipose tissue	Bariatric surgery	baseline to 2 years	primary	49	-0.204694	-0.589718	0.18033	0.521261
+Kerr et al.	Adipose tissue	Bariatric surgery	baseline to 5 years	primary	36	-0.015	-0.567632	0.537632	0.982333
+Kerr et al.	Adipose tissue	Bariatric surgery	2 to 5 years	primary	35	0.318286	0.00945906	0.627112	0.334751
+Vink et al.	Adipose tissue	Diet or lifestyle	baseline to end of diet	primary	48	-1.24187	-1.54144	-0.942293	5.18907e-08
+Vink et al.	Adipose tissue	Diet or lifestyle	baseline to stable weight	primary	46	-0.35853	-0.608075	-0.108984	0.0715724
+Vink et al.	Adipose tissue	Diet or lifestyle	end of diet to stable weight	primary	46	0.91764	0.667787	1.16749	7.44204e-06
+Kulkarni et al. 2018	Adipose tissue	Drug	metformin minus placebo	secondary	14	-1.32959	-1.89556	-0.763625	0.321645
+Dreher et al.	Adipose tissue	Exercise	baseline to post	secondary	9	0.221111	-0.220861	0.663084	0.993144
+Magkos et al.	Adipose tissue	Diet or lifestyle	baseline to stable weight (about 10 months)	secondary	9	-0.768312	-1.31518	-0.221449	0.488917
+Kulkarni et al. 2020	Skeletal muscle	Exercise	baseline to post	secondary	47	0.157206	-0.261526	0.575937	0.599108
+Barberio et al. 2016	Skeletal muscle	Exercise	baseline to post	secondary	42	-0.125477	-0.3261	0.0751462	0.711814
+Barberio et al. 2021	Skeletal muscle	Bariatric surgery	baseline to post	secondary	12	0.210726	-1.17743	1.59888	0.919461
+Lindholm et al.	Skeletal muscle	Exercise	baseline to post	secondary	11	0.245418	-0.165731	0.656567	0.48533
+Schutte et al.	Adipose tissue	Diet or lifestyle	baseline to end of diet	validation	50	-1.03833	-1.30625	-0.770422	1.02285e-06
+Poitou et al.	Adipose tissue	Bariatric surgery	baseline to 3 months	atlas	22	-1.62817	-2.18128	-1.07506	0.00210365
+Pileggi et al.	Skeletal muscle	Bariatric surgery	baseline to 1 year	atlas	35	-0.519281	-0.875905	-0.162657	0.0334963
+Kovac et al.	Skeletal muscle	Bariatric surgery	baseline to 52 weeks	atlas	26	0.509226	0.0270921	0.99136	0.113922
+Wang et al.	Skeletal muscle	Diet or lifestyle	baseline to 16 weeks	atlas	50	-0.537706	-1.12229	0.0468814	0.217672
+Vion et al.	Skeletal muscle	Diet or lifestyle	baseline to 8 weeks	atlas	24	-0.0218295	-0.345148	0.301489	0.990893

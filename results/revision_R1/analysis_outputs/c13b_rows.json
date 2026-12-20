@@ -1,0 +1,135 @@
+{
+ "p15_chance": [
+  {
+   "set": "plasma, bbs",
+   "n": 47,
+   "p_A_rose": 0.5531914893617021,
+   "p_B_reference_positive": 0.47634069400630913,
+   "chance_opposite": 0.5025169474461373
+  },
+  {
+   "set": "plasma, yousri_2y",
+   "n": 107,
+   "p_A_rose": 0.4953271028037383,
+   "p_B_reference_positive": 0.47634069400630913,
+   "chance_opposite": 0.4997788849907132
+  },
+  {
+   "set": "plasma, yousri_12y",
+   "n": 93,
+   "p_A_rose": 0.5483870967741935,
+   "p_B_reference_positive": 0.47634069400630913,
+   "chance_opposite": 0.502289610257454
+  },
+  {
+   "set": "plasma, ms",
+   "n": 9,
+   "p_A_rose": 0.4444444444444444,
+   "p_B_reference_positive": 0.47634069400630913,
+   "chance_opposite": 0.49737118822292326
+  },
+  {
+   "set": "plasma, direct",
+   "n": 85,
+   "p_A_rose": 0.6235294117647059,
+   "p_B_reference_positive": 0.47634069400630913,
+   "chance_opposite": 0.5058452403043237
+  },
+  {
+   "set": "plasma, step1",
+   "n": 132,
+   "p_A_rose": 0.5075757575757576,
+   "p_B_reference_positive": 0.47634069400630913,
+   "chance_opposite": 0.5003584743332378
+  },
+  {
+   "set": "adipose core genes",
+   "n": 388,
+   "p_A_rose": 0.42783505154639173,
+   "p_B_reference_positive": 0.47591136526090067,
+   "chance_opposite": 0.4965232898314702
+  },
+  {
+   "set": "adipose, changed 2 y after bypass",
+   "n": 3424,
+   "p_A_rose": 0.42435747663551404,
+   "p_B_reference_positive": 0.47591136526090067,
+   "chance_opposite": 0.49635574976785823
+  }
+ ],
+ "p15_fatty_acid_fell": {
+  "core_fa_genes": 27,
+  "fell": 25,
+  "rose": 2,
+  "fell_with_reference": 19,
+  "fell_opposite_to_bmi": 9,
+  "fell_with_bmi": 10
+ },
+ "attrition": {
+  "gse141221_adipose": {
+   "n_full": 211,
+   "n_three_visits": 107,
+   "n_without_third_visit": 104,
+   "genes": 11475,
+   "rho_bypass_full": 0.13120229533837607,
+   "rho_bypass_three_visits": 0.09772899908463575,
+   "rho_bypass_without_third_visit": 0.1562673461502289
+  },
+  "gse77962_adipose": {
+   "n_full": 48,
+   "n_three_visits": 46,
+   "n_without_third_visit": 2,
+   "genes": 11475,
+   "rho_bypass_full": 0.1830463350339736,
+   "rho_bypass_three_visits": 0.166686004108808,
+   "rho_bypass_without_third_visit": null
+  }
+ },
+ "opposition_independent": {
+  "gse141221, participants without a third visit | down_after_diet": {
+   "genes": 747,
+   "share_opposite_during_diet": 0.9170013386880856,
+   "n": 104
+  },
+  "gse141221, participants without a third visit | opposite": {
+   "genes": 9,
+   "share_opposite_during_diet": 0.8888888888888888,
+   "n": 104
+  },
+  "gse141221, participants without a third visit | up_after_diet": {
+   "genes": 397,
+   "share_opposite_during_diet": 0.7858942065491183,
+   "n": 104
+  },
+  "gse77962, all participants (other cohort for gse141221's late change) | down_after_diet": {
+   "genes": 747,
+   "share_opposite_during_diet": 0.9732262382864793,
+   "n": 48
+  },
+  "gse77962, all participants (other cohort for gse141221's late change) | opposite": {
+   "genes": 9,
+   "share_opposite_during_diet": 0.6666666666666666,
+   "n": 48
+  },
+  "gse77962, all participants (other cohort for gse141221's late change) | up_after_diet": {
+   "genes": 397,
+   "share_opposite_during_diet": 0.964735516372796,
+   "n": 48
+  },
+  "gse141221, all participants (other cohort for gse77962's late change) | down_after_diet": {
+   "genes": 747,
+   "share_opposite_during_diet": 0.9518072289156626,
+   "n": 211
+  },
+  "gse141221, all participants (other cohort for gse77962's late change) | opposite": {
+   "genes": 9,
+   "share_opposite_during_diet": 1.0,
+   "n": 211
+  },
+  "gse141221, all participants (other cohort for gse77962's late change) | up_after_diet": {
+   "genes": 397,
+   "share_opposite_during_diet": 0.8161209068010076,
+   "n": 211
+  }
+ }
+}

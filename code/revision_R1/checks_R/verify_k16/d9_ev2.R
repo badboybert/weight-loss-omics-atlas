@@ -1,0 +1,11 @@
+suppressMessages(library(data.table))
+rd <- function(f) fread(f, sep="\t", header=TRUE, colClasses="character", quote="", encoding="UTF-8", na.strings=NULL)
+ev <- rd("03_ledger/COHORT_TABLE_evidence_long.tsv")
+sh <- function(p, pat) { x <- ev[panel==p & grepl(pat, field)]; for (i in seq_len(nrow(x))) cat("\n##", p, "|", x$field[i], "| scope:", x$scope[i], "| verdict:", x$verdict[i], "\n VALUE:", substr(x$value_extracted[i],1,600), "\n CORR:", substr(x$corrected_value[i],1,600), "\n QUOTE:", substr(x$evidence_quote[i],1,300), "\n") }
+sh("gse141221_adipose_table", "time|sampling|n_analysed|attrition")
+sh("bbs_metabolon", "n_analysed|time|sampling")
+sh("step_semaglutide_proteome", "weight")
+sh("drift2", "weight|age|sex|bmi")
+sh("gse70529_adipose_dose_table", "n_analysed|time")
+sh("gse199063_adipose_table", "n_analysed|weight")
+p5 <- fread("04_analysis/p5_groups.tsv"); print(p5[grepl("methyl", group, ignore.case=TRUE)])

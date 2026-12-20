@@ -1,0 +1,204 @@
+{
+ "centring": {
+  "universe_genes": 11475,
+  "share_positive_diogenes": 0.672,
+  "pairs": [
+   {
+    "discovery": "gse84046_adipose",
+    "replication": "gse141221_adipose",
+    "same_sign": 0.967,
+    "same_sign_centred": 0.958,
+    "rho": 0.55,
+    "rho_centred": 0.558
+   },
+   {
+    "discovery": "gse141221_adipose",
+    "replication": "gse84046_adipose",
+    "same_sign": 0.75,
+    "same_sign_centred": 0.805,
+    "rho": 0.55,
+    "rho_centred": 0.558
+   },
+   {
+    "discovery": "gse141221_adipose",
+    "replication": "gse43471_adipose",
+    "same_sign": 0.774,
+    "same_sign_centred": 0.806,
+    "rho": 0.558,
+    "rho_centred": 0.562
+   },
+   {
+    "discovery": "gse141221_adipose",
+    "replication": "gse77962_adipose",
+    "same_sign": 0.795,
+    "same_sign_centred": 0.805,
+    "rho": 0.55,
+    "rho_centred": 0.553
+   },
+   {
+    "discovery": "gse141221_adipose",
+    "replication": "gse199063_adipose",
+    "same_sign": 0.537,
+    "same_sign_centred": 0.573,
+    "rho": 0.131,
+    "rho_centred": 0.13
+   },
+   {
+    "discovery": "gse43471_adipose",
+    "replication": "gse141221_adipose",
+    "same_sign": 0.939,
+    "same_sign_centred": 0.953,
+    "rho": 0.558,
+    "rho_centred": 0.562
+   },
+   {
+    "discovery": "gse77962_adipose",
+    "replication": "gse141221_adipose",
+    "same_sign": 0.902,
+    "same_sign_centred": 0.861,
+    "rho": 0.55,
+    "rho_centred": 0.553
+   },
+   {
+    "discovery": "gse199063_adipose",
+    "replication": "gse141221_adipose",
+    "same_sign": 0.556,
+    "same_sign_centred": 0.564,
+    "rho": 0.131,
+    "rho_centred": 0.13
+   }
+  ]
+ },
+ "cis_eqtl_list_genes": 1432,
+ "genetic_support_genes_in_list": 9,
+ "chance": {
+  "adipose_diet_4": {
+   "cohorts": [
+    "adipose_table__baseline_to_end",
+    "gse141221_adipose_table__baseline_to_end",
+    "gse43471_adipose_table__baseline_to_end",
+    "gse77962_adipose_diet_table__baseline_to_end"
+   ],
+   "as_is": {
+    "features": 11587,
+    "share_rose_per_cohort": [
+     0.4788,
+     0.6723,
+     0.503,
+     0.5734
+    ],
+    "observed_all_one_direction": 0.4074,
+    "chance_product_rule": 0.1291,
+    "chance_by_permutation_mean": 0.1294,
+    "chance_if_half": 0.125,
+    "observed_all_up": 0.2372,
+    "observed_all_down": 0.1702,
+    "chance_all_up": 0.0928,
+    "chance_all_down": 0.0362
+   },
+   "cohort_median_removed": {
+    "features": 11587,
+    "share_rose_per_cohort": [
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "observed_all_one_direction": 0.4068,
+    "chance_product_rule": 0.125,
+    "chance_by_permutation_mean": 0.1249,
+    "chance_if_half": 0.125,
+    "observed_all_up": 0.1938,
+    "observed_all_down": 0.213,
+    "chance_all_up": 0.0625,
+    "chance_all_down": 0.0625
+   }
+  },
+  "blood_methylome_3": {
+   "cohorts": [
+    "directplus__baseline_to_post",
+    "central_emtab8956__baseline_to_post",
+    "drift2__baseline_to_post"
+   ],
+   "as_is": {
+    "features": 730668,
+    "share_rose_per_cohort": [
+     0.5019,
+     0.5345,
+     0.4615
+    ],
+    "observed_all_one_direction": 0.3533,
+    "chance_product_rule": 0.2487,
+    "chance_by_permutation_mean": 0.2487,
+    "chance_if_half": 0.25,
+    "observed_all_up": 0.1745,
+    "observed_all_down": 0.1788,
+    "chance_all_up": 0.1238,
+    "chance_all_down": 0.1249
+   },
+   "cohort_median_removed": {
+    "features": 730668,
+    "share_rose_per_cohort": [
+     0.5,
+     0.5,
+     0.5
+    ],
+    "observed_all_one_direction": 0.3553,
+    "chance_product_rule": 0.25,
+    "chance_by_permutation_mean": 0.25,
+    "chance_if_half": 0.25,
+    "observed_all_up": 0.1768,
+    "observed_all_down": 0.1785,
+    "chance_all_up": 0.125,
+    "chance_all_down": 0.125
+   }
+  }
+ },
+ "draws": [
+  [
+   "agreement between cohorts (p12_v2.py)",
+   "2,000 participant resamples; 200 splits for the same-cohort ceiling",
+   "20261209 and 20261210"
+  ],
+  [
+   "liver, diet against surgery (p2_liver.py)",
+   "1,000 resamples; 200 splits",
+   "20261211"
+  ],
+  [
+   "response size and annotations (p6_annotation_v2.py)",
+   "200 resamples per panel",
+   "20261859 + panel index"
+  ],
+  [
+   "diet end against stable weight within cohorts, and diet against bypass between cohorts (p7_stable.py)",
+   "200 splits for the within-cohort estimates; 1,000 resamples for the between-cohort intervals",
+   "20261216"
+  ],
+  [
+   "arms against bypass and their difference (p7_diff.py)",
+   "1,000 resamples",
+   "20261280"
+  ],
+  [
+   "intervals of the within-cohort split estimates (p7_extra.py)",
+   "500 participant resamples, each split once",
+   "20261279"
+  ],
+  [
+   "two against five years (p8_durability.py)",
+   "200 splits; 500 resamples",
+   "20261217"
+  ],
+  [
+   "downsampling (p14_downsample.py; p14_liver.py)",
+   "200 draws per size",
+   "20262609 + size; 20262631"
+  ],
+  [
+   "Magkos reference, draws of nine participants from Vink et al. (p16_step2.py)",
+   "1,000 draws per arm setting",
+   "20261369 + index"
+  ]
+ ]
+}

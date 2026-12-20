@@ -1,0 +1,11 @@
+suppressMessages(library(data.table))
+rd <- function(f) fread(f, sep="\t", header=TRUE, colClasses="character", quote="", encoding="UTF-8", na.strings=NULL)
+o <- rd("04_analysis/verify_k16/d2_afdiff.tsv")
+x <- o[col %in% c("Identity check","Reason for set","Sampling phase","Atlas ID") | panel=="Ahrens et al."]
+for (i in seq_len(nrow(x))) cat("\n#", x$panel[i], "|", x$col[i], "\n D5:", x$d5[i], "\n D6:", x$d6[i], "\n")
+ev <- rd("03_ledger/COHORT_TABLE_evidence_long.tsv")
+print(ev[panel=="gse48452_liver_table" & field %in% c("age","sex","publication","n_analysed"), .(field, value_extracted, corrected_value, scope, verdict)])
+b <- rd("02_drafts_in/2026-12-11_C23_reader-round-3/ADDITIONAL_FILE_all_panels_draft6.tsv")
+print(table(b[["Analysis set"]])); print(b[, .(Panel, `Sampling phase`, `Post-intervention sample`)][grepl("surgery", `Sampling phase`)])
+print(b[Panel %in% c("Ahrens et al.","Lefebvre et al.","DIRECT-PLUS","DRIFT2","Magkos et al."), .(Panel, `n analyzed`, `Women, %`, `Age, years`, Source, Accession)])
+m <- rd("03_ledger/MEMBERSHIP_44_panels.tsv"); print(names(m)); print(m[, .N, by=eval(names(m)[grep("set", names(m))[1]])])

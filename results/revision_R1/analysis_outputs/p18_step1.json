@@ -1,0 +1,42 @@
+{
+ "gse84046_adipose|3_of_3": {
+  "genes": 374,
+  "same_sign_share": 0.9705882352941176,
+  "n_left_out": 22
+ },
+ "gse84046_adipose|2_of_3": {
+  "genes": 2772,
+  "same_sign_share": 0.9033189033189033,
+  "n_left_out": 22
+ },
+ "gse141221_adipose|3_of_3": {
+  "genes": 106,
+  "same_sign_share": 1.0,
+  "n_left_out": 211
+ },
+ "gse141221_adipose|2_of_3": {
+  "genes": 643,
+  "same_sign_share": 0.9797822706065319,
+  "n_left_out": 211
+ },
+ "gse43471_adipose|3_of_3": {
+  "genes": 303,
+  "same_sign_share": 0.9174917491749175,
+  "n_left_out": 25
+ },
+ "gse43471_adipose|2_of_3": {
+  "genes": 2645,
+  "same_sign_share": 0.8370510396975426,
+  "n_left_out": 25
+ },
+ "gse77962_adipose|3_of_3": {
+  "genes": 113,
+  "same_sign_share": 1.0,
+  "n_left_out": 48
+ },
+ "gse77962_adipose|2_of_3": {
+  "genes": 810,
+  "same_sign_share": 0.9493827160493827,
+  "n_left_out": 48
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "atlas_id": "kovac_muscle_meth",
+ "gse": "GSE272137",
+ "samples": 52,
+ "pairs_used": 26,
+ "pairs_left_out": {},
+ "cpgs_in_deposit": 737219,
+ "cpgs_with_missing_value_dropped": 0,
+ "cpgs": 737218,
+ "notes": [
+  "identity screen not applicable to the deposited beta values; same participants as GSE272133",
+  "13 with and 13 without type 2 diabetes, pooled"
+ ]
+}

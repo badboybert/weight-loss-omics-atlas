@@ -1,0 +1,15 @@
+# verify_c11 item 3 follow-up: (a) exact (not partial) row matching for the look-up table comparison; (b) what STEP's rev_q is; (c) tie in STEP
+suppressMessages(library(data.table)); source("<PROJECT>/signature-pivot/revision_R1/04_analysis/verify_c11/00_lib.R"); options(width = 220)
+DATA <- file.path(WLO, "data"); lc <- read.delim(file.path(A04, "p13b_lookup_genes.tsv"), stringsAsFactors = FALSE)
+for (f in c("reversal_olink_bbs.tsv", "reversal_somascan_direct.tsv", "step_semaglutide_proteome_reversal.tsv")) { t <- as.data.frame(fread(file.path(DATA, "proteome", f))); k <- c(reversal_olink_bbs.tsv = "bbs_olink", reversal_somascan_direct.tsv = "direct", step_semaglutide_proteome_reversal.tsv = "step1")[f]
+  t <- t[!is.na(t$gene) & t$gene != "" & !is.na(t$rev_beta) & !is.na(t$rev_p), ]; sp <- strsplit(t$gene, "[|;, ]+"); e <- t[rep(seq_len(nrow(t)), lengths(sp)), ]; e$gene <- unlist(sp); e <- e[canon(e$gene), ]; e <- e[order(e$rev_p), ]; o <- e[!duplicated(e$gene), ]
+  mm <- match(lc$gene, o$gene); a <- lc[[paste0(k, "_effect")]]; cat(k, ": exact-match NA mismatches", sum(is.na(a) != is.na(mm)), " max |diff effect|", max(abs(a - o$rev_beta[mm]), na.rm = TRUE), " max |diff q|", max(abs(lc[[paste0(k, "_q")]] - o$rev_q[mm]), na.rm = TRUE), "\n")
+  for (g in c("LEP", "CRP", "IGFBP1", "IGFBP2", "ADIPOQ", "SHBG", "INS")) cat("   ", g, if (g %in% o$gene) sprintf("%+.2f", o$rev_beta[o$gene == g]) else "absent"); cat("\n")
+  if (k == "step1") { q2 <- p.adjust(t$rev_p, "BH"); cat("STEP: rows", nrow(t), " rev_q vs BH(rev_p): Spearman", cor(t$rev_q, q2, method = "spearman"), " rev_q/BH ratio quantiles:", round(quantile(t$rev_q / q2, c(0, .05, .5, .95, 1), na.rm = TRUE), 3), "\n")
+    cat("  rev_q < 0.05:", sum(t$rev_q < .05), "  BH(rev_p) < 0.05:", sum(q2 < .05), "  rev_p < 0.05:", sum(t$rev_p < .05), " ; rev_q < rev_p anywhere:", sum(t$rev_q < t$rev_p), " ; rev_q monotone in rev_p:", !is.unsorted(t$rev_q[order(t$rev_p)]), "\n")
+    print(head(t[order(-abs(t$rev_q - q2)), ], 6)); cat("  columns:", names(t), " ; duplicated UniProt:", sum(duplicated(t$UniProt)), " duplicated gene:", sum(duplicated(t$gene)), "\n")
+    dg <- e$gene[duplicated(e$gene)]; tie <- dg[sapply(dg, function(g) { z <- e$rev_p[e$gene == g]; z[1] == z[2] })]; cat("  tie gene(s):", tie, "\n"); print(e[e$gene %in% tie, ])
+    # recount the STEP row of the summary with q recomputed as BH over the file
+    core <- read.delim(file.path(A04, "p13_core_genes.tsv"), stringsAsFactors = FALSE); ef <- function(p) fread(file.path(A04, "effects", paste0(p, "__baseline_to_end.tsv")), select = "gene")$gene
+    U4 <- Reduce(intersect, lapply(c("gse84046_adipose", "gse141221_adipose", "gse43471_adipose", "gse77962_adipose"), ef)); e$q2 <- p.adjust(t$rev_p, "BH")[match(paste(e$UniProt, e$rev_p), paste(t$UniProt, t$rev_p))]; o <- e[!duplicated(e$gene), ]; o <- o[o$gene %in% U4, ]; isc <- o$gene %in% core$gene
+    for (qq in c("rev_q", "q2")) { s <- o[[qq]] < .05; cat("  STEP with", qq, ": core", sum(isc & s), "/", sum(isc), " noncore", sum(!isc & s), "/", sum(!isc), " Fisher p", fisher.test(table(isc, s))$p.value, "\n") } } }

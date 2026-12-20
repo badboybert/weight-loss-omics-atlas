@@ -1,0 +1,10 @@
+suppressMessages(library(data.table))
+a <- fread("04_analysis/verify_k09/k8_atlas_scd.tsv"); cat("files", nrow(a), "\n"); print(table(a$layer, a$set)); cat("column sets:\n"); print(unique(a$cols))
+b <- a[layer != "methylation"]; b[, panel := sub("__.*", "", file)]
+cat("non-methylation tables with NO se:", sum(b$se_nonnull == 0), " with partial se:", sum(b$se_nonnull > 0 & b$se_nonnull < b$rows), "; with NO d:", sum(b$d_nonnull == 0), "; no n:", sum(b$n_nonnull == 0), "\n"); print(b[se_nonnull == 0 | d_nonnull == 0, .(file, rows, se_nonnull, d_nonnull)])
+s <- b[scd_rows > 0]; cat("SCD: comparisons", nrow(s), " panels", uniqueN(s$panel), " transcriptome comparisons", nrow(s[layer == "transcriptome"]), " transcriptome panels", uniqueN(s[layer == "transcriptome"]$panel), "\n"); print(s[, .(file, layer, set, scd_effect, scd_q)])
+cat("transcriptome comparisons total", nrow(b[layer == "transcriptome"]), " panels", uniqueN(b[layer == "transcriptome"]$panel), "\n")
+r <- fread("03_ledger/REGISTRY.tsv"); cat("registry rows", nrow(r), " distinct panel names", uniqueN(r$panel), "\n"); print(table(r$set)); print(table(r$layer)); print(r[, uniqueN(panel), by = layer])
+m <- fread("03_ledger/MEMBERSHIP_44_panels.tsv"); print(table(m$set)); cat("membership rows", nrow(m), "\n")
+print(m[set == "secondary", .(panel, n_analysed, rules_failed, rules_not_determinable, substr(reason_and_attributes, 1, 110))])
+print(m[set %in% c("not used", "atlas only") | grepl("primary", set), .(panel, set, n_analysed, substr(reason_and_attributes, 1, 90))])

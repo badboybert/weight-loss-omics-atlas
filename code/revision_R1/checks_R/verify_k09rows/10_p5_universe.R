@@ -1,0 +1,7 @@
+suppressMessages(library(data.table)); P4 <- c("gse84046_adipose", "gse141221_adipose", "gse43471_adipose", "gse77962_adipose")
+st <- lapply(P4, function(p) { e <- fread(sprintf("verify_k09rows/pq/%s.expr.tsv", p)); M <- as.matrix(e[, -1]); rownames(M) <- e$gene; sm <- fread(sprintf("panels/%s.samples.tsv", p), colClasses = "character")
+  w <- dcast(sm[visit %in% c("baseline", "end_wl")], participant ~ visit, value.var = "sample", fun.aggregate = function(v) v[1]); w <- w[!is.na(baseline) & !is.na(end_wl)]
+  pr <- fread(sprintf("effects/%s__baseline_to_end.pairs.tsv", p), colClasses = "character"); cat(p, "pairs from samples table", nrow(w), "; project pairs", nrow(pr), "; same set", setequal(paste(w$baseline, w$end_wl), paste(pr$pre, pr$post)), "\n")
+  D <- M[, pr$post] - M[, pr$pre]; n <- ncol(D); m <- rowMeans(D); s <- apply(D, 1, sd); d <- ifelse(s > 0, m / s, 0); data.table(gene = rownames(D), m = m, p = 2 * pt(abs(d) * sqrt(n), n - 1, lower.tail = FALSE)) }); names(st) <- P4
+u <- Reduce(intersect, lapply(st, `[[`, "gene")); S <- sapply(st, function(t) { t <- t[match(u, gene)]; ifelse(p.adjust(t$p, "BH") < 0.05, sign(t$m), 0) })
+cat("genes measured in all four:", length(u), "; changed (FDR<0.05 inside these) per cohort:", colSums(S != 0), "; in at least one:", sum(rowSums(S != 0) > 0), "; up in one and down in another:", sum(rowSums(S == 1) > 0 & rowSums(S == -1) > 0), "; exactly two changed and opposite:", sum(rowSums(S != 0) == 2 & rowSums(S == 1) == 1), "\n")

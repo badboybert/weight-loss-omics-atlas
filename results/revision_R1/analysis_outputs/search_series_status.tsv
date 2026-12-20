@@ -1,0 +1,71 @@
+accession	repository	tissue_layer	design	pairs	status	note	meets_primary_size_20	returned_by_search
+E-MEXP-1055	ArrayExpress	blood, muscle or adipose transcriptome or methylome	before and after diet, lifestyle or surgery (by title)	not in the search record	identified by title; not assessed			yes
+E-MTAB-13354	ArrayExpress	blood, muscle or adipose transcriptome or methylome	before and after diet, lifestyle or surgery (by title)	not in the search record	identified by title; not assessed			yes
+E-MTAB-16620	ArrayExpress	blood, muscle or adipose transcriptome or methylome	before and after diet, lifestyle or surgery (by title)	not in the search record	identified by title; not assessed			yes
+E-MTAB-2372	ArrayExpress	blood, muscle or adipose transcriptome or methylome	before and after diet, lifestyle or surgery (by title)	not in the search record	identified by title; not assessed			yes
+E-MTAB-2604	ArrayExpress	blood, muscle or adipose transcriptome or methylome	before and after diet, lifestyle or surgery (by title)	not in the search record	identified by title; not assessed			yes
+E-MTAB-3161	ArrayExpress	blood, muscle or adipose transcriptome or methylome	before and after diet, lifestyle or surgery (by title)	not in the search record	identified by title; not assessed			yes
+E-MTAB-5926	ArrayExpress	blood, muscle or adipose transcriptome or methylome	before and after diet, lifestyle or surgery (by title)	not in the search record	identified by title; not assessed			yes
+E-TABM-862	ArrayExpress	blood, muscle or adipose transcriptome or methylome	before and after diet, lifestyle or surgery (by title)	not in the search record	identified by title; not assessed			yes
+E-TABM-864	ArrayExpress	blood, muscle or adipose transcriptome or methylome	before and after diet, lifestyle or surgery (by title)	not in the search record	identified by title; not assessed			yes
+PXD004242	PRIDE	plasma, muscle, adipose or urine proteome	weight loss, caloric restriction or bariatric surgery (by title)	not in the search record	identified by title; not assessed	PXD005216 and PXD013231 are DiOGenes plasma		yes
+PXD005216	PRIDE	plasma, muscle, adipose or urine proteome	weight loss, caloric restriction or bariatric surgery (by title)	not in the search record	identified by title; not assessed	PXD005216 and PXD013231 are DiOGenes plasma		yes
+PXD008071	PRIDE	plasma, muscle, adipose or urine proteome	weight loss, caloric restriction or bariatric surgery (by title)	not in the search record	identified by title; not assessed	PXD005216 and PXD013231 are DiOGenes plasma		yes
+PXD012213	PRIDE	plasma, muscle, adipose or urine proteome	weight loss, caloric restriction or bariatric surgery (by title)	not in the search record	identified by title; not assessed	PXD005216 and PXD013231 are DiOGenes plasma		yes
+PXD013231	PRIDE	plasma, muscle, adipose or urine proteome	weight loss, caloric restriction or bariatric surgery (by title)	not in the search record	identified by title; not assessed	PXD005216 and PXD013231 are DiOGenes plasma		yes
+PXD034182	PRIDE	plasma, muscle, adipose or urine proteome	weight loss, caloric restriction or bariatric surgery (by title)	not in the search record	identified by title; not assessed	PXD005216 and PXD013231 are DiOGenes plasma		yes
+PXD038526	PRIDE	plasma, muscle, adipose or urine proteome	weight loss, caloric restriction or bariatric surgery (by title)	not in the search record	identified by title; not assessed	PXD005216 and PXD013231 are DiOGenes plasma		yes
+PXD056694	PRIDE	plasma, muscle, adipose or urine proteome	weight loss, caloric restriction or bariatric surgery (by title)	not in the search record	identified by title; not assessed	PXD005216 and PXD013231 are DiOGenes plasma		yes
+PXD057848	PRIDE	plasma, muscle, adipose or urine proteome	weight loss, caloric restriction or bariatric surgery (by title)	not in the search record	identified by title; not assessed	PXD005216 and PXD013231 are DiOGenes plasma		yes
+PXD061410	PRIDE	plasma, muscle, adipose or urine proteome	weight loss, caloric restriction or bariatric surgery (by title)	not in the search record	identified by title; not assessed	PXD005216 and PXD013231 are DiOGenes plasma		yes
+PXD063904	PRIDE	plasma, muscle, adipose or urine proteome	weight loss, caloric restriction or bariatric surgery (by title)	not in the search record	identified by title; not assessed	PXD005216 and PXD013231 are DiOGenes plasma		yes
+GSE103768	GEO	adipose methylome	one-year weight-loss intervention	19	identified; 17 to 19 pairs; not yet included	sub-series of GSE103769; PMID 28978976		no (named in project files)
+GSE103769	GEO	adipose transcriptome and methylome	one-year weight-loss intervention, three time points	19	identified; 17 to 19 pairs; not yet included	PMID 28978976		yes
+GSE126963	GEO	adipose transcriptome	long-term weight change in women	17 losing weight	identified; 17 to 19 pairs; not yet included	PMID 31164724		yes
+GSE159809	GEO	adipose transcriptome	same study as GSE158850	19	identified; 17 to 19 pairs; not yet included	PMID 34250814		yes
+GSE205891	GEO	adipose and skeletal muscle transcriptome	worksite intensive lifestyle therapy against standard care, type 2 diabetes	17 adipose, 14 muscle (both arms together)	identified; 17 to 19 pairs; not yet included	PMID 36084645; pairs per arm below 17		yes
+GSE323980	GEO	whole-blood transcriptome	ketogenic against balanced diet	20	identified; 17 to 19 pairs; not yet included	no publication linked		yes
+GSE32575	GEO	monocyte transcriptome	before and 3 months after bariatric surgery	18	identified; 17 to 19 pairs; not yet included	PMID 22272346		yes
+GSE63117	GEO	PBMC transcriptome	caloric restriction, young and old men	about 19	identified; 17 to 19 pairs; not yet included	PMID 27551314		yes
+GSE66161	GEO	breast tissue and lymphocyte transcriptome	one month of intermittent energy restriction	about 17-18	identified; 17 to 19 pairs; not yet included	PMID 27233359		yes
+GSE66306	GEO	monocyte transcriptome	same study as GSE65540	19	identified; 17 to 19 pairs; not yet included	PMID 25938420		yes
+GSE122279	GEO	plasma proteome	gastric bypass against medical management, up to 3 years (SLIMM-T2D)	not derivable from metadata	identified; eligibility not decided from repository metadata	PMID 34845204		yes
+GSE134913	GEO	skeletal muscle transcriptome	metabolic surgery, 52 weeks	not derivable from metadata	identified; eligibility not decided from repository metadata	PMID 31519890		yes
+GSE135066	GEO	skeletal muscle transcriptome and methylome	metabolic surgery, 52 weeks	not derivable from metadata	identified; eligibility not decided from repository metadata	super-series of GSE134913; PMID 31519890		yes
+GSE154306	GEO	intestinal transcriptome	gastric bypass	not derivable from metadata	identified; eligibility not decided from repository metadata	PMID 33135737		yes
+GSE181339	GEO	PBMC transcriptome	6-month weight-loss intervention	unclear, probably below 17	identified; eligibility not decided from repository metadata	PMID 36564895		yes
+GSE245948	GEO	adipose transcriptome	insulin resistance, design unclear	not derivable from metadata	identified; eligibility not decided from repository metadata	no publication linked		yes
+GSE271700	GEO	transcriptome, tissue not stated	bariatric surgery, type 2 diabetes	not derivable from metadata	identified; eligibility not decided from repository metadata	PMID 38162016		yes
+GSE35710	GEO	adipose transcriptome	diet-induced weight loss, time course	not derivable from metadata	identified; eligibility not decided from repository metadata	PMID 23264395		yes
+GSE88794	GEO	PBMC transcriptome	20% energy restriction against control, challenge-test time course	not derivable from metadata	identified; eligibility not decided from repository metadata	PMID 31238007		yes
+GSE158850	GEO	skeletal muscle transcriptome	8-week energy restriction with exercise, men	about 24	identified; likely eligible; not yet included	PMID 34250814	yes	yes
+GSE272133	GEO	skeletal muscle transcriptome and methylome	bariatric surgery, with and without type 2 diabetes	26 (13 per group)	identified; likely eligible; not yet included	PMID 38977261	yes	yes
+GSE272137	GEO	skeletal muscle transcriptome and methylome	bariatric surgery, with and without type 2 diabetes	26 (13 per group)	identified; likely eligible; not yet included	PMID 38977261	yes	yes
+GSE282733	GEO	skeletal muscle transcriptome	16-week diet and exercise weight loss	about 54	identified; likely eligible; not yet included	PMID 40683252	yes	yes
+GSE341455	GEO	skeletal muscle transcriptome	before and after gastric bypass	35	identified; likely eligible; not yet included	PMID 42537502	yes	yes
+GSE65540	GEO	adipose transcriptome	before and 3 months after bariatric surgery	22	identified; likely eligible; not yet included	PMID 25938420	yes	yes
+GSE197285	GEO	adipose transcriptome	12-week 25% energy restriction, two diets and a control arm (Schutte 2022, PMID 35102369)	54 on energy restriction (50 analyzed) and 18 controls	included after the search, as a validation cohort only (P18)	Schutte 2022, PMID 35102369; Wageningen, as Van Bussel et al.	validation cohort	yes
+GSE103682	GEO	skeletal muscle transcriptome	short-term low-calorie diet	8	not eligible: fewer than 17 pairs	PMID 30481042		yes
+GSE11975	GEO	adipose, intestine or breast transcriptome	before and after diet or surgery	8 to 16	not eligible: fewer than 17 pairs			yes
+GSE143319	GEO	adipose, intestine or breast transcriptome	before and after diet or surgery	8 to 16	not eligible: fewer than 17 pairs			yes
+GSE164305	GEO	skeletal muscle methylome	before and after gastric bypass	7	not eligible: fewer than 17 pairs	PMID 33933146		yes
+GSE230002	GEO	skeletal muscle transcriptome	diet with or without exercise	7 and 6	not eligible: fewer than 17 pairs	PMID 37365374		yes
+GSE274137	GEO	adipose, intestine or breast transcriptome	before and after diet or surgery	8 to 16	not eligible: fewer than 17 pairs			yes
+GSE281144	GEO	adipose, intestine or breast transcriptome	before and after diet or surgery	8 to 16	not eligible: fewer than 17 pairs			yes
+GSE281598	GEO	adipose, intestine or breast transcriptome	before and after diet or surgery	8 to 16	not eligible: fewer than 17 pairs			yes
+GSE53378	GEO	adipose, intestine or breast transcriptome	before and after diet or surgery	8 to 16	not eligible: fewer than 17 pairs			yes
+GSE59034	GEO	adipose, intestine or breast transcriptome	before and after diet or surgery	8 to 16	not eligible: fewer than 17 pairs			yes
+GSE66159	GEO	adipose, intestine or breast transcriptome	before and after diet or surgery	8 to 16	not eligible: fewer than 17 pairs			yes
+GSE83223	GEO	adipose, intestine or breast transcriptome	before and after diet or surgery	8 to 16	not eligible: fewer than 17 pairs			yes
+GSE9157	GEO	adipose, intestine or breast transcriptome	before and after diet or surgery	8 to 16	not eligible: fewer than 17 pairs			yes
+GSE10306	GEO	various	no before-and-after weight-loss contrast, not genome-wide, or not a weight-loss study	-	not eligible: no before-and-after weight-loss contrast or not genome-wide			yes
+GSE130563	GEO	various	no before-and-after weight-loss contrast, not genome-wide, or not a weight-loss study	-	not eligible: no before-and-after weight-loss contrast or not genome-wide			yes
+GSE218896	GEO	cultured adipocytes	knock-down experiment	-	not eligible: no before-and-after weight-loss contrast or not genome-wide	no publication linked		yes
+GSE278745	GEO	various	no before-and-after weight-loss contrast, not genome-wide, or not a weight-loss study	-	not eligible: no before-and-after weight-loss contrast or not genome-wide			yes
+GSE31428	GEO	various	no before-and-after weight-loss contrast, not genome-wide, or not a weight-loss study	-	not eligible: no before-and-after weight-loss contrast or not genome-wide			yes
+GSE320593	GEO	various	no before-and-after weight-loss contrast, not genome-wide, or not a weight-loss study	-	not eligible: no before-and-after weight-loss contrast or not genome-wide			yes
+GSE351786	GEO	various	no before-and-after weight-loss contrast, not genome-wide, or not a weight-loss study	-	not eligible: no before-and-after weight-loss contrast or not genome-wide			yes
+GSE69248	GEO	various	no before-and-after weight-loss contrast, not genome-wide, or not a weight-loss study	-	not eligible: no before-and-after weight-loss contrast or not genome-wide			yes
+GSE19494	GEO	adipose transcriptome	DiOGenes	-	same cohort as an included panel	DiOGenes is in the primary set as GSE141221		yes
+GSE95624	GEO	adipose transcriptome	DiOGenes	-	same cohort as an included panel	DiOGenes is in the primary set as GSE141221		yes
+GSE95640	GEO	adipose transcriptome	DiOGenes	-	same cohort as an included panel	DiOGenes is in the primary set as GSE141221		yes

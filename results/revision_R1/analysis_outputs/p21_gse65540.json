@@ -1,0 +1,97 @@
+{
+ "n": 22,
+ "resamples": 2000,
+ "seed": 20261239,
+ "genes_measured": 14987,
+ "procedure": "bypass 15, banding 7 (pairs used: all 22)",
+ "A": {
+  "FASN": {
+   "estimate": -0.8169884138854497,
+   "lo": -1.2259171741540626,
+   "hi": -0.4080596536168367,
+   "pct_lo": -1.3052909692185264,
+   "pct_hi": -0.5019877912198976,
+   "mean_log2_change": -0.6411276415417114,
+   "p_paired_t": 0.0009701058370768199
+  },
+  "ACACA": {
+   "estimate": -0.8884835678612238,
+   "lo": -1.2959830935479535,
+   "hi": -0.4809840421744941,
+   "pct_lo": -1.3565999805422018,
+   "pct_hi": -0.5585468173800558,
+   "mean_log2_change": -0.5138670376315784,
+   "p_paired_t": 0.0004354729675078009
+  },
+  "ACLY": {
+   "estimate": -0.4754106030599484,
+   "lo": -0.8456018905100013,
+   "hi": -0.1052193156098955,
+   "pct_lo": -0.8686752452796984,
+   "pct_hi": -0.12202325873305105,
+   "mean_log2_change": -0.3208111113927485,
+   "p_paired_t": 0.0368005810545813
+  },
+  "ELOVL6": {
+   "estimate": -0.8535537538202816,
+   "lo": -1.2930794173786535,
+   "hi": -0.4140280902619099,
+   "pct_lo": -1.3690394716745347,
+   "pct_hi": -0.49545161898785295,
+   "mean_log2_change": -0.9636239947090282,
+   "p_paired_t": 0.0006442709859800956
+  },
+  "SCD": {
+   "estimate": -1.3051326110353871,
+   "lo": -1.925078413180804,
+   "hi": -0.6851868088899702,
+   "pct_lo": -2.1224973263721125,
+   "pct_hi": -0.8959276844906379,
+   "mean_log2_change": -1.6281677209706322,
+   "p_paired_t": 4.491672012425755e-06
+  },
+  "LEP": {
+   "estimate": -1.162830553404224,
+   "lo": -1.6900285237066892,
+   "hi": -0.6356325831017589,
+   "pct_lo": -1.8453403209845534,
+   "pct_hi": -0.7833140299493357,
+   "mean_log2_change": -0.6693706720636325,
+   "p_paired_t": 2.0680223874457274e-05
+  },
+  "mean_d_four_enzymes": {
+   "estimate": -0.7586090846567258,
+   "lo": -1.1002825359286525,
+   "hi": -0.4169356333847991,
+   "pct_lo": -1.1698294526873785,
+   "pct_hi": -0.48448157073776754
+  },
+  "reading": "lower, as at the end of the diets",
+  "reading_by_percentile_interval": "lower, as at the end of the diets",
+  "mean_log2_change_four_enzymes": -0.6098574463187667
+ },
+ "B": {
+  "genes_in_set": 158,
+  "genes_measured": 129,
+  "mean": -0.005450717131545626,
+  "lo": -0.057501087722261895,
+  "hi": 0.04659965345917065,
+  "standardized": -0.046430266696089906,
+  "p": 0.8297048360933956,
+  "share_genes_up_relative_to_all": 0.49612403100775193,
+  "uncentred_mean": -0.04800153397880618,
+  "reading": "unclear"
+ },
+ "descriptive_by_procedure": {
+  "adjustable gastric banding": {
+   "n": 7,
+   "mean_log2_change_four_enzymes": -0.3709750943713101,
+   "respiratory_centred_mean": 0.05816151325488743
+  },
+  "Roux-en-Y gastric bypass": {
+   "n": 15,
+   "mean_log2_change_four_enzymes": -0.7213358772275797,
+   "respiratory_centred_mean": -0.03513642464521438
+  }
+ }
+}

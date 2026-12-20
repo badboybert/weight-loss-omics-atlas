@@ -1,0 +1,28 @@
+layer	tissue_group	family	set3	panels
+Metabolome	Plasma or serum	Bariatric surgery	Atlas only	1
+Metabolome	Plasma or serum	Bariatric surgery	Primary	2
+Methylome	Adipose tissue	Bariatric surgery	Secondary	1
+Methylome	Blood	Bariatric surgery	Secondary	1
+Methylome	Blood	Diet or lifestyle	Primary	3
+Methylome	Blood	Diet or lifestyle	Secondary	1
+Methylome	Blood	Exercise	Secondary	1
+Methylome	Skeletal muscle	Exercise	Secondary	3
+Proteome	Plasma or serum	Bariatric surgery	Primary	2
+Proteome	Plasma or serum	Bariatric surgery	Secondary	1
+Proteome	Plasma or serum	Diet or lifestyle	Primary	1
+Proteome	Plasma or serum	Drug	Atlas only	2
+Proteome	Plasma or serum	Drug	Primary	1
+Proteome	Plasma or serum	Drug	Secondary	2
+Transcriptome	Adipose tissue	Bariatric surgery	Primary	1
+Transcriptome	Adipose tissue	Diet or lifestyle	Primary	4
+Transcriptome	Adipose tissue	Diet or lifestyle	Secondary	1
+Transcriptome	Adipose tissue	Drug	Secondary	1
+Transcriptome	Adipose tissue	Exercise	Secondary	1
+Transcriptome	Blood	Bariatric surgery	Secondary	1
+Transcriptome	Blood	Diet or lifestyle	Secondary	1
+Transcriptome	Blood	Drug	Secondary	1
+Transcriptome	Blood	Exercise	Secondary	1
+Transcriptome	Liver	Bariatric surgery	Secondary	1
+Transcriptome	Liver	Diet and surgery	Primary	1
+Transcriptome	Skeletal muscle	Bariatric surgery	Secondary	1
+Transcriptome	Skeletal muscle	Exercise	Secondary	3
